@@ -18,8 +18,8 @@ import Notification_Screen from '../src/Notification_Screen/Notification';
 import MyCourse_Screen from '../src/MyCourses/MyCourse_Screen';
 import MyCourses2 from '../src/MyCourses_Screen2/MyCourses2';
 import BuyCourse from '../src/MyCourseVideo/BuyCourse';
-import Video_File from '../src/MyCourseVideo/Files_Screen/Video_Files';
-import Video_Chat from '../src/MyCourseVideo/Chat_Screen/Video_Chat';
+import FilesVideo from '../src/MyCourseVideo/FilesScreen/VideoFiles';
+import VideoChat from '../src/MyCourseVideo/VideoChatScreen/VideoChat';
 import Feedback from '../src/FeedBack_Screen/Feedback';
 import offer from '../src/Offer_Screen/Offer';
 import Edit_Profile from '../src/Profile_Screens/Edit_Profile_Screen/Edit_Profile';
@@ -212,7 +212,7 @@ const TopNavigation = () => {
       />
       <Stack.Screen
         name="Video_File"
-        component={Video_File}
+        component={FilesVideo}
         options={{
           headerShadowVisible: false,
           headerShown: false,
@@ -220,8 +220,8 @@ const TopNavigation = () => {
         }}
       />
       <Stack.Screen
-        name="Video_Chat"
-        component={Video_Chat}
+        name="VideoChat"
+        component={VideoChat}
         options={{
           headerShadowVisible: false,
           headerShown: false,
@@ -289,11 +289,12 @@ const TopNavigation = () => {
       <Stack.Screen
         name="Chat"
         component={Chat}
-        options={{
-          headerShadowVisible: false,
-          headerShown: false,
+        options={({route}) => ({
+          headerTitleAlign: 'center',
+          title: route.params.username,
+          headerBackTitleVisible: false,
           headerTintColor: COLORS.Dark_White,
-        }}
+        })}
       />
     </Stack.Navigator>
   );

@@ -41,7 +41,7 @@ const Checkout = ({navigation}) => {
             <TouchableOpacity style={styles.inside_Card}>
               <View style={styles.first_Row}>
                 <Image
-                  source={require('../../../assets/face1.jpg')}
+                  source={require('../../../assets/faces/face1.jpg')}
                   style={styles.card_Payment_Image}
                 />
                 <Image
@@ -63,7 +63,7 @@ const Checkout = ({navigation}) => {
             <TouchableOpacity style={styles.inside_Card}>
               <View style={styles.first_Row}>
                 <Image
-                  source={require('../../../assets/face1.jpg')}
+                  source={require('../../../assets/faces/face1.jpg')}
                   style={styles.card_Payment_Image}
                 />
                 <Image

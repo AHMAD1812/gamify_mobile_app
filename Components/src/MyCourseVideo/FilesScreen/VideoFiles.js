@@ -1,12 +1,11 @@
-import React, {useState} from 'react';
-import {styles} from '../Files_Screen/styles';
-import {Text, View, ScrollView, TouchableOpacity, Image} from 'react-native';
-import {Card, Searchbar} from 'react-native-paper';
-import Icon from 'react-native-vector-icons/Ionicons';
-import {COLORS} from '../../Constants/Color';
+import React from 'react';
+import {Image, ScrollView, Text, TouchableOpacity, View} from 'react-native';
+import {Card} from 'react-native-paper';
 import ICONS from 'react-native-vector-icons/Feather';
+import Icon from 'react-native-vector-icons/Ionicons';
 import Video from 'react-native-video';
-const Video_File = ({navigation}) => {
+import {styles} from './styles';
+const VideoFile = ({navigation}) => {
   return (
     <View style={styles.mainContainer}>
       <ScrollView style={styles.card_ScrollView}>
@@ -49,7 +48,7 @@ const Video_File = ({navigation}) => {
                 <Text style={styles.container_Text}>Files</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={() => navigation.navigate('Video_Chat')}
+                onPress={() => navigation.navigate('VideoChat')}
                 style={styles.container_Icons}>
                 <Icon name="paper-plane" style={styles.icon2} />
 
@@ -170,4 +169,4 @@ const Video_File = ({navigation}) => {
   );
 };
 
-export default Video_File;
+export default VideoFile;

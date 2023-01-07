@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   icon: {
-    fontSize: 30,
+    fontSize: hp(4),
     color: COLORS.Dark_White,
     alignSelf: 'center',
     alignContent: 'center',
@@ -91,8 +91,21 @@ const styles = StyleSheet.create({
   },
   container1: {
     backgroundColor: COLORS.Dark_White,
-    height: hp(35),
     width: wp(65),
+    shadowColor: COLORS.black,
+    elevation: 3,
+    shadowOpacity: 5,
+    shadowRadius: 20,
+    borderRadius: 20,
+    marginRight: wp(4),
+  },
+
+  categoriesView: {
+    backgroundColor: COLORS.Dark_White,
+    alignItems: 'center',
+    width: wp(35),
+    borderWidth: 1,
+    borderColor: COLORS.Dark_Blue,
     shadowColor: COLORS.black,
     elevation: 3,
     shadowOpacity: 5,
@@ -101,12 +114,17 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     marginRight: wp(4),
   },
+  container1Image: {
+    width: wp(65),
+    height: hp(20),
+    borderRadius: 20,
+    marginTop: hp(-6),
+    zIndex: -10,
+  },
   container1_Image: {
     width: wp(65),
     height: hp(20),
-    marginTop: hp(-6),
     borderRadius: 20,
-    zIndex: -10,
   },
   ratings: {
     backgroundColor: COLORS.Dark_White,
@@ -132,7 +150,6 @@ const styles = StyleSheet.create({
   conatiner1_Heading: {
     fontFamily: 'Poppins-Bold',
     fontSize: hp(2.5),
-    marginTop: hp(1),
     marginLeft: wp(1),
     color: COLORS.black,
   },
@@ -147,6 +164,7 @@ const styles = StyleSheet.create({
     fontSize: hp(2.2),
     color: COLORS.Dark_Blue,
     marginLeft: wp(1),
+    marginBottom: hp(1),
   },
   categories_Row: {
     flexDirection: 'row',
@@ -158,72 +176,57 @@ const styles = StyleSheet.create({
   categories_ScrollView: {
     marginTop: hp(1),
   },
-  top_Button: {
-    height: hp(18),
-    width: wp(35),
-    borderWidth: 1,
-    marginRight: wp(4),
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 20,
-    shadowColor: COLORS.black,
-    elevation: 3,
-    shadowOpacity: 5,
-    shadowRadius: 20,
-    backgroundColor: COLORS.Dark_White,
-    borderColor: COLORS.Dark_Blue,
-  },
+
   categories_Image: {
     height: hp(8),
-    width: wp(17),
+    width: wp(25),
+    alignSelf: 'center',
+    marginTop: hp(2),
     borderRadius: 15,
   },
   categories_Text: {
     color: COLORS.black,
-    fontFamily: 'Poppins-Regular',
-    fontSize: hp(2.2),
+    fontFamily: 'Poppins-Medium',
+    fontSize: hp(2),
+    marginLeft: wp(1),
+    marginRight: wp(1),
+    marginBottom: hp(0.5),
   },
-  bottom_Card: {
+  bottom_Card_Container: {
     height: hp(10),
+    flexDirection: 'row',
     width: wp('92%'),
     shadowColor: COLORS.black,
-    justifyContent: 'center',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     elevation: 3,
     shadowOpacity: 5,
     shadowRadius: 20,
     backgroundColor: COLORS.Dark_White,
     borderRadius: 20,
-    marginBottom: 20,
-  },
-  bottom_Card_Container: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    padding: 10,
+    marginBottom: hp(1),
   },
   bottom_Card_Image: {
-    height: hp(6),
-    width: wp(15),
+    height: hp(7),
+    width: wp(17),
+    marginLeft: wp(1),
     borderRadius: 10,
-    alignSelf: 'center',
-    marginLeft: wp(2),
   },
-  bottom_Card_Text: {
-    alignItems: 'center',
-  },
+
   bottom_Card_Text1: {
     fontFamily: 'Poppins-Bold',
     fontSize: hp(2.2),
+    alignSelf: 'center',
     color: COLORS.black,
   },
   bottom_Card_Text2: {
     fontFamily: 'Poppins-Regular',
     fontSize: hp(2.2),
     color: COLORS.Orangecolor,
+    marginRight: wp(1),
   },
-  bottom_Card_Price: {
-    fontSize: hp(2.2),
-    alignSelf: 'center',
-    color: COLORS.Dark_Blue,
+  titleView: {
+    width: wp(60),
   },
 });
 export {styles};

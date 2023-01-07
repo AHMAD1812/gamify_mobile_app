@@ -1,13 +1,18 @@
 import {StyleSheet, View} from 'react-native';
 import {COLORS} from '../../Constants/Colors';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
 const styles = StyleSheet.create({
   mainContainer: {
     backgroundColor: COLORS.Dark_White,
     flex: 1,
   },
   bottom_Container: {
-    marginTop: 20,
-    marginLeft: 20,
+    marginTop: hp(2),
+    marginLeft: wp(3),
+    justifyContent: 'center',
     marginRight: 20,
   },
   image: {
@@ -42,8 +47,9 @@ const styles = StyleSheet.create({
     color: COLORS.black,
   },
   container_LFC: {
+    width: wp('88%'),
     flexDirection: 'row',
-    marginTop: 15,
+    marginTop: hp(2),
     justifyContent: 'space-between',
   },
   container_Icons: {
@@ -59,11 +65,11 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Regular',
   },
   card_ScrollView: {
-    marginTop: 20,
-    marginRight: 20,
-    marginLeft: 20,
+    marginTop: hp(1),
+    marginBottom: hp(1),
+    width: wp('87%'),
+    // marginLeft: wp(),
     position: 'relative',
-    marginBottom: 10,
   },
   card: {
     width: '100%',
@@ -151,6 +157,10 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontFamily: 'Poppins-Regular',
     color: COLORS.white_white,
+  },
+  descriptionText: {
+    color: COLORS.black,
+    fontSize: hp(2.3),
   },
 });
 export {styles};

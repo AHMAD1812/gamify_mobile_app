@@ -1,79 +1,84 @@
-import {ColorPropType} from 'deprecated-react-native-prop-types';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
 import {StyleSheet, View} from 'react-native';
 import {COLORS} from '../../../Constants/Colors';
 const styles = StyleSheet.create({
   mainContainer: {
+    height: hp('100%'),
+    width: wp('100%'),
     backgroundColor: COLORS.Dark_White,
   },
-  Main_Card: {
-    width: '100%',
-    height: 200,
+  topView: {
+    width: wp('100%'),
+    height: hp(23),
     backgroundColor: COLORS.Dark_Blue,
     borderBottomEndRadius: 30,
     borderBottomStartRadius: 30,
   },
   title: {
-    fontSize: 20,
-    marginLeft: 12,
+    fontSize: hp(2.5),
+    marginLeft: wp(5),
     color: COLORS.Dark_White,
     fontFamily: 'Poppins-Bold',
-    marginTop: 20,
+    marginTop: hp(2),
   },
-  card1: {
-    borderRadius: 30,
-    shadowColor: COLORS.graycolor,
-    shadowOpacity: 0.2,
-    elevation: 10,
-  },
-  bottom_Container: {
+  bottomContainer: {
     backgroundColor: COLORS.Dark_White,
-    height: 220,
-    width: '84%',
-    marginLeft: 30,
-    marginRight: 30,
-    marginTop: -120,
-    borderTopEndRadius: 25,
-    borderTopStartRadius: 25,
+    width: wp('84%'),
+    alignSelf: 'center',
+    marginTop: hp(-15),
+    borderRadius: 30,
+    shadowColor: COLORS.black,
+    shadowOpacity: 0.2,
+    elevation: 5,
   },
+  profileView: {
+    marginLeft: wp(5),
+    marginRight: wp(5),
+    marginTop: hp(1),
+  },
+
   firstRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  dp: {
+    borderRadius: 20,
+    width: hp(8),
+    height: hp(8),
+  },
+  nameView: {
+    width: wp('50%'),
+    alignItems: 'center',
   },
   name: {
-    marginTop: 10,
-    fontSize: 15,
+    fontSize: hp(2.2),
     color: COLORS.black,
     fontFamily: 'Poppins-Bold',
   },
-
   position: {
-    fontSize: 12,
+    fontSize: hp(2),
     color: COLORS.black,
     fontFamily: 'Poppins-Regular',
   },
-  info_image: {
-    borderRadius: 20,
-    backgroundColor: COLORS.Dark_Blue,
-    width: 70,
-    height: 70,
-  },
-  edit_Icon: {
+
+  editIcon: {
     color: COLORS.Dark_Blue,
-    fontSize: 25,
+    fontSize: hp(3),
     alignSelf: 'center',
   },
 
-  bottom_Button: {
+  bottomButton: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    height: 70,
-    marginRight: 20,
-    marginTop: 20,
-    marginBottom: 5,
-    marginBottom: 20,
+    marginTop: hp(2),
+    marginBottom: hp(2),
   },
-  bottom_Button1: {
-    width: 140,
+  bottomButton1: {
+    width: wp(35),
     backgroundColor: COLORS.light_Blue,
     color: COLORS.Dark_Blue,
     alignContent: 'center',
@@ -82,97 +87,98 @@ const styles = StyleSheet.create({
     borderColor: COLORS.Dark_Blue,
     borderWidth: 1,
   },
-  bottom_Button2: {
-    width: 140,
+  bottomButton2: {
+    width: wp(35),
     borderRadius: 20,
     backgroundColor: COLORS.Dark_Blue,
     borderColor: COLORS.Dark_Blue,
     padding: 5,
     borderWidth: 1,
-    marginLeft: 10,
   },
-  button_text1: {
+  buttontext1: {
     alignSelf: 'center',
     fontSize: 15,
     fontFamily: 'Poppins-Bold',
     color: COLORS.black,
   },
-  button_text2: {
+  buttontext2: {
     alignSelf: 'center',
     fontSize: 15,
     fontFamily: 'Poppins-Bold',
     color: COLORS.white_white,
   },
-  bottom_Card: {
-    height: 90,
-    marginRight: 15,
-    backgroundColor: COLORS.shadow_Blue,
-    borderRadius: 20,
-    marginBottom: 20,
-  },
-  bottom_Card_Container: {
+  bottomCardContainer: {
+    height: hp(8),
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    backgroundColor: COLORS.Dark_White,
+    shadowColor: COLORS.black,
+    elevation: 3,
+    shadowOpacity: 5,
+    shadowRadius: 20,
+    borderRadius: 20,
+    marginTop: hp(2),
   },
-  bottom_Card_Image: {
-    height: 65,
-    width: 60,
-    borderRadius: 10,
-    marginTop: 15,
-    marginLeft: 15,
-  },
-  bottom_Card_Text: {
-    marginRight: 60,
-  },
-  bottom_Card_Person_Icon: {
-    color: COLORS.Dark_Blue,
-    fontSize: 30,
-    marginTop: 10,
+  bottomCardText: {
+    width: wp('63%'),
+    marginLeft: wp(2),
     alignSelf: 'center',
   },
-  bottom_Card_person: {
-    height: 60,
-    width: 60,
+  bottomCardDeleteText1: {
+    fontFamily: 'Poppins-Medium',
+    fontSize: hp(2),
+    color: COLORS.Red,
+  },
+  bottomCardPersonIcon: {
+    color: COLORS.Dark_Blue,
+    fontSize: hp(3),
+    alignSelf: 'center',
+  },
+  bottomCardperson: {
+    height: hp(6),
+    width: wp(13),
     marginLeft: 10,
     borderColor: COLORS.Dark_Blue,
     borderWidth: 1,
     borderRadius: 15,
-    opacity: 0.8,
+    justifyContent: 'center',
     alignSelf: 'center',
   },
-  bottom_Card_Text1: {
-    fontFamily: 'Poppins-Bold',
-    fontSize: 13,
-    alignContent: 'center',
-    marginRight: 10,
-    marginTop: 20,
-    padding: 10,
-    color: COLORS.black,
-  },
-  bottom_Card_Icon: {
-    fontSize: 35,
+  bottomCardDeleteperson: {
+    height: hp(6),
+    width: wp(13),
+    marginLeft: 10,
+    borderColor: COLORS.Red,
+    borderWidth: 1,
+    borderRadius: 15,
+    justifyContent: 'center',
     alignSelf: 'center',
-    justifyContent: 'flex-end',
+  },
+  bottomCardText1: {
+    fontFamily: 'Poppins-Medium',
+    fontSize: hp(2),
     color: COLORS.black,
-    marginRight: 10,
   },
-  bottom_Context_Container: {
-    marginLeft: 20,
-    marginRight: 20,
-    marginTop: 10,
+  bottomCardIcon: {
+    fontSize: hp(3.5),
+    alignSelf: 'center',
+    color: COLORS.Dark_Blue,
   },
-
+  bottomCardDeleteIcon: {
+    color: COLORS.Red,
+    fontSize: hp(3),
+    alignSelf: 'center',
+  },
+  bottomCardDeleteIcon2: {
+    color: COLORS.Red,
+    fontSize: hp(3.5),
+    alignSelf: 'center',
+  },
   lastContainer: {
     marginLeft: 20,
     marginRight: 20,
   },
-  bottom_Card_Text_Logout: {
-    fontFamily: 'Poppins-Bold',
-    fontSize: 15,
-    marginRight: 40,
-    marginTop: 20,
-    padding: 10,
-    color: COLORS.black,
+  footerView: {
+    marginTop: hp(13),
   },
 });
 export {styles};

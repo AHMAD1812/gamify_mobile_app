@@ -62,18 +62,20 @@ const Categories = ({navigation}) => {
 
       <FlatList
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          marginLeft: 10,
+          padding: 10,
+        }}
         style={styles.bottomContainer}
         data={DATA}
         numColumns={2}
         renderItem={({item}) => {
           return (
-            <View style={styles.top_Row}>
-              <View style={styles.top_Button}>
-                <TouchableOpacity onPress={() => navigation.navigate('Tabs')}>
-                  <Image source={{uri: item.image}} style={styles.image} />
-                  <Text style={styles.text}>{item.title}</Text>
-                </TouchableOpacity>
-              </View>
+            <View style={styles.top_Button}>
+              <TouchableOpacity onPress={() => navigation.navigate('Tabs')}>
+                <Image source={{uri: item.image}} style={styles.image} />
+                <Text style={styles.text}>{item.title}</Text>
+              </TouchableOpacity>
             </View>
           );
         }}
