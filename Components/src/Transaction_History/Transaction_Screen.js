@@ -22,7 +22,7 @@ const Transaction_Screen = ({navigation}) => {
             onPress={() => navigation.navigate('')}
             style={styles.card_Container}>
             <Image
-              source={require('../../../assets/face1.jpg')}
+              source={require('../../../assets/faces/face1.jpg')}
               style={styles.bottom_Card_Image}
             />
             <Text style={styles.card_heading}>Android School </Text>
@@ -35,7 +35,7 @@ const Transaction_Screen = ({navigation}) => {
             onPress={() => navigation.navigate('')}
             style={styles.card_Container}>
             <Image
-              source={require('../../../assets/face1.jpg')}
+              source={require('../../../assets/faces/face1.jpg')}
               style={styles.bottom_Card_Image}
             />
             <Text style={styles.card_heading}>Mobile responsive </Text>

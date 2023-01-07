@@ -1,88 +1,105 @@
 import {StyleSheet, View} from 'react-native';
 import {COLORS} from '../../../Constants/Colors';
+import {
+  widthPercentageToDP as wp,
+  heightPercentageToDP as hp,
+} from 'react-native-responsive-screen';
+
 const styles = StyleSheet.create({
   mainContainer: {
     backgroundColor: COLORS.Dark_White,
     flex: 1,
-    height: '100%',
+    height: hp('100%'),
+    width: wp('100%'),
   },
-  bottom_Container: {
-    marginLeft: 20,
-    marginRight: 20,
-    width: '90%',
-    height: '100%',
+  bottomContainer: {
+    marginLeft: wp(3),
+    marginRight: wp(3),
+    marginTop: hp(5),
     backgroundColor: COLORS.Dark_White,
   },
   images: {
     alignSelf: 'center',
-    width: 100,
-    height: 100,
+    width: wp(25),
+    height: wp(25),
     borderRadius: 20,
-    marginTop: 40,
   },
-  camera_Card: {
-    backgroundColor: COLORS.graycolor,
-    marginLeft: 90,
-    marginTop: -30,
-    height: 45,
-    width: 45,
-    borderRadius: 15,
+  cameraCard: {
+    backgroundColor: COLORS.Dark_Blue,
+    marginLeft: wp(20),
+    marginTop: hp(-4),
+    height: hp(5),
+    width: hp(5),
+    borderRadius: 10,
     alignSelf: 'center',
+    justifyContent: 'center',
   },
   camera: {
-    fontSize: 25,
+    fontSize: hp(3),
     color: COLORS.Dark_White,
     alignSelf: 'center',
-    alignContent: 'center',
-    alignItems: 'center',
-    marginTop: 8,
+  },
+  headingView: {
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+    marginTop: hp(2),
   },
   heading: {
-    fontFamily: 'Poppins_Bold',
-    color: COLORS.black,
-    fontSize: 18,
+    fontFamily: 'Poppins-Medium',
+    color: COLORS.Dark_Blue,
+    fontSize: hp(2.3),
+    marginTop: hp(3),
   },
-  bottom_Card_Container: {
+  bottomCardContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    height: 70,
-    marginTop: 5,
-  },
-  bottom_Card_Person_Icon: {
-    color: COLORS.black,
-    fontSize: 25,
-    marginTop: 10,
-    alignSelf: 'center',
-  },
-  bottom_Card_person: {
-    height: 50,
-    width: 50,
-    marginLeft: 10,
-    borderRadius: 15,
-    opacity: 0.8,
+    height: hp(8),
     alignContent: 'center',
-    marginTop: 10,
+    alignItems: 'center',
+    marginTop: hp(1),
+    backgroundColor: COLORS.Dark_White,
+    shadowColor: COLORS.black,
+    elevation: 3,
+    shadowOpacity: 5,
+    shadowRadius: 20,
+    borderRadius: 20,
   },
-  bottom_Card_Text1: {
-    fontFamily: 'Poppins-Bold',
-    fontSize: 14,
+  bottomCardPersonIcon: {
+    color: COLORS.Dark_White,
+    fontSize: hp(3),
+    marginTop: 10,
     alignSelf: 'center',
-    marginLeft: 5,
-    marginTop: 20,
+  },
+  bottomCardperson: {
+    height: hp(6),
+    width: wp(12),
+    marginLeft: wp(3),
+    borderRadius: 15,
+    backgroundColor: COLORS.Dark_Blue,
+  },
+  bottomCardText1: {
+    fontFamily: 'Poppins-Medium',
+    fontSize: hp(2),
     color: COLORS.black,
   },
-  bottom_Card_Icon: {
-    fontSize: 25,
+  bottomCardIcon: {
+    fontSize: hp(3),
     alignSelf: 'center',
     justifyContent: 'flex-end',
-    color: COLORS.black,
-    marginRight: 10,
+    color: COLORS.Dark_Blue,
+    marginRight: wp(1),
   },
-  bottom_Context_Container: {
+  bottomContextContainer: {
     marginLeft: 20,
     marginRight: 20,
     marginTop: 10,
   },
-  bottom_Card_Text: {},
+  bottomCardText: {
+    width: wp('75%'),
+  },
+  bottomCardTextToggle: {
+    width: wp('60%'),
+    marginLeft: wp(1),
+  },
 });
 export {styles};

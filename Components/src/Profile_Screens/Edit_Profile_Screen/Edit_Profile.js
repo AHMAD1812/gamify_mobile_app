@@ -1,199 +1,125 @@
 import React, {useState} from 'react';
 import {styles} from '../Edit_Profile_Screen/styles';
-import {Text, View, ScrollView, TouchableOpacity, Image} from 'react-native';
+import {View, Image} from 'react-native';
 import {Card, Switch} from 'react-native-paper';
 import Icon from 'react-native-vector-icons/Ionicons';
 import ICONS from 'react-native-vector-icons/Feather';
 import IcOnS from 'react-native-vector-icons/Fontisto';
 import {COLORS} from '../../../Constants/Colors';
+import Text from '../../../Custom/CustomText';
 
 const Edit_Profile = ({navigation}) => {
   const [switchOn, setSwitchOn] = useState(false);
   const [switchon, setSwitchon] = useState(false);
 
   return (
-    <ScrollView style={{backgroundColor: COLORS.Dark_White}}>
-      <View style={styles.mainContainer}>
-        <View style={styles.bottom_Container}>
-          <Image
-            style={styles.images}
-            source={require('../../../../assets/face1.jpg')}
-          />
-          <Card style={styles.camera_Card}>
-            <ICONS name="camera" style={styles.camera} />
-          </Card>
+    <View style={styles.mainContainer}>
+      <View style={styles.bottomContainer}>
+        <Image
+          style={styles.images}
+          source={require('../../../../assets/faces/face1.jpg')}
+        />
+        <View style={styles.cameraCard}>
+          <ICONS name="camera" style={styles.camera} />
+        </View>
+        <View style={styles.headingView}>
           <Text style={styles.heading}>Personal Info </Text>
-          <View style={styles.bottom_Card_Container}>
-            <View
-              style={{
-                height: 90,
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              }}>
-              <Card style={styles.bottom_Card_person}>
-                <TouchableOpacity>
-                  <Icon
-                    name="person-outline"
-                    style={styles.bottom_Card_Person_Icon}
-                  />
-                </TouchableOpacity>
-              </Card>
-              <TouchableOpacity>
-                <View style={styles.bottom_Card_Text}>
-                  <Text style={styles.bottom_Card_Text1}>Brook Lyn</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-            <ICONS name="edit-3" style={styles.bottom_Card_Icon} />
+          <ICONS name="edit-3" style={styles.bottomCardIcon} />
+        </View>
+        <View style={styles.bottomCardContainer}>
+          <View style={styles.bottomCardperson}>
+            <Icon name="person-outline" style={styles.bottomCardPersonIcon} />
           </View>
-          <View style={styles.bottom_Card_Container}>
-            <View
-              style={{
-                height: 90,
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              }}>
-              <Card style={styles.bottom_Card_person}>
-                <TouchableOpacity>
-                  <IcOnS name="email" style={styles.bottom_Card_Person_Icon} />
-                </TouchableOpacity>
-              </Card>
-              <TouchableOpacity>
-                <View style={styles.bottom_Card_Text}>
-                  <Text style={styles.bottom_Card_Text1}>
-                    brooklyn@gmail.com
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-            <ICONS name="edit-3" style={styles.bottom_Card_Icon} />
-          </View>
-          <View style={styles.bottom_Card_Container}>
-            <View
-              style={{
-                height: 90,
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              }}>
-              <Card style={styles.bottom_Card_person}>
-                <TouchableOpacity>
-                  <ICONS name="phone" style={styles.bottom_Card_Person_Icon} />
-                </TouchableOpacity>
-              </Card>
-              <TouchableOpacity>
-                <View style={styles.bottom_Card_Text}>
-                  <Text style={styles.bottom_Card_Text1}>(480)555-0103</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-            <ICONS name="edit-3" style={styles.bottom_Card_Icon} />
-          </View>
-          <View style={styles.bottom_Card_Container}>
-            <View
-              style={{
-                height: 90,
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              }}>
-              <Card style={styles.bottom_Card_person}>
-                <TouchableOpacity>
-                  <ICONS name="lock" style={styles.bottom_Card_Person_Icon} />
-                </TouchableOpacity>
-              </Card>
-              <TouchableOpacity>
-                <View style={styles.bottom_Card_Text}>
-                  <Text style={styles.bottom_Card_Text1}>*********</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-            <ICONS name="edit-3" style={styles.bottom_Card_Icon} />
-          </View>
-          <Text style={styles.heading}>Settings</Text>
-
-          <View style={styles.bottom_Card_Container}>
-            <View
-              style={{
-                height: 90,
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              }}>
-              <Card style={styles.bottom_Card_person}>
-                <TouchableOpacity
-                  onPress={() => navigation.navigate('Transaction History')}>
-                  <IcOnS name="file-1" style={styles.bottom_Card_Person_Icon} />
-                </TouchableOpacity>
-              </Card>
-              <TouchableOpacity>
-                <View style={styles.bottom_Card_Text}>
-                  <Text style={styles.bottom_Card_Text1}>Pages</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-            <Icon name="arrow-forward" style={styles.bottom_Card_Icon} />
-          </View>
-          <View style={styles.bottom_Card_Container}>
-            <View
-              style={{
-                height: 90,
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              }}>
-              <Card style={styles.bottom_Card_person}>
-                <TouchableOpacity>
-                  <Icon
-                    name="notifications-outline"
-                    style={styles.bottom_Card_Person_Icon}
-                  />
-                </TouchableOpacity>
-              </Card>
-              <TouchableOpacity>
-                <View style={styles.bottom_Card_Text}>
-                  <Text style={styles.bottom_Card_Text1}>
-                    New Course Notification
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-            <Switch
-              value={switchon}
-              onValueChange={() => {
-                setSwitchon(!switchon);
-              }}
-            />
-          </View>
-          <View style={styles.bottom_Card_Container}>
-            <View
-              style={{
-                height: 90,
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-              }}>
-              <Card style={styles.bottom_Card_person}>
-                <TouchableOpacity>
-                  <Icon
-                    name="md-videocam-outline"
-                    style={styles.bottom_Card_Person_Icon}
-                  />
-                </TouchableOpacity>
-              </Card>
-              <TouchableOpacity>
-                <View style={styles.bottom_Card_Text}>
-                  <Text style={styles.bottom_Card_Text1}>Study</Text>
-                </View>
-              </TouchableOpacity>
-            </View>
-            {/* <ICONS name="edit-3" style={styles.bottom_Card_Icon} />
-             */}
-            <Switch
-              value={switchOn}
-              onValueChange={() => {
-                setSwitchOn(!switchOn);
-              }}
-            />
+          <View style={styles.bottomCardText}>
+            <Text numberOfLines={1} style={styles.bottomCardText1}>
+              Hamza Shah
+            </Text>
           </View>
         </View>
+        <View style={styles.bottomCardContainer}>
+          <View style={styles.bottomCardperson}>
+            <IcOnS name="email" style={styles.bottomCardPersonIcon} />
+          </View>
+          <View style={styles.bottomCardText}>
+            <Text numberOfLines={1} style={styles.bottomCardText1}>
+              gamifyUs@gmail.com
+            </Text>
+          </View>
+        </View>
+        <View style={styles.bottomCardContainer}>
+          <View style={styles.bottomCardperson}>
+            <ICONS name="phone" style={styles.bottomCardPersonIcon} />
+          </View>
+          <View style={styles.bottomCardText}>
+            <Text numberOfLines={1} style={styles.bottomCardText1}>
+              0320-1234567
+            </Text>
+          </View>
+        </View>
+        <View style={styles.bottomCardContainer}>
+          <View style={styles.bottomCardperson}>
+            <ICONS name="lock" style={styles.bottomCardPersonIcon} />
+          </View>
+          <View style={styles.bottomCardText}>
+            <Text numberOfLines={1} style={styles.bottomCardText1}>
+              Hamza123*
+            </Text>
+          </View>
+        </View>
+
+        <Text style={styles.heading}>Settings</Text>
+        <View style={styles.bottomCardContainer}>
+          <View style={styles.bottomCardperson}>
+            <IcOnS name="file-1" style={styles.bottomCardPersonIcon} />
+          </View>
+          <View style={styles.bottomCardText}>
+            <Text numberOfLines={1} style={styles.bottomCardText1}>
+              Pages
+            </Text>
+          </View>
+        </View>
+        <View style={styles.bottomCardContainer}>
+          <View style={styles.bottomCardperson}>
+            <Icon
+              name="notifications-outline"
+              style={styles.bottomCardPersonIcon}
+            />
+          </View>
+          <View style={styles.bottomCardTextToggle}>
+            <Text numberOfLines={1} style={styles.bottomCardText1}>
+              Course Notification
+            </Text>
+          </View>
+          <Switch
+            value={switchOn}
+            trackColor={{true: COLORS.Dark_Blue, false: COLORS.graycolor}}
+            onValueChange={() => {
+              setSwitchOn(!switchOn);
+            }}
+          />
+        </View>
+        <View style={styles.bottomCardContainer}>
+          <View style={styles.bottomCardperson}>
+            <Icon
+              name="md-videocam-outline"
+              style={styles.bottomCardPersonIcon}
+            />
+          </View>
+          <View style={styles.bottomCardTextToggle}>
+            <Text numberOfLines={1} style={styles.bottomCardText1}>
+              Video Notification
+            </Text>
+          </View>
+          <Switch
+            value={switchon}
+            trackColor={{true: COLORS.Dark_Blue, false: COLORS.graycolor}}
+            onValueChange={() => {
+              setSwitchon(!switchon);
+            }}
+          />
+        </View>
       </View>
-    </ScrollView>
+    </View>
   );
 };
 

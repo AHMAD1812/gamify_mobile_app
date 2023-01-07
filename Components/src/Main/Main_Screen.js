@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {styles} from '../Main/styles';
+import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import ICON from 'react-native-vector-icons/EvilIcons';
 import {Card, Searchbar} from 'react-native-paper';
 import Text from '../../Custom/CustomText';
@@ -12,7 +13,7 @@ const Main_Screen = ({navigation}) => {
         'https://newevolutiondesigns.com/images/freebies/colorful-background-1.jpg',
       startimage:
         'https://img.freepik.com/free-vector/start_53876-25533.jpg?w=2000',
-      heading: 'Mobile Development',
+      heading: 'Mobile Development ',
       name: 'Hamza Shah',
       rating: '4.9',
       Price: '$75.00',
@@ -40,7 +41,7 @@ const Main_Screen = ({navigation}) => {
   ];
   const DATA = [
     {
-      title: 'Web Design',
+      title: 'Web Design and analysis',
       image:
         'https://newevolutiondesigns.com/images/freebies/colorful-background-1.jpg',
     },
@@ -92,42 +93,42 @@ const Main_Screen = ({navigation}) => {
   ];
   const Courses = [
     {
-      Time: '49:00',
+      Time: '4:00',
       Price: '$75.00',
       title: 'Web Design',
       image:
         'https://newevolutiondesigns.com/images/freebies/colorful-background-1.jpg',
     },
     {
-      Time: '49:00',
+      Time: '39:00',
       Price: '$75.00',
       title: 'Illustration',
       image:
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
     },
     {
-      Time: '49:00',
+      Time: '45:00',
       title: 'UI UX Design',
       Price: '$75.00',
       image:
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
     },
     {
-      Time: '49:00',
+      Time: '1:10:2',
       title: 'Graphic Design',
       Price: '$75.00',
       image:
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
     },
     {
-      Time: '49:00',
+      Time: '60:00',
       title: 'Marketing',
       Price: '$75.00',
       image:
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRstUU4apM_Nyc0Pw0fFdavFn-agmIDVILVIQ&usqp=CAU',
     },
     {
-      Time: '49:00',
+      Time: '4:10:5',
       title: 'Article Writting',
       Price: '$75.00',
       image:
@@ -181,7 +182,7 @@ const Main_Screen = ({navigation}) => {
                 <View style={styles.container1}>
                   <View style={styles.ratings}>
                     <Image
-                      onPress={() => navigation.navigate('Courses')}
+                      onPress={() => navigation.navigate('videoplayer')}
                       source={{
                         uri: item.startimage,
                       }}
@@ -189,11 +190,17 @@ const Main_Screen = ({navigation}) => {
                     />
                     <Text style={styles.ratings_Txt}>{item.rating}</Text>
                   </View>
-                  <Image
-                    source={{uri: item.image}}
-                    style={styles.container1_Image}
-                  />
-                  <Text style={styles.conatiner1_Heading}>{item.heading}</Text>
+                  <TouchableOpacity
+                    style={styles.container1Image}
+                    onPress={() => navigation.navigate('videoplayer')}>
+                    <Image
+                      source={{uri: item.image}}
+                      style={styles.container1_Image}
+                    />
+                  </TouchableOpacity>
+                  <Text numberoflines={3} style={styles.conatiner1_Heading}>
+                    {item.heading}
+                  </Text>
                   <Text style={styles.conatiner1_Txt1}>{item.name}</Text>
                   <Text style={styles.conatiner1_Price}>{item.Price}</Text>
                 </View>
@@ -214,13 +221,15 @@ const Main_Screen = ({navigation}) => {
             horizontal={true}
             renderItem={({item}) => {
               return (
-                <TouchableOpacity style={styles.top_Button}>
-                  <Image
-                    source={{uri: item.image}}
-                    style={styles.categories_Image}
-                  />
-                  <Text style={styles.categories_Text}>{item.title}</Text>
-                </TouchableOpacity>
+                <View style={styles.categoriesView}>
+                  <TouchableOpacity style={styles.top_Button}>
+                    <Image
+                      source={{uri: item.image}}
+                      style={styles.categories_Image}
+                    />
+                    <Text style={styles.categories_Text}>{item.title}</Text>
+                  </TouchableOpacity>
+                </View>
               );
             }}
           />
@@ -234,22 +243,25 @@ const Main_Screen = ({navigation}) => {
           <FlatList
             data={Courses}
             showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{marginLeft: 7, padding: 7}}
+            contentContainerStyle={{
+              marginLeft: 7,
+              padding: 7,
+              marginTop: wp(3),
+            }}
             renderItem={({item}) => {
               return (
-                <Card style={styles.bottom_Card}>
-                  <View style={styles.bottom_Card_Container}>
-                    <Image
-                      source={{uri: item.image}}
-                      style={styles.bottom_Card_Image}
-                    />
-                    <View style={styles.bottom_Card_Text}>
-                      <Text style={styles.bottom_Card_Text1}>{item.title}</Text>
-                      <Text style={styles.bottom_Card_Text2}>{item.Time}</Text>
-                    </View>
-                    <Text style={styles.bottom_Card_Price}>{item.Price}</Text>
+                <View style={styles.bottom_Card_Container}>
+                  <Image
+                    source={{uri: item.image}}
+                    style={styles.bottom_Card_Image}
+                  />
+                  <View style={styles.titleView}>
+                    <Text numberOfLines={1} style={styles.bottom_Card_Text1}>
+                      {item.title}
+                    </Text>
                   </View>
-                </Card>
+                  <Text style={styles.bottom_Card_Text2}>{item.Time}</Text>
+                </View>
               );
             }}
           />

@@ -147,7 +147,7 @@ const Popularity = ({navigation}) => {
             <Card style={styles.card_Review}>
               <View style={styles.horizontal_review}>
                 <Image
-                  source={require('../../../assets/face1.jpg')}
+                  source={require('../../../assets/faces/face1.jpg')}
                   style={styles.Riview_Image}
                 />
                 <Text style={styles.Riview_Name}>Hamza Shah</Text>
@@ -161,7 +161,7 @@ const Popularity = ({navigation}) => {
             <Card style={styles.card_Review}>
               <View style={styles.horizontal_review}>
                 <Image
-                  source={require('../../../assets/face1.jpg')}
+                  source={require('../../../assets/faces/face1.jpg')}
                   style={styles.Riview_Image}
                 />
                 <Text style={styles.Riview_Name}>Ahmad Imran</Text>
@@ -175,7 +175,7 @@ const Popularity = ({navigation}) => {
             <Card>
               <View style={styles.horizontal_review}>
                 <Image
-                  source={require('../../../assets/face1.jpg')}
+                  source={require('../../../assets/faces/face1.jpg')}
                   style={styles.Riview_Image}
                 />
                 <Text style={styles.Riview_Name}>Farhan Tariq</Text>

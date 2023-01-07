@@ -3,7 +3,6 @@ import {styles} from '../MyCourseVideo/styles';
 import {Text, View, ScrollView, TouchableOpacity, Image} from 'react-native';
 import {Card, Searchbar} from 'react-native-paper';
 import Icon from 'react-native-vector-icons/Ionicons';
-import {COLORS} from '../../Constants/Color';
 import ICONS from 'react-native-vector-icons/FontAwesome5';
 import Video from 'react-native-video';
 const BuyCourse = ({navigation}) => {
@@ -49,7 +48,7 @@ const BuyCourse = ({navigation}) => {
                 <Text style={styles.container_Text2}>Files</Text>
               </TouchableOpacity>
               <TouchableOpacity
-                onPress={() => navigation.navigate('Video_Chat')}
+                onPress={() => navigation.navigate('VideoChat')}
                 style={styles.container_Icons}>
                 <Icon name="paper-plane" style={styles.icon2} />
 

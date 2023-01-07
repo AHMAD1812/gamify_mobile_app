@@ -3,22 +3,60 @@ import {styles} from '../MyCourses/styles';
 import {Card} from 'react-native-paper';
 import Icon from 'react-native-vector-icons/Ionicons';
 import ICON from 'react-native-vector-icons/EvilIcons';
-
+import Text from '../../Custom/CustomText';
 import {
-  Text,
   View,
   ScrollView,
   TouchableOpacity,
   Image,
   ImageBackground,
 } from 'react-native';
+import {FlatList} from 'react-native-gesture-handler';
 const MyCourse_Screen = ({navigation}) => {
+  const Data = [
+    {
+      image:
+        'https://newevolutiondesigns.com/images/freebies/colorful-background-1.jpg',
+      Title: 'UIUX Design',
+      Time: '1:10:5',
+    },
+    {
+      image:
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
+      Title: 'UIUX Design',
+      Time: '1:10:5',
+    },
+    {
+      image:
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEBgEH6Gc71mQhNHvJq3IXupdfgUrVFf_fw&usqp=CAU',
+      Title: 'UIUX Design',
+      Time: '1:10:5',
+    },
+    {
+      image:
+        'https://newevolutiondesigns.com/images/freebies/colorful-background-1.jpg',
+      Title: 'UIUX Design',
+      Time: '1:10:5',
+    },
+    {
+      image:
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
+      Title: 'UIUX Design',
+      Time: '1:10:5',
+    },
+    {
+      image:
+        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEBgEH6Gc71mQhNHvJq3IXupdfgUrVFf_fw&usqp=CAU',
+      Title: 'UIUX Design',
+      Time: '1:10:5',
+    },
+  ];
   return (
-    <ScrollView style={{height: 1700}}>
-      <View style={styles.mainContainer}>
+    <View style={styles.screenContainer}>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.bottomContainer}>
           <View style={styles.top_Icons}>
-            <Text style={styles.text}>Hi Hamza,</Text>
+            <Text style={styles.text}>Hi Hamza</Text>
             <View style={styles.setWidth}>
               <Card style={styles.icon_card}>
                 <TouchableOpacity>
@@ -38,148 +76,66 @@ const MyCourse_Screen = ({navigation}) => {
           <View style={styles.week_Row}>
             <Text style={styles.week_Row_txt1}>My Courses</Text>
           </View>
-          <ScrollView style={styles.scrollView} horizontal={true}>
-            <View style={styles.container1}>
-              <Card style={styles.cards}>
-                <ImageBackground
-                  source={require('../../../assets/UIUXDesign.jpg')}
-                  style={styles.container1_Image}
-                  imageStyle={{borderRadius: 25}}
-                />
-                <Card style={styles.nested_Card}>
-                  <TouchableOpacity
-                    onPress={() => navigation.navigate('MyCourses2')}>
-                    <Text style={styles.nested_Card_Text1}>UI UX Basic</Text>
-                    <Text style={styles.nested_Card_Text2}>3 of 5 Chapter</Text>
-                  </TouchableOpacity>
-                </Card>
-              </Card>
-            </View>
-            <View style={styles.container1}>
-              <Card style={styles.cards}>
-                <ImageBackground
-                  source={require('../../../assets/ArticleWritting.jpg')}
-                  style={styles.container1_Image}
-                  imageStyle={{borderRadius: 25}}
-                />
-                <Card style={styles.nested_Card}>
-                  <TouchableOpacity onPress={() => navigation.navigate('')}>
-                    <Text style={styles.nested_Card_Text1}>Canva</Text>
-                    <Text style={styles.nested_Card_Text2}>2 of 6 Chapter</Text>
-                  </TouchableOpacity>
-                </Card>
-              </Card>
-            </View>
-            <View style={styles.container1}>
-              <Card style={styles.cards}>
-                <ImageBackground
-                  source={require('../../../assets/GraphicDesign.jpg')}
-                  style={styles.container1_Image}
-                  imageStyle={{borderRadius: 25}}
-                />
-                <Card style={styles.nested_Card}>
-                  <TouchableOpacity onPress={() => navigation.navigate('')}>
-                    <Text style={styles.nested_Card_Text1}>Android</Text>
-                    <Text style={styles.nested_Card_Text2}>1 of 4 Chapter</Text>
-                  </TouchableOpacity>
-                </Card>
-              </Card>
-            </View>
-          </ScrollView>
+          <FlatList
+            horizontal={true}
+            contentContainerStyle={{marginLeft: 7, padding: 7}}
+            showsHorizontalScrollIndicator={false}
+            data={Data}
+            renderItem={({item}) => {
+              return (
+                <View style={styles.container1}>
+                  <View style={styles.container1_Image}>
+                    <Image
+                      source={{uri: item.image}}
+                      style={styles.container1_Image}
+                      imageStyle={{borderRadius: 25}}
+                    />
+                  </View>
+                  <Card style={styles.nested_Card}>
+                    <TouchableOpacity
+                      onPress={() => navigation.navigate('MyCourses2')}>
+                      <Text style={styles.nested_Card_Text1}>{item.Title}</Text>
+                      <Text style={styles.nested_Card_Text2}>{item.Time}</Text>
+                    </TouchableOpacity>
+                  </Card>
+                </View>
+              );
+            }}
+          />
           <View style={styles.categories_Row}>
             <Text style={styles.week_Row_txt1}>Previous items</Text>
             <TouchableOpacity>
               <Text style={styles.week_Row_txt2}>See all</Text>
             </TouchableOpacity>
           </View>
-
-          <Card style={styles.bottom_Card}>
-            <TouchableOpacity style={styles.bottom_Card_Container}>
-              <View
-                style={{
-                  width: 250,
-                  height: 90,
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                }}>
-                <Image
-                  source={require('../../../assets/webDesign.jpg')}
-                  style={styles.bottom_Card_Image}
-                />
-                <View style={styles.bottom_Card_Text}>
-                  <Text style={styles.bottom_Card_Text1}>SEO like a pro</Text>
-                  <Text style={styles.bottom_Card_Text2}>25% done</Text>
+          <FlatList
+            contentContainerStyle={{marginLeft: 7, padding: 7}}
+            data={Data}
+            renderItem={({item}) => {
+              return (
+                <View style={styles.bottom_Card_Container}>
+                  <View style={styles.cardView}>
+                    <Image
+                      source={{uri: item.image}}
+                      style={styles.bottom_Card_Image}
+                    />
+                    <View style={styles.bottom_Card_Text}>
+                      <Text numberOfLines={1} style={styles.bottom_Card_Text1}>
+                        SEO like a pro
+                      </Text>
+                      <Text numberOfLines={1} style={styles.bottom_Card_Text2}>
+                        {item.Title}
+                      </Text>
+                    </View>
+                  </View>
+                  <Icon name="arrow-forward" style={styles.bottom_Card_Icon} />
                 </View>
-              </View>
-              <Icon name="arrow-forward" style={styles.bottom_Card_Icon} />
-            </TouchableOpacity>
-          </Card>
-          <Card style={styles.bottom_Card}>
-            <TouchableOpacity style={styles.bottom_Card_Container}>
-              <View
-                style={{
-                  width: 270,
-                  height: 90,
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                }}>
-                <Image
-                  source={require('../../../assets/UIUXDesign.jpg')}
-                  style={styles.bottom_Card_Image}
-                />
-                <View style={styles.bottom_Card_Text}>
-                  <Text style={styles.bottom_Card_Text1}>Android School</Text>
-                  <Text style={styles.bottom_Card_Text2}>25% done</Text>
-                </View>
-              </View>
-              <Icon name="arrow-forward" style={styles.bottom_Card_Icon} />
-            </TouchableOpacity>
-          </Card>
-          <Card style={styles.bottom_Card}>
-            <TouchableOpacity style={styles.bottom_Card_Container}>
-              <View
-                style={{
-                  width: 250,
-                  height: 90,
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                }}>
-                <Image
-                  source={require('../../../assets/Illustration.jpg')}
-                  style={styles.bottom_Card_Image}
-                />
-                <View style={styles.bottom_Card_Text}>
-                  <Text style={styles.bottom_Card_Text1}>Color Theory</Text>
-                  <Text style={styles.bottom_Card_Text2}>25% done</Text>
-                </View>
-              </View>
-              <Icon name="arrow-forward" style={styles.bottom_Card_Icon} />
-            </TouchableOpacity>
-          </Card>
-          <Card style={styles.bottom_Card}>
-            <TouchableOpacity style={styles.bottom_Card_Container}>
-              <View
-                style={{
-                  width: 280,
-                  height: 90,
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                }}>
-                <Image
-                  source={require('../../../assets/Marketing.jpg')}
-                  style={styles.bottom_Card_Image}
-                />
-                <View style={styles.bottom_Card_Text}>
-                  <Text style={styles.bottom_Card_Text1}>Social Marketing</Text>
-                  <Text style={styles.bottom_Card_Text2}>25% done</Text>
-                </View>
-              </View>
-              <Icon name="arrow-forward" style={styles.bottom_Card_Icon} />
-            </TouchableOpacity>
-          </Card>
+              );
+            }}
+          />
         </View>
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 };
 
