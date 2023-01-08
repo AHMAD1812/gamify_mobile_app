@@ -40,13 +40,12 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarAllowFontScaling: false,
-          tabBarLabel: 'Chat',
           headerShown: false,
           tabBarIcon: ({color, size}) => (
             <Icon name="chatbox-outline" color={color} size={size} />
           ),
         }}
-        name="Chat"
+        name="VideoChat"
         component={VideoChat}
       />
       <Tab.Screen

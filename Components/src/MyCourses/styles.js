@@ -77,7 +77,6 @@ const styles = StyleSheet.create({
   },
 
   container1: {
-    backgroundColor: COLORS.Dark_Blue,
     width: wp(60),
     shadowColor: COLORS.black,
     elevation: 3,
@@ -86,7 +85,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     borderRadius: 20,
     marginRight: wp(4),
-    marginBottom: hp(1),
+    marginBottom: hp(2.2),
   },
 
   nested_Card: {

@@ -34,7 +34,8 @@ const Videoplayer = ({navigation}) => {
           controls={true}
           resizeMode="cover"
           hideShutterView={true}
-          paused={true}
+          paused={false}
+          repeat={true}
         />
       </View>
       <View style={styles.bottom_Container}>

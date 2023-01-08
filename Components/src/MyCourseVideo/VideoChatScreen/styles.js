@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
     height: wp(14),
     width: wp(14),
     marginLeft: wp(1),
-    borderRadius: 25,
+    borderRadius: 30,
   },
   textContainer: {
     width: wp('57%'),

@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   TextInput,
 } from 'react-native';
+import {COLORS} from '../../Constants/Colors';
 import Text from '../../Custom/CustomText';
 import {styles} from '../SetPassword_Screen/styles';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -26,6 +27,7 @@ const SetNewPassword = ({navigation}) => {
         <View style={styles.inputs_Container}>
           <TextInput
             allowFontScaling={false}
+            placeholderTextColor={COLORS.black}
             secureTextEntry={isPasswordSecure}
             style={styles.textInputs}
             placeholder="Enter Old Password"
@@ -45,6 +47,7 @@ const SetNewPassword = ({navigation}) => {
             secureTextEntry={isPasswordSecure2}
             style={styles.textInputs}
             allowFontScaling={false}
+            placeholderTextColor={COLORS.black}
             placeholder="Enter New Password"
           />
           <Icon
@@ -62,6 +65,7 @@ const SetNewPassword = ({navigation}) => {
             allowFontScaling={false}
             secureTextEntry={isPasswordSecure3}
             style={styles.textInputs}
+            placeholderTextColor={COLORS.black}
             placeholder="Confirm Password"
           />
           <Icon

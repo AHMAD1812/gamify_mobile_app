@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     padding: wp(2),
     fontSize: wp(5),
     fontFamily: 'Poppins-Medium',
-    color: COLORS.black,
+    color: COLORS.Dark_Blue,
   },
   button_text2: {
     textAlign: 'center',

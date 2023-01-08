@@ -91,7 +91,11 @@ const VideoChat = ({navigation}) => {
                   navigation.navigate('Chat', {username: item.userName})
                 }
                 style={styles.container}>
-                <Image style={styles.dp} source={item.userImage} />
+                <Image
+                  resizeMode="contain"
+                  style={styles.dp}
+                  source={item.userImage}
+                />
                 <View style={styles.textContainer}>
                   <Text numberOfLines={1} style={styles.Name}>
                     {item.userName}

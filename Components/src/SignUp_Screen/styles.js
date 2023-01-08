@@ -6,16 +6,11 @@ import {
 } from 'react-native-responsive-screen';
 const styles = StyleSheet.create({
   mainContainer: {
-    height: hp('95%'),
+    height: hp('100%'),
     width: wp('100%'),
     flex: 1,
   },
-  bottomContainer: {
-    marginLeft: wp(5),
-    flex: 1,
-    height: hp(20),
-    marginRight: wp(5),
-  },
+
   text_Container: {
     alignItems: 'center',
   },
@@ -23,7 +18,7 @@ const styles = StyleSheet.create({
   first_Heading: {
     fontFamily: 'Poppins-SemiBold',
     fontSize: hp(3),
-    marginTop: 10,
+    marginTop: hp(5),
     color: COLORS.black,
   },
   first_Para: {
@@ -31,32 +26,7 @@ const styles = StyleSheet.create({
     fontSize: hp(2),
     color: COLORS.black,
   },
-  top_Buttons: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: wp('75%'),
-    alignSelf: 'center',
-    height: hp(10),
-    borderRadius: 20,
-    marginTop: hp(3),
-  },
-  top_First_Button: {
-    width: wp(35),
-    fontFamily: 'Poppins-Regular',
-    borderWidth: 2,
-    // padding: hp(2),
-    justifyContent: 'center',
-    alignItems: 'center',
-    alignSelf: 'center',
-    borderRadius: 20,
-    height: hp(13),
-    backgroundColor: COLORS.Dark_Blue,
-    borderColor: COLORS.Light_White,
-  },
-  text: {
-    color: COLORS.Dark_White,
-    fontSize: hp(3),
-  },
+
   inputs_Container: {
     marginTop: hp(2),
     borderRadius: 10,
@@ -99,14 +69,13 @@ const styles = StyleSheet.create({
   signin_Button: {
     width: wp('90%'),
     fontFamily: 'Poppins-Medium',
-    backgroundColor: COLORS.Light_White,
+    backgroundColor: COLORS.Dark_Off_White,
     padding: 10,
     alignItems: 'center',
     alignSelf: 'center',
     borderWidth: 1,
     borderRadius: 20,
-    borderColor: COLORS.Light_White,
-    bottom: 20,
+    borderColor: COLORS.Dark_Off_White,
   },
   textInputs: {
     fontSize: hp(2.5),
@@ -115,7 +84,6 @@ const styles = StyleSheet.create({
   },
   footer: {
     justifyContent: 'flex-end',
-    flexDirection: 'column',
     flex: 1,
     bottom: 5,
   },
