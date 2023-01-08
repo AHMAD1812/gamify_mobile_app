@@ -16,4 +16,5 @@ export const COLORS = {
   shadow_Blue: '#f7fbfd',
   Dark_Off_White: '#E2E2E2',
   Red: '#ff0000',
+  white: '#F5F5F5',
 };

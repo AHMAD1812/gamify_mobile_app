@@ -1,8 +1,8 @@
-import Icon from 'react-native-vector-icons/Ionicons';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import Icon from 'react-native-vector-icons/Ionicons';
 import Main_Screen from '../src/Main/Main_Screen';
+import VideoChat from '../src/MyCourseVideo/VideoChatScreen/VideoChat';
 import MyCourse_Screen from '../src/MyCourses/MyCourse_Screen';
-import SearchFile from '../src/Top_Search/Search_File';
 import Profile from '../src/Profile_Screens/My_Profile_Screen/Profile';
 const Tab = createBottomTabNavigator();
 const Tabs = () => {
@@ -36,6 +36,18 @@ const Tabs = () => {
         }}
         name="MyCourses"
         component={MyCourse_Screen}
+      />
+      <Tab.Screen
+        options={{
+          tabBarAllowFontScaling: false,
+          tabBarLabel: 'Chat',
+          headerShown: false,
+          tabBarIcon: ({color, size}) => (
+            <Icon name="chatbox-outline" color={color} size={size} />
+          ),
+        }}
+        name="Chat"
+        component={VideoChat}
       />
       <Tab.Screen
         options={{

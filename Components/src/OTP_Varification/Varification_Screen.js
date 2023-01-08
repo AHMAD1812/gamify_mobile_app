@@ -17,9 +17,7 @@ const Varification = ({navigation}) => {
         <View style={styles.bottomContainer}>
           <Image
             style={styles.image}
-            source={{
-              uri: 'https://thumbs.dreamstime.com/b/password-reset-icon-apps-vector-eps-file-easy-to-edit-password-reset-icon-apps-vector-244006775.jpg',
-            }}
+            source={require('../../../assets/images/verification.png')}
           />
           <View>
             <Text style={styles.heading}>Varification</Text>
@@ -35,7 +33,7 @@ const Varification = ({navigation}) => {
           <Text style={styles.para2}>
             Did't Recieve the verification OTP?{'  '}
             <Text>
-              <Text style={styles.resend_Txt}>Resend again</Text>
+              <Text style={styles.resend_Txt}>Resend</Text>
             </Text>
           </Text>
 

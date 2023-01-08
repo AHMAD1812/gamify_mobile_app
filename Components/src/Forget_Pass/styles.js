@@ -17,8 +17,9 @@ const styles = StyleSheet.create({
     marginTop: hp(10),
   },
   image: {
-    height: hp(30),
-    width: hp(30),
+    height: hp(25),
+    width: wp(70),
+    borderRadius: 30,
     alignSelf: 'center',
   },
   inputs_Container: {

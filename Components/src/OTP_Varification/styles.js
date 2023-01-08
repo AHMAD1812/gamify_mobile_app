@@ -17,8 +17,10 @@ const styles = StyleSheet.create({
     marginRight: wp(5),
   },
   image: {
+    marginTop: wp(3),
     height: hp(25),
-    width: hp(25),
+    width: wp(70),
+    borderRadius: 30,
     alignSelf: 'center',
   },
   heading: {
@@ -54,8 +56,11 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   para2: {
+    textAlign: 'right',
     color: COLORS.black,
-    fontSize: hp(1.9),
+    fontSize: hp(2),
+    // backgroundColor: COLORS.Red,
+    width: wp('90%'),
     marginTop: hp(1.5),
   },
   resend_Txt: {
@@ -65,20 +70,22 @@ const styles = StyleSheet.create({
   },
 
   button: {
-    width: '55%',
+    width: wp('90%'),
     height: hp(7),
-    backgroundColor: COLORS.shadow_Blue,
+    marginTop: hp(3),
+    fontFamily: 'Poppins-Medium',
+    backgroundColor: COLORS.Dark_Blue,
+    padding: hp(1),
+    alignItems: 'center',
     alignSelf: 'center',
-    justifyContent: 'center',
     borderWidth: 1,
     borderRadius: 20,
     borderColor: COLORS.Dark_Blue,
-    marginTop: hp(3.5),
+    justifyContent: 'center',
   },
   textInput: {
-    fontSize: hp(2.4),
-    textAlign: 'center',
-    color: COLORS.Dark_Blue,
+    fontSize: hp(2.5),
+    color: COLORS.Dark_White,
     fontFamily: 'Poppins-Medium',
   },
 });

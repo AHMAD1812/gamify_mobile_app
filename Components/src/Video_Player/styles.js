@@ -177,28 +177,51 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins-Medium',
   },
   modal: {
-    backgroundColor: COLORS.Dark_White,
-    height: hp(20),
+    backgroundColor: COLORS.white,
+    height: hp(30),
     borderRadius: 20,
     width: wp(80),
     alignSelf: 'center',
   },
 
-  text: {flex: 1},
   block: {
-    height: hp(5),
-    width: wp(30),
+    height: hp(6),
+    width: wp('40%'),
     backgroundColor: COLORS.Dark_Blue,
     borderRadius: 20,
     justifyContent: 'center',
     alignSelf: 'center',
     marginBottom: wp(2),
   },
+  modalTextheading: {
+    color: COLORS.Dark_Blue,
+    fontSize: wp(6),
+    textAlign: 'center',
+    fontFamily: 'Poppins-Bold',
+  },
+  modalText: {
+    color: COLORS.Dark_Blue,
+    fontSize: wp(6),
+    textAlign: 'center',
+    marginTop: wp(2),
+    fontFamily: 'Poppins-Medium',
+  },
   buttonTxt: {
     fontSize: wp(6),
     color: COLORS.Dark_White,
     textAlign: 'center',
     fontFamily: 'Poppins-Medium',
+  },
+  FlatList: {
+    marginBottom: wp(3),
+  },
+  text: {
+    flex: 1,
+  },
+  modalImage: {
+    height: wp(20),
+    width: wp(20),
+    alignSelf: 'center',
   },
 });
 export {styles};

@@ -1,16 +1,17 @@
-import React, {useState} from 'react';
-import {styles} from '../Main/styles';
+import React from 'react';
+import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
+import {FlatList, TextInput} from 'react-native-gesture-handler';
+import {Card, Searchbar} from 'react-native-paper';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import ICON from 'react-native-vector-icons/EvilIcons';
-import {Card, Searchbar} from 'react-native-paper';
+import Octicons from 'react-native-vector-icons/Octicons';
 import Text from '../../Custom/CustomText';
-import {FlatList} from 'react-native-gesture-handler';
-import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
+import {styles} from '../Main/styles';
 const Main_Screen = ({navigation}) => {
   const Data = [
     {
       image:
-        'https://newevolutiondesigns.com/images/freebies/colorful-background-1.jpg',
+        'https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MXx8YW5kcm9pZCUyMGFwcCUyMGRldmVsb3BtZW50fGVufDB8fDB8fA%3D%3D&w=1000&q=80',
       startimage:
         'https://img.freepik.com/free-vector/start_53876-25533.jpg?w=2000',
       heading: 'Mobile Development ',
@@ -20,7 +21,7 @@ const Main_Screen = ({navigation}) => {
     },
     {
       image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
+        'https://images.unsplash.com/photo-1658204212985-e0126040f88f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=862&q=80',
       startimage:
         'https://img.freepik.com/free-vector/start_53876-25533.jpg?w=2000',
       heading: 'UIUX Design',
@@ -30,7 +31,7 @@ const Main_Screen = ({navigation}) => {
     },
     {
       image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEBgEH6Gc71mQhNHvJq3IXupdfgUrVFf_fw&usqp=CAU',
+        'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=876&q=80',
       startimage:
         'https://img.freepik.com/free-vector/start_53876-25533.jpg?w=2000',
       heading: 'Marketing',
@@ -41,100 +42,77 @@ const Main_Screen = ({navigation}) => {
   ];
   const DATA = [
     {
-      title: 'Web Design and analysis',
+      title: 'Mobile Development',
+      Time: '4:00',
+      Price: '$75.00',
       image:
-        'https://newevolutiondesigns.com/images/freebies/colorful-background-1.jpg',
+        'https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MXx8YW5kcm9pZCUyMGFwcCUyMGRldmVsb3BtZW50fGVufDB8fDB8fA%3D%3D&w=1000&q=80',
     },
     {
       title: 'Illustration',
+      Time: '4:00',
+      Price: '$75.00',
       image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
+        'https://media.istockphoto.com/id/1141314072/photo/books-of-training-and-development-in-front-grey-wall.jpg?b=1&s=170667a&w=0&k=20&c=SKtEPltRjZ0BiQTpWXAa5hlDGgQBZsa0v0Swh5qbkX8=',
     },
     {
       title: 'UIUX Design',
+      Time: '4:00',
+      Price: '$75.00',
       image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
+        'https://images.unsplash.com/photo-1658204212985-e0126040f88f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=862&q=80',
     },
     {
       title: 'Graphics Design',
+      Time: '4:00',
+      Price: '$75.00',
       image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
+        'https://media.istockphoto.com/id/1280385511/photo/colorful-background.jpg?b=1&s=170667a&w=0&k=20&c=MuV8KwtwQ7Zc7wN5SoGyS0IcBKGCp8GvtQi-MwNdjzM=',
     },
     {
       title: 'Marketting',
+      Time: '4:00',
+      Price: '$75.00',
       image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRstUU4apM_Nyc0Pw0fFdavFn-agmIDVILVIQ&usqp=CAU',
+        'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=876&q=80',
     },
     {
       title: 'Article Writting',
+      Time: '4:00',
+      Price: '$75.00',
       image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEBgEH6Gc71mQhNHvJq3IXupdfgUrVFf_fw&usqp=CAU',
+        'https://images.unsplash.com/photo-1657615291686-faf7df10b1c8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8OHx8QXJ0aWNhbCUyMFdyaXR0aW5nfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60',
     },
     {
       title: 'Web Development',
+      Time: '4:00',
+      Price: '$75.00',
       image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEBgEH6Gc71mQhNHvJq3IXupdfgUrVFf_fw&usqp=CAU',
+        'https://images.unsplash.com/photo-1593720213428-28a5b9e94613?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8V2ViJTIwRGV2ZWxvcG1lbnR8ZW58MHx8MHx8&auto=format&fit=crop&w=500&q=60',
     },
     {
       title: 'Python',
+      Time: '4:00',
+      Price: '$75.00',
       image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
+        'https://media.istockphoto.com/id/1354397311/photo/top-view-of-laptop-with-text-python.jpg?b=1&s=170667a&w=0&k=20&c=8Umw4ppPIo6F9hySZBBTrhff6MRRLsqCbYw9juYZHrQ=',
     },
     {
       title: 'Artificial Intelligence',
+      Time: '4:00',
+      Price: '$75.00',
       image:
-        'https://newevolutiondesigns.com/images/freebies/colorful-background-1.jpg',
+        'https://media.istockphoto.com/id/1387900612/photo/automation-data-analytic-with-robot-and-digital-visualization-for-big-data-scientist.jpg?b=1&s=170667a&w=0&k=20&c=y04l1VybMF6_DfQqJD9s675R9DCxGr9dOnGrFCDEpxI=',
     },
     {
       title: 'Advance  Web',
-      image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEBgEH6Gc71mQhNHvJq3IXupdfgUrVFf_fw&usqp=CAU',
-    },
-  ];
-  const Courses = [
-    {
       Time: '4:00',
       Price: '$75.00',
-      title: 'Web Design',
       image:
-        'https://newevolutiondesigns.com/images/freebies/colorful-background-1.jpg',
-    },
-    {
-      Time: '39:00',
-      Price: '$75.00',
-      title: 'Illustration',
-      image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
-    },
-    {
-      Time: '45:00',
-      title: 'UI UX Design',
-      Price: '$75.00',
-      image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
-    },
-    {
-      Time: '1:10:2',
-      title: 'Graphic Design',
-      Price: '$75.00',
-      image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFFEX8pdP0d8KFmrmdGY_DooLk65Er_i2FZQ&usqp=CAU',
-    },
-    {
-      Time: '60:00',
-      title: 'Marketing',
-      Price: '$75.00',
-      image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRstUU4apM_Nyc0Pw0fFdavFn-agmIDVILVIQ&usqp=CAU',
-    },
-    {
-      Time: '4:10:5',
-      title: 'Article Writting',
-      Price: '$75.00',
-      image:
-        'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEBgEH6Gc71mQhNHvJq3IXupdfgUrVFf_fw&usqp=CAU',
+        'https://media.istockphoto.com/id/1190110382/photo/social-media-concept.jpg?b=1&s=170667a&w=0&k=20&c=trmjbgLOUGPniqhG6CQzavR8gjV8_FIvFKUkZY_lRuo=',
     },
   ];
+
   return (
     <View style={styles.screenContainer}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -156,12 +134,18 @@ const Main_Screen = ({navigation}) => {
           </View>
           <Text style={styles.text2}>Lets Start Learning</Text>
           <View style={styles.searchbar}>
-            <Searchbar
+            <View
               style={styles.search}
-              onIconPress={() => navigation.navigate('Search_File')}
-              placeholder="Search Topic/Courses"
-              allowFontScaling={false}
-            />
+              onIconPress={() => navigation.navigate('Search_File')}>
+              <Octicons name="search" style={styles.searchIcon} />
+
+              <TextInput style={styles.searchText} placeholder="Search" />
+            </View>
+            <TouchableOpacity
+              style={{justifyContent: 'center'}}
+              onPress={() => navigation.navigate('Filter')}>
+              <Octicons name="filter" style={styles.filter} />
+            </TouchableOpacity>
           </View>
         </View>
         <View style={styles.bottomContainer2}>
@@ -182,7 +166,7 @@ const Main_Screen = ({navigation}) => {
                 <View style={styles.container1}>
                   <View style={styles.ratings}>
                     <Image
-                      onPress={() => navigation.navigate('videoplayer')}
+                      onPress={() => navigation.navigate('Courses')}
                       source={{
                         uri: item.startimage,
                       }}
@@ -192,7 +176,7 @@ const Main_Screen = ({navigation}) => {
                   </View>
                   <TouchableOpacity
                     style={styles.container1Image}
-                    onPress={() => navigation.navigate('videoplayer')}>
+                    onPress={() => navigation.navigate('Courses')}>
                     <Image
                       source={{uri: item.image}}
                       style={styles.container1_Image}
@@ -241,7 +225,7 @@ const Main_Screen = ({navigation}) => {
             </TouchableOpacity>
           </View>
           <FlatList
-            data={Courses}
+            data={DATA}
             showsHorizontalScrollIndicator={false}
             contentContainerStyle={{
               marginLeft: 7,

@@ -19,7 +19,7 @@ const Forgot_Password = ({navigation}) => {
         <View style={styles.bottomContainer}>
           <Image
             style={styles.image}
-            source={require('../../../assets/ForgetPassword.png')}
+            source={require('../../../assets/images/forgotpasssword.png')}
           />
           <View style={styles.inputs_Container}>
             <TextInput

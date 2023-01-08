@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
   top_Icons: {
     flexDirection: 'row',
     marginTop: hp(2),
-    marginLeft: wp(3),
+    alignSelf: 'center',
     width: wp('92%'),
     height: hp(5),
     justifyContent: 'space-between',
@@ -55,16 +55,34 @@ const styles = StyleSheet.create({
     marginLeft: wp(3),
     fontFamily: 'Poppins-Medium',
   },
+  searchText: {
+    width: wp('70%'),
+  },
   search: {
     borderRadius: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  filter: {
+    color: COLORS.Dark_Blue,
+    fontSize: wp(6),
+    alignSelf: 'center',
+    marginLeft: wp(5),
+  },
+  searchIcon: {
+    color: COLORS.Dark_Blue,
+    fontSize: wp(6),
   },
   searchbar: {
-    marginLeft: wp(3),
+    alignSelf: 'center',
+    backgroundColor: COLORS.Dark_White,
     marginTop: hp(2),
-    borderWidth: 1,
-    borderRadius: 10,
     width: wp('92%'),
-    borderColor: COLORS.Dark_Blue,
+    height: hp(5),
+    flexDirection: 'row',
+    borderRadius: 10,
+    // padding: 10,
+    paddingHorizontal: 10,
   },
   bottomContainer2: {
     backgroundColor: COLORS.Dark_White,

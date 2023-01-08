@@ -14,19 +14,22 @@ const styles = StyleSheet.create({
     // aspectRatio: 1 / 1.9,
   },
   bottomContainer: {
-    // backgroundColor: COLORS.Orangecolor,
-    flex: 1,
+    // marginLeft: wp(10),
+    // marginRight: wp(10),
   },
   image: {
+    marginTop: hp(3),
+    marginBottom: wp(3),
     height: hp(25),
-    width: hp(25),
-    marginTop: hp(5),
+    width: wp(70),
+    borderRadius: 30,
     alignSelf: 'center',
   },
   inputs_Container: {
+    width: wp('92%'),
     marginTop: hp(1),
     borderRadius: 10,
-    justifyContent: 'center',
+    alignSelf: 'center',
     height: hp(7),
     borderColor: COLORS.Dark_Blue,
     borderWidth: 1,
@@ -43,6 +46,7 @@ const styles = StyleSheet.create({
   },
   eyeIcon: {
     fontSize: hp(4),
+    marginRight: wp(2),
     alignSelf: 'center',
     color: COLORS.Dark_Blue,
   },
@@ -55,7 +59,7 @@ const styles = StyleSheet.create({
   },
 
   signin_Button: {
-    width: wp('90%'),
+    width: wp('92%'),
     height: hp(7),
     marginTop: hp(3),
     fontFamily: 'Poppins-Medium',

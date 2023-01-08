@@ -1,7 +1,8 @@
 import React, {useCallback, useState} from 'react';
 import {styles} from '../Filter_Screen/styles';
 import CheckBox from '@react-native-community/checkbox';
-import {Text, View, TouchableOpacity, Image} from 'react-native';
+import {View, TouchableOpacity, Image} from 'react-native';
+import Text from '../../Custom/CustomText';
 import {Card} from 'react-native-paper';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Slider from '@react-native-community/slider';
@@ -36,42 +37,36 @@ const Filter_Screen = ({navigation}) => {
           </View>
           <Text style={styles.Type_Heading}>Class Level</Text>
           <View>
-            <Card style={styles.Card}>
-              <View style={styles.checkbox_Card}>
-                <CheckBox
-                  value={isSelected}
-                  onValueChange={setSelection}
-                  tintColors={{true: '#3454b4', false: 'black'}}
-                />
-                <Text style={styles.checkbox_Txt}>
-                  Bigenners {isSelected ? '' : ''}
-                </Text>
-              </View>
-            </Card>
-            <Card style={styles.Card}>
-              <View style={styles.checkbox_Card}>
-                <CheckBox
-                  value={Selected}
-                  onValueChange={Selection}
-                  tintColors={{true: '#3454b4', false: 'black'}}
-                />
-                <Text style={styles.checkbox_Txt}>
-                  Intermediate {isSelected ? '' : ''}
-                </Text>
-              </View>
-            </Card>
-            <Card style={styles.Card}>
-              <View style={styles.checkbox_Card}>
-                <CheckBox
-                  value={isSelect}
-                  onValueChange={setSelect}
-                  tintColors={{true: '#3454b4', false: 'black'}}
-                />
-                <Text style={styles.checkbox_Txt}>
-                  Advanced {isSelected ? '' : ''}
-                </Text>
-              </View>
-            </Card>
+            <View style={styles.Card}>
+              <CheckBox
+                value={isSelected}
+                onValueChange={setSelection}
+                tintColors={{true: '#3454b4', false: 'black'}}
+              />
+              <Text style={styles.checkbox_Txt}>
+                Bigenners {isSelected ? '' : ''}
+              </Text>
+            </View>
+            <View style={styles.Card}>
+              <CheckBox
+                value={Selected}
+                onValueChange={Selection}
+                tintColors={{true: '#3454b4', false: 'black'}}
+              />
+              <Text style={styles.checkbox_Txt}>
+                Intermediate {isSelected ? '' : ''}
+              </Text>
+            </View>
+            <View style={styles.Card}>
+              <CheckBox
+                value={isSelect}
+                onValueChange={setSelect}
+                tintColors={{true: '#3454b4', false: 'black'}}
+              />
+              <Text style={styles.checkbox_Txt}>
+                Advanced {isSelected ? '' : ''}
+              </Text>
+            </View>
           </View>
           <Text style={styles.Type_Heading}>Class Length</Text>
           <Slider
@@ -95,16 +90,16 @@ const Filter_Screen = ({navigation}) => {
             <Text style={{fontSize: 18, color: '#3454b4'}}>{Range}</Text>
           </View>
         </View>
-        <View style={styles.bottom_Button}>
-          <TouchableOpacity style={styles.bottom_Button1}>
-            <Text style={styles.button_text1}>Reset</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => navigation.navigate('Notification')}
-            style={styles.bottom_Button2}>
-            <Text style={styles.button_text2}>Next</Text>
-          </TouchableOpacity>
-        </View>
+      </View>
+      <View style={styles.bottom_Button}>
+        <TouchableOpacity style={styles.bottom_Button1}>
+          <Text style={styles.button_text1}>Reset</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          // onPress={() => navigation.navigate('Notification')}
+          style={styles.bottom_Button2}>
+          <Text style={styles.button_text2}>Next</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );

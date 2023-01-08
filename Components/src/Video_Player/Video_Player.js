@@ -99,6 +99,7 @@ const Videoplayer = ({navigation}) => {
 
         {LFC && (
           <FlatList
+            style={styles.FlatList}
             data={Data}
             renderItem={({item}) => {
               return (
@@ -175,7 +176,14 @@ const Videoplayer = ({navigation}) => {
       <Modal onBackButtonPress={handleModal} isVisible={isModal}>
         <View style={styles.modal}>
           <View style={styles.text}>
-            <Text style={styles.buttontext2}>Course Add to your List</Text>
+            <Image
+              style={styles.modalImage}
+              source={{
+                uri: 'https://freepngimg.com/save/107722-verified-badge-facebook-free-download-png-hd/940x930',
+              }}
+            />
+            <Text style={styles.modalTextheading}>Sucess!</Text>
+            <Text style={styles.modalText}>Course Add to your List</Text>
           </View>
 
           <TouchableOpacity style={styles.block} onPress={handleModal}>

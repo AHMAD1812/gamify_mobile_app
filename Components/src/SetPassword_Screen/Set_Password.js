@@ -18,13 +18,11 @@ const SetNewPassword = ({navigation}) => {
 
   return (
     <View style={styles.mainContainer}>
+      <Image
+        style={styles.image}
+        source={require('../../../assets/images/newPassword.png')}
+      />
       <View style={styles.bottomContainer}>
-        <Image
-          style={styles.image}
-          source={{
-            uri: 'https://thumbs.dreamstime.com/b/password-reset-icon-apps-vector-eps-file-easy-to-edit-password-reset-icon-apps-vector-244006775.jpg',
-          }}
-        />
         <View style={styles.inputs_Container}>
           <TextInput
             allowFontScaling={false}
@@ -76,13 +74,13 @@ const SetNewPassword = ({navigation}) => {
             style={styles.eyeIcon}
           />
         </View>
-      </View>
-      <View style={styles.bottomView}>
-        <TouchableOpacity
-          onPress={() => navigation.navigate('Categories')}
-          style={styles.signin_Button}>
-          <Text style={styles.btnText}>Confirm</Text>
-        </TouchableOpacity>
+        <View style={styles.bottomView}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Categories')}
+            style={styles.signin_Button}>
+            <Text style={styles.btnText}>Confirm</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </View>
   );
