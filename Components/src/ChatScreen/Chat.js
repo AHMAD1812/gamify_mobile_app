@@ -14,6 +14,7 @@ const Chat = ({navigation}) => {
       {
         _id: 1,
         text: 'Hello developer',
+        
         createdAt: new Date(),
         user: {
           _id: 2,

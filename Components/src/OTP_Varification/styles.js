@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   para2: {
-    textAlign: 'right',
+    textAlign: 'center',
     color: COLORS.black,
     fontSize: hp(2),
     // backgroundColor: COLORS.Red,
@@ -87,6 +87,27 @@ const styles = StyleSheet.create({
     fontSize: hp(2.5),
     color: COLORS.Dark_White,
     fontFamily: 'Poppins-Medium',
+  },
+  codeFieldRoot: {
+    marginTop: hp(5),
+  },
+  cell: {
+    width: wp(10),
+    height: hp(6),
+    backgroundColor: COLORS.Dark_White,
+    elevation: 1,
+    lineHeight: hp(5),
+    fontSize: hp(3.5),
+    color: COLORS.Dark_Blue,
+    // borderWidth: 1,
+    borderColor: COLORS.ImageBorder,
+    textAlign: 'center',
+    justifyContent: 'center',
+    borderRadius: 10,
+  },
+  focusCell: {
+    borderColor: COLORS.Dark_Blue,
+    borderWidth: 1,
   },
 });
 export {styles};
