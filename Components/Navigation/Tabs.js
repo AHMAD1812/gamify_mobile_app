@@ -1,9 +1,9 @@
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/Ionicons';
-import Main_Screen from '../src/Main/Main_Screen';
-import VideoChat from '../src/MyCourseVideo/VideoChatScreen/VideoChat';
-import MyCourse_Screen from '../src/MyCourses/MyCourse_Screen';
-import Profile from '../src/Profile_Screens/My_Profile_Screen/Profile';
+import MainScreen from '../src/MainScreen/index';
+import VideoChat from '../src/VideoChat/index';
+import MyCourseScreen from '../src/MyCourses';
+import Profile from '../src/ProfileScreens/Profile/index';
 const Tab = createBottomTabNavigator();
 const Tabs = () => {
   return (
@@ -23,7 +23,7 @@ const Tabs = () => {
           ),
         }}
         name="MainScreen"
-        component={Main_Screen}
+        component={MainScreen}
       />
       <Tab.Screen
         options={{
@@ -35,7 +35,7 @@ const Tabs = () => {
           ),
         }}
         name="MyCourses"
-        component={MyCourse_Screen}
+        component={MyCourseScreen}
       />
       <Tab.Screen
         options={{

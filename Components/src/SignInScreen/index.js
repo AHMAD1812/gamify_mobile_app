@@ -1,0 +1,124 @@
+import React, {useState, useEffect} from 'react';
+import createStyle, {styles} from './styles';
+import Icon from 'react-native-vector-icons/Ionicons';
+import TextInput from '../../Custom/CustomTextInput';
+import Button from '../../Custom/CustomButton';
+import {useThemeAwareObject} from '../../Theme';
+import {View, TouchableOpacity, ScrollView} from 'react-native';
+import Text from '../../Custom/CustomText';
+import {Formik} from 'formik';
+import * as yup from 'yup';
+
+const loginValidationSchema = yup.object().shape({
+  email: yup
+    .string()
+    .email('Please enter valid email')
+    .required('Email address is required'),
+  password: yup
+    .string()
+    .min(8, ({min}) => `Password must be at least ${min} character`)
+    .required('Password is required')
+    .matches(
+      /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
+      'Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and One Special Case Character',
+    ),
+});
+const SignIn = ({navigation}) => {
+  const styles = useThemeAwareObject(createStyle);
+  const [isPasswordSecure, setIsPasswordSecure] = useState(true);
+
+  return (
+    <Formik
+      initialValues={{email: '', password: ''}}
+      validateOnMount={true}
+      validationSchema={loginValidationSchema}
+      onSubmit={values => navigation.navigate('Categories')}>
+      {({
+        handleChange,
+        handleBlur,
+        handleSubmit,
+        values,
+        touched,
+        errors,
+        isValid,
+      }) => (
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          style={styles.mainContainer}>
+          <View style={styles.bottomContainer}>
+            <View style={styles.textContainer}>
+              <Text style={styles.firstHeading}>Welcome Back</Text>
+              <Text Text={false} style={styles.firstPara}>
+                Create new Account if you don't have
+              </Text>
+            </View>
+            <View style={styles.textInputContainer}>
+              <TextInput
+                placeholderTextColor={styles.placeholderTextColor}
+                keyboardType="email-address"
+                onChangeText={handleChange('email')}
+                onBlur={handleBlur('email')}
+                value={values.email}
+                style={styles.inputsContainer}
+                placeholder={'Enter Email Here'}
+              />
+              {errors.email && touched.email && (
+                <Text style={styles.errors}>{errors.email}</Text>
+              )}
+              <TextInput
+                placeholderTextColor={styles.placeholderTextColor}
+                secureTextEntry={isPasswordSecure}
+                onChangeText={handleChange('password')}
+                onBlur={handleBlur('password')}
+                value={values.password}
+                style={styles.inputsContainer}
+                placeholder={'Enter Password Here'}
+                icon={
+                  <Icon
+                    name={isPasswordSecure ? 'eye-off' : 'eye-outline'}
+                    onPress={() => {
+                      isPasswordSecure
+                        ? setIsPasswordSecure(false)
+                        : setIsPasswordSecure(true);
+                    }}
+                    style={styles.eyeIcon}
+                  />
+                }
+              />
+              {errors.password && touched.password && (
+                <Text style={styles.errors}>{errors.password}</Text>
+              )}
+            </View>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('ForgotPassword')}
+              style={styles.forgetView}>
+              <Text style={styles.forgetText}>Forget password?</Text>
+            </TouchableOpacity>
+
+            <Button
+              textStyle={styles.btnText}
+              text={'SignIn'}
+              style={styles.signInbutton}
+              onPress={() => {
+                handleSubmit();
+              }}
+            />
+          </View>
+          <View style={styles.footer}>
+            <Text style={styles.bottomText}>Dont't Have an Account?</Text>
+
+            <Button
+              onPress={() => navigation.navigate('SignUp')}
+              textStyle={styles.signUpBtnText}
+              text={'SignUp'}
+              style={styles.signupButton}
+            />
+          </View>
+        </ScrollView>
+      )}
+    </Formik>
+  );
+};
+
+export default SignIn;
