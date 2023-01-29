@@ -1,50 +1,48 @@
 import React, {useState} from 'react';
 import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
+import Modal from 'react-native-modal';
 import ICONS from 'react-native-vector-icons/FontAwesome5';
 import Icon from 'react-native-vector-icons/Ionicons';
-import Modal from 'react-native-modal';
-import {COLORS} from '../../Constants/Colors';
 import Text from '../../Custom/CustomText';
-import {styles} from './styles';
-const Courses = ({navigation}) => {
+import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
+const CourseDetail = ({navigation}) => {
   const [isModal, setisModal] = useState(false);
   const handleModal = () => setisModal(!isModal);
-
+  const styles = useThemeAwareObject(createStyle);
   return (
     <View style={styles.mainContainer}>
-      <View style={styles.bottom_Container}>
-        <TouchableOpacity>
-          <Image
-            source={{
-              uri: 'https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MXx8YW5kcm9pZCUyMGFwcCUyMGRldmVsb3BtZW50fGVufDB8fDB8fA%3D%3D&w=1000&q=80',
-            }}
-            style={styles.image}
-          />
-        </TouchableOpacity>
-        <View style={styles.headingView}>
-          <Text style={styles.firstHeading}>App Development</Text>
-          <View style={styles.containerCourseTime}>
-            <ICONS name="clock" size={20} color={COLORS.Orangecolor} />
-            <Text style={styles.courseTime}>2h 30m</Text>
-          </View>
+      <View style={styles.bottomContainer}>
+        <Image
+          source={{
+            uri: 'https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MXx8YW5kcm9pZCUyMGFwcCUyMGRldmVsb3BtZW50fGVufDB8fDB8fA%3D%3D&w=1000&q=80',
+          }}
+          style={styles.image}
+        />
+        <Text numberOfLines={1} style={styles.firstHeading}>
+          App Development
+        </Text>
+        <View style={styles.containerCourseTime}>
+          <ICONS name="clock" size={20} color={styles.courseTime.color} />
+          <Text style={styles.courseTime}>2h 30m</Text>
         </View>
-        <View style={styles.container_LFC}>
-          <TouchableOpacity style={styles.container_Icons}>
+        <View style={styles.containerLFC}>
+          <TouchableOpacity style={styles.containerIcons}>
             <Icon name="folder" style={styles.icons} />
-            <Text style={styles.container_Text}>Description</Text>
+            <Text style={styles.containerText}>Description</Text>
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => navigation.navigate('VideoChat')}
-            style={styles.container_Icons}>
+            style={styles.containerIcons}>
             <Icon name="paper-plane" style={styles.icons} />
 
-            <Text style={styles.container_Text}>chat</Text>
+            <Text style={styles.containerText}>chat</Text>
           </TouchableOpacity>
         </View>
       </View>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={styles.card_ScrollView}>
+        style={styles.cardScrollView}>
         <Text style={styles.descriptionText}>
           Android is a mobile operating system based on a modified version of
           the Linux kernel and other open-source software, designed primarily
@@ -60,14 +58,14 @@ const Courses = ({navigation}) => {
           for touchscreen mobile devices such as smartphones and tablets.
         </Text>
       </ScrollView>
-      <View style={styles.bottom_Button}>
-        <TouchableOpacity style={styles.bottom_Button1}>
-          <Text style={styles.button_text1}>Add Cart</Text>
+      <View style={styles.bottomButton}>
+        <TouchableOpacity style={styles.addCartBtn}>
+          <Text style={styles.addcartText}>Add Cart</Text>
         </TouchableOpacity>
         <TouchableOpacity
           onPress={() => handleModal()}
-          style={styles.bottom_Button2}>
-          <Text style={styles.button_text2}>Buy Now</Text>
+          style={styles.buyNowBtn}>
+          <Text style={styles.buyNowText}>Buy Now</Text>
         </TouchableOpacity>
       </View>
       <Modal onBackButtonPress={handleModal} isVisible={isModal}>
@@ -80,7 +78,9 @@ const Courses = ({navigation}) => {
               }}
             />
             <Text style={styles.modalTextheading}>Sucess!</Text>
-            <Text style={styles.modalText}>Course Add to your List</Text>
+            <Text style={styles.modalText}>
+              Course Add to your List successfully
+            </Text>
           </View>
 
           <TouchableOpacity style={styles.block} onPress={handleModal}>
@@ -91,5 +91,4 @@ const Courses = ({navigation}) => {
     </View>
   );
 };
-
-export default Courses;
+export default CourseDetail;

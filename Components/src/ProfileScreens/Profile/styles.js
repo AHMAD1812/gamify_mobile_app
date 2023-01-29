@@ -4,181 +4,176 @@ import {
 } from 'react-native-responsive-screen';
 import {StyleSheet, View} from 'react-native';
 import {COLORS} from '../../../Constants/Colors';
-const styles = StyleSheet.create({
-  mainContainer: {
-    height: hp('100%'),
-    width: wp('100%'),
-    backgroundColor: COLORS.Dark_White,
-  },
-  topView: {
-    width: wp('100%'),
-    height: hp(23),
-    backgroundColor: COLORS.Dark_Blue,
-    borderBottomEndRadius: 30,
-    borderBottomStartRadius: 30,
-  },
-  title: {
-    fontSize: hp(2.5),
-    marginLeft: wp(5),
-    color: COLORS.Dark_White,
-    fontFamily: 'Poppins-Bold',
-    marginTop: hp(2),
-  },
-  bottomContainer: {
-    backgroundColor: COLORS.Dark_White,
-    width: wp('84%'),
-    alignSelf: 'center',
-    marginTop: hp(-15),
-    borderRadius: 30,
-    shadowColor: COLORS.black,
-    shadowOpacity: 0.2,
-    elevation: 5,
-  },
-  profileView: {
-    marginLeft: wp(5),
-    marginRight: wp(5),
-    marginTop: hp(1),
-  },
+const createStyle = theme => {
+  const styles = StyleSheet.create({
+    mainContainer: {
+      backgroundColor: theme.color.backgroundColor,
+      flex: 1,
+    },
+    topView: {
+      height: hp(23),
+      backgroundColor: theme.color.primaryColor,
+      borderBottomEndRadius: theme.radius.radius4,
+      borderBottomStartRadius: theme.radius.radius4,
+    },
+    title: {
+      fontSize: theme.size.medium,
+      marginLeft: wp(5),
+      color: theme.color.textWhite,
+      fontFamily: theme.family.semiBold,
+      marginTop: hp(3),
+    },
+    bottomContainer: {
+      backgroundColor: COLORS.Dark_White,
+      width: wp(85),
+      alignSelf: 'center',
+      marginTop: hp(-15),
+      borderRadius: theme.radius.radius3,
+      elevation: 5,
+      padding: 10,
+    },
+    profileView: {
+      marginLeft: wp(5),
+      marginRight: wp(5),
+      marginTop: hp(1),
+      backgroundColor: 'red',
+    },
+    firstRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      width: wp(80),
+      alignSelf: 'center',
+    },
+    userDp: {
+      borderRadius: theme.radius.radius2,
+      width: hp(8),
+      height: hp(8),
+    },
+    nameView: {
+      width: wp(50),
+    },
+    name: {
+      fontSize: theme.size.medium,
+      color: theme.color.textBlack,
+      fontFamily: theme.family.semiBold,
+    },
+    position: {
+      fontSize: theme.size.small,
+      color: theme.color.textBlack,
+      fontFamily: theme.family.regular,
+    },
+    editIcon: {
+      color: theme.color.textBlue,
+      fontSize: theme.size.large,
+    },
+    bottomContainerBtn: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginTop: wp(4),
+      marginBottom: wp(4),
+    },
+    enrolledBtn: {
+      width: wp(35),
+      backgroundColor: theme.color.backgroundColor,
+      padding: 5,
+      borderRadius: theme.radius.radius2,
+      borderColor: theme.color.textBlue,
+      borderWidth: 1,
+    },
+    pointBtn: {
+      width: wp(35),
+      borderRadius: theme.radius.radius2,
+      backgroundColor: theme.color.primaryColor,
+      borderColor: theme.color.primaryColor,
+      padding: 5,
+      borderWidth: 1,
+    },
+    enrolledText: {
+      alignSelf: 'center',
+      fontSize: theme.size.small,
+      fontFamily: theme.family.bold,
+      color: theme.color.textBlack,
+    },
+    pointText: {
+      alignSelf: 'center',
+      fontSize: theme.size.small,
+      fontFamily: theme.family.bold,
+      color: theme.color.textWhite,
+    },
+    InfoView: {
+      width: wp(90),
+      alignSelf: 'center',
+    },
+    infoContainer: {
+      height: hp(8),
+      flexDirection: 'row',
+      backgroundColor: theme.color.backgroundColor,
+      elevation: 2,
+      borderRadius: theme.radius.radius2,
+      marginTop: hp(2),
+    },
+    iconView: {
+      height: hp(6),
+      width: wp(13),
+      marginLeft: wp(2),
+      borderColor: theme.color.textBlue,
+      borderWidth: 1,
+      borderRadius: theme.radius.radius1,
+      justifyContent: 'center',
+      alignSelf: 'center',
+    },
+    infoTextView: {
+      width: wp(60),
+      marginLeft: wp(2),
+      alignSelf: 'center',
+    },
+    infoText: {
+      fontFamily: theme.family.medium,
+      fontSize: theme.size.small,
+      color: theme.color.textBlack,
+    },
+    infoDeleteText: {
+      fontFamily: theme.family.medium,
+      fontSize: theme.size.small,
+      color: theme.color.textRed,
+    },
+    infoIcons: {
+      color: theme.color.textBlue,
+      fontSize: theme.size.large,
+      alignSelf: 'center',
+    },
+    iconDeleteView: {
+      height: hp(6),
+      width: wp(13),
+      marginLeft: 10,
+      borderColor: theme.color.textRed,
+      borderWidth: 1,
+      borderRadius: theme.radius.radius1,
+      justifyContent: 'center',
+      alignSelf: 'center',
+    },
+    infoIconArrow: {
+      fontSize: theme.size.large,
+      alignSelf: 'center',
+      color: theme.color.textBlue,
+    },
+    deleteIcon: {
+      color: theme.color.textRed,
+      fontSize: theme.size.large,
+      alignSelf: 'center',
+    },
+    deleteIconArrow: {
+      color: theme.color.textRed,
+      fontSize: theme.size.large,
+      alignSelf: 'center',
+    },
 
-  firstRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  dp: {
-    borderRadius: 20,
-    width: hp(8),
-    height: hp(8),
-  },
-  nameView: {
-    width: wp('50%'),
-    alignItems: 'center',
-  },
-  name: {
-    fontSize: hp(2.2),
-    color: COLORS.black,
-    fontFamily: 'Poppins-Bold',
-  },
-  position: {
-    fontSize: hp(2),
-    color: COLORS.black,
-    fontFamily: 'Poppins-Regular',
-  },
+    footerView: {
+      marginTop: hp(10),
+    },
+  });
+  return styles;
+};
 
-  editIcon: {
-    color: COLORS.Dark_Blue,
-    fontSize: hp(3),
-    alignSelf: 'center',
-  },
-
-  bottomButton: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: hp(2),
-    marginBottom: hp(2),
-  },
-  bottomButton1: {
-    width: wp(35),
-    backgroundColor: COLORS.light_Blue,
-    color: COLORS.Dark_Blue,
-    alignContent: 'center',
-    padding: 5,
-    borderRadius: 20,
-    borderColor: COLORS.Dark_Blue,
-    borderWidth: 1,
-  },
-  bottomButton2: {
-    width: wp(35),
-    borderRadius: 20,
-    backgroundColor: COLORS.Dark_Blue,
-    borderColor: COLORS.Dark_Blue,
-    padding: 5,
-    borderWidth: 1,
-  },
-  buttontext1: {
-    alignSelf: 'center',
-    fontSize: 15,
-    fontFamily: 'Poppins-Bold',
-    color: COLORS.black,
-  },
-  buttontext2: {
-    alignSelf: 'center',
-    fontSize: 15,
-    fontFamily: 'Poppins-Bold',
-    color: COLORS.white_white,
-  },
-  bottomCardContainer: {
-    height: hp(8),
-    flexDirection: 'row',
-    backgroundColor: COLORS.Dark_White,
-    shadowColor: COLORS.black,
-    elevation: 3,
-    shadowOpacity: 5,
-    shadowRadius: 20,
-    borderRadius: 20,
-    marginTop: hp(2),
-  },
-  bottomCardText: {
-    width: wp('63%'),
-    marginLeft: wp(2),
-    alignSelf: 'center',
-  },
-  bottomCardDeleteText1: {
-    fontFamily: 'Poppins-Medium',
-    fontSize: hp(2),
-    color: COLORS.Red,
-  },
-  bottomCardPersonIcon: {
-    color: COLORS.Dark_Blue,
-    fontSize: hp(3),
-    alignSelf: 'center',
-  },
-  bottomCardperson: {
-    height: hp(6),
-    width: wp(13),
-    marginLeft: 10,
-    borderColor: COLORS.Dark_Blue,
-    borderWidth: 1,
-    borderRadius: 15,
-    justifyContent: 'center',
-    alignSelf: 'center',
-  },
-  bottomCardDeleteperson: {
-    height: hp(6),
-    width: wp(13),
-    marginLeft: 10,
-    borderColor: COLORS.Red,
-    borderWidth: 1,
-    borderRadius: 15,
-    justifyContent: 'center',
-    alignSelf: 'center',
-  },
-  bottomCardText1: {
-    fontFamily: 'Poppins-Medium',
-    fontSize: hp(2),
-    color: COLORS.black,
-  },
-  bottomCardIcon: {
-    fontSize: hp(3.5),
-    alignSelf: 'center',
-    color: COLORS.Dark_Blue,
-  },
-  bottomCardDeleteIcon: {
-    color: COLORS.Red,
-    fontSize: hp(3),
-    alignSelf: 'center',
-  },
-  bottomCardDeleteIcon2: {
-    color: COLORS.Red,
-    fontSize: hp(3.5),
-    alignSelf: 'center',
-  },
-  lastContainer: {
-    marginLeft: 20,
-    marginRight: 20,
-  },
-  footerView: {
-    marginTop: hp(13),
-  },
-});
-export {styles};
+export default createStyle;

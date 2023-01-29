@@ -11,7 +11,7 @@ export const colors = {
   DarkWhite: '#FFFFFF',
   Light_White: '#CCCCCC',
   white_white: '#e6e6e6',
-  shadow_Red: '#ffcbd1',
+  shadowRed: '#ffcbd1',
   black: '#000000',
   Light_Black: '#e1e1e1',
   light_Blue: '#F1FFFF95C8D8',
@@ -32,8 +32,11 @@ export const radius = {
 
 export const fontSize = {
   extraSmall: wp(2.5),
+  statusSize: wp(3),
   small: wp(4),
+  medium: wp(5),
   large: wp(7),
+  extraLarge: wp(10),
 };
 
 export const fontFamily = {

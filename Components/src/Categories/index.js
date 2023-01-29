@@ -60,7 +60,7 @@ const Categories = ({navigation}) => {
   ];
   return (
     <View style={styles.mainContainer}>
-      <Text style={styles.first_Heading}>Choose Categories</Text>
+      <Text style={styles.firstHeading}>Choose Categories</Text>
 
       <FlatList
         showsVerticalScrollIndicator={false}
@@ -72,7 +72,7 @@ const Categories = ({navigation}) => {
         numColumns={2}
         renderItem={({item}) => {
           return (
-            <View style={styles.top_Button}>
+            <View style={styles.topButton}>
               <TouchableOpacity onPress={() => navigation.navigate('Tabs')}>
                 <Image source={{uri: item.image}} style={styles.image} />
                 <Text style={styles.text}>{item.title}</Text>

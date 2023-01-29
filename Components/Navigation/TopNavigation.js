@@ -5,9 +5,9 @@ import ForgotPassword from '../src/ForgetPass/index';
 import Verification from '../src/OTPVarification/index';
 import SetNewPassword from '../src/SetPasswordScreen/index';
 import Categories from '../src/Categories/index';
-import Courses from '../src/Courses/index';
 import Search from '../src/SearchScreen/index';
 import VideoScreen from '../src/VideoScreen/index';
+import CourseDetail from '../src/CourseDetail';
 import Tabs from './Tabs';
 import SplashScreen from '../src/SplashScreen/index';
 import FilterScreen from '../src/FilterScreen/index';
@@ -69,7 +69,7 @@ const TopNavigation = () => {
         name="VerificationScreen"
         component={Verification}
         options={{
-          title: 'Verification Screen',
+          title: 'Verification',
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
         }}
@@ -78,9 +78,10 @@ const TopNavigation = () => {
         name="SetPassword"
         component={SetNewPassword}
         options={{
+          title: 'Register',
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
-          headerShown: false,
+          headerShown: true,
         }}
       />
       <Stack.Screen
@@ -118,8 +119,8 @@ const TopNavigation = () => {
         }}
       />
       <Stack.Screen
-        name="Courses"
-        component={Courses}
+        name="CourseDetail"
+        component={CourseDetail}
         options={{
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,

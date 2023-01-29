@@ -1,110 +1,103 @@
 import React from 'react';
 import {Image, TouchableOpacity, View} from 'react-native';
-import ICONS from 'react-native-vector-icons/Feather';
+import Feather from 'react-native-vector-icons/Feather';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Icons from 'react-native-vector-icons/MaterialIcons';
 import Text from '../../../Custom/CustomText';
-import {styles} from './styles';
+import {useThemeAwareObject} from '../../../Theme';
+import createStyle from './styles';
 
 const Profile = ({navigation}) => {
+  const styles = useThemeAwareObject(createStyle);
   return (
     <View style={styles.mainContainer}>
       <View style={styles.topView}>
         <Text style={styles.title}>Profile</Text>
       </View>
       <View style={styles.bottomContainer}>
-        <View style={styles.profileView}>
-          <View style={styles.firstRow}>
-            <Image
-              source={require('../../../../assets/faces/face1.jpg')}
-              style={styles.dp}
-            />
-            <View style={styles.nameView}>
-              <Text numberOfLines={1} style={styles.name}>
-                Hamza Shah
-              </Text>
-              <Text numberOfLines={1} style={styles.position}>
-                Associate Editor
-              </Text>
-            </View>
-            <ICONS
-              onPress={() => navigation.navigate('EditProfile')}
-              name="edit-3"
-              style={styles.editIcon}
-            />
+        <View style={styles.firstRow}>
+          <Image
+            source={require('../../../../assets/faces/face1.jpg')}
+            style={styles.userDp}
+          />
+          <View style={styles.nameView}>
+            <Text numberOfLines={1} style={styles.name}>
+              Hamza Shah
+            </Text>
+            <Text numberOfLines={1} style={styles.position}>
+              Associate Editor
+            </Text>
           </View>
+          <Feather
+            onPress={() => navigation.navigate('EditProfile')}
+            name="edit-3"
+            style={styles.editIcon}
+          />
+        </View>
 
-          <View style={styles.bottomButton}>
-            <TouchableOpacity style={styles.bottomButton1}>
-              <View>
-                <Text style={styles.buttontext1}>7 </Text>
-                <Text style={styles.buttontext1}>Enrolled</Text>
-              </View>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.bottomButton2}
-              onPress={() => navigation.navigate('')}>
-              <View style={{flexDirection: 'column'}}>
-                <Text style={styles.buttontext2}>2 </Text>
-                <Text style={styles.buttontext2}>Points</Text>
-              </View>
-            </TouchableOpacity>
-          </View>
+        <View style={styles.bottomContainerBtn}>
+          <TouchableOpacity style={styles.enrolledBtn}>
+            <View>
+              <Text style={styles.enrolledText}>7 </Text>
+              <Text style={styles.enrolledText}>Enrolled</Text>
+            </View>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.pointBtn}
+            onPress={() => navigation.navigate('')}>
+            <View style={{flexDirection: 'column'}}>
+              <Text style={styles.pointText}>2 </Text>
+              <Text style={styles.pointText}>Points</Text>
+            </View>
+          </TouchableOpacity>
         </View>
       </View>
-      <View style={styles.lastContainer}>
-        <View style={styles.bottomCardContainer}>
-          <View style={styles.bottomCardperson}>
-            <Icon name="person-outline" style={styles.bottomCardPersonIcon} />
+      <View style={styles.InfoView}>
+        <View style={styles.infoContainer}>
+          <View style={styles.iconView}>
+            <Icon name="person-outline" style={styles.infoIcons} />
           </View>
-          <View style={styles.bottomCardText}>
-            <Text style={styles.bottomCardText1}>Personal Information</Text>
+          <View style={styles.infoTextView}>
+            <Text style={styles.infoText}>Personal Information</Text>
           </View>
-          <Icon name="arrow-forward" style={styles.bottomCardIcon} />
+          <Icon name="arrow-forward" style={styles.infoIconArrow} />
         </View>
-        <View style={styles.bottomCardContainer}>
-          <View style={styles.bottomCardperson}>
-            <Icon
-              name="stats-chart-outline"
-              style={styles.bottomCardPersonIcon}
-            />
+        <View style={styles.infoContainer}>
+          <View style={styles.iconView}>
+            <Icon name="stats-chart-outline" style={styles.infoIcons} />
           </View>
-          <View style={styles.bottomCardText}>
-            <Text style={styles.bottomCardText1}>Statistics</Text>
+          <View style={styles.infoTextView}>
+            <Text style={styles.infoText}>Statistics</Text>
           </View>
-          <Icon name="arrow-forward" style={styles.bottomCardIcon} />
+          <Icon name="arrow-forward" style={styles.infoIconArrow} />
         </View>
-        <View style={styles.bottomCardContainer}>
-          <View style={styles.bottomCardperson}>
-            <Icon name="help" style={styles.bottomCardPersonIcon} />
+        <View style={styles.infoContainer}>
+          <View style={styles.iconView}>
+            <Icon name="help" style={styles.infoIcons} />
           </View>
-          <View style={styles.bottomCardText}>
-            <Text style={styles.bottomCardText1}>Help</Text>
+          <View style={styles.infoTextView}>
+            <Text style={styles.infoText}>Help</Text>
           </View>
-          <Icon name="arrow-forward" style={styles.bottomCardIcon} />
+          <Icon name="arrow-forward" style={styles.infoIconArrow} />
         </View>
-        <View style={styles.bottomCardContainer}>
-          <View style={styles.bottomCardDeleteperson}>
-            <Icons name="delete-outline" style={styles.bottomCardDeleteIcon} />
+        <View style={styles.infoContainer}>
+          <View style={styles.iconDeleteView}>
+            <Icons name="delete-outline" style={styles.deleteIcon} />
           </View>
-          <View style={styles.bottomCardText}>
-            <Text style={styles.bottomCardDeleteText1}>Delete Profile</Text>
+          <View style={styles.infoTextView}>
+            <Text style={styles.infoDeleteText}>Delete Profile</Text>
           </View>
-          <Icon name="arrow-forward" style={styles.bottomCardDeleteIcon2} />
+          <Icon name="arrow-forward" style={styles.deleteIconArrow} />
         </View>
-
         <View style={styles.footerView}>
-          <View style={styles.bottomCardContainer}>
-            <View style={styles.bottomCardperson}>
-              <Icon
-                name="log-out-outline"
-                style={styles.bottomCardPersonIcon}
-              />
+          <View style={styles.infoContainer}>
+            <View style={styles.iconView}>
+              <Icon name="log-out-outline" style={styles.infoIcons} />
             </View>
-            <View style={styles.bottomCardText}>
-              <Text style={styles.bottomCardText1}>Log Out</Text>
+            <View style={styles.infoTextView}>
+              <Text style={styles.infoText}>Log Out</Text>
             </View>
-            <Icon name="arrow-forward" style={styles.bottomCardIcon} />
+            <Icon name="arrow-forward" style={styles.infoIconArrow} />
           </View>
         </View>
       </View>

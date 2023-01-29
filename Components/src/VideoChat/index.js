@@ -1,8 +1,11 @@
 import React from 'react';
 import {FlatList, Image, TouchableOpacity, View} from 'react-native';
-import {styles} from './styles';
 import Text from '../../Custom/CustomText';
+import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
 const VideoChat = ({navigation}) => {
+  const styles = useThemeAwareObject(createStyle);
+
   const Messages = [
     {
       id: '1',
@@ -90,23 +93,21 @@ const VideoChat = ({navigation}) => {
                 onPress={() =>
                   navigation.navigate('Chat', {username: item.userName})
                 }
-                style={styles.container}>
+                style={styles.messageView}>
                 <Image
                   resizeMode="contain"
-                  style={styles.dp}
+                  style={styles.userDp}
                   source={item.userImage}
                 />
-                <View style={styles.textContainer}>
-                  <Text numberOfLines={1} style={styles.Name}>
+                <View style={styles.textView}>
+                  <Text numberOfLines={1} style={styles.userName}>
                     {item.userName}
                   </Text>
-                  <Text numberOfLines={2} style={styles.status}>
+                  <Text numberOfLines={2} style={styles.userStatus}>
                     {item.messageText}
                   </Text>
                 </View>
-                <View style={styles.timeView}>
-                  <Text style={styles.time}>{item.messageItem}</Text>
-                </View>
+                <Text style={styles.time}>{item.messageItem}</Text>
               </TouchableOpacity>
             </View>
           );

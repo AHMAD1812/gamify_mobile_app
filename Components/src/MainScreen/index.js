@@ -1,12 +1,12 @@
 import React from 'react';
 import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import {FlatList, TextInput} from 'react-native-gesture-handler';
-import {Card, Searchbar} from 'react-native-paper';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
-import ICON from 'react-native-vector-icons/EvilIcons';
+import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import Octicons from 'react-native-vector-icons/Octicons';
 import Text from '../../Custom/CustomText';
-import {styles} from './styles';
+import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
 const MainScreen = ({navigation}) => {
   const Data = [
     {
@@ -112,148 +112,135 @@ const MainScreen = ({navigation}) => {
         'https://media.istockphoto.com/id/1190110382/photo/social-media-concept.jpg?b=1&s=170667a&w=0&k=20&c=trmjbgLOUGPniqhG6CQzavR8gjV8_FIvFKUkZY_lRuo=',
     },
   ];
-
+  const styles = useThemeAwareObject(createStyle);
   return (
-    <View style={styles.screenContainer}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={styles.bottomContainer}>
-          <View style={styles.top_Icons}>
-            <Text style={styles.text}>Hi Hamza</Text>
-            <View style={styles.setWidth}>
-              <Card style={styles.icon_card}>
-                <TouchableOpacity>
-                  <ICON name="cart" style={styles.icon} />
-                </TouchableOpacity>
-              </Card>
-              <Card style={styles.icon_card}>
-                <TouchableOpacity>
-                  <ICON name="bell" style={styles.icon} />
-                </TouchableOpacity>
-              </Card>
-            </View>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      style={styles.screenContainer}>
+      <View style={styles.topContainer}>
+        <View style={styles.headingView}>
+          <Text style={styles.nameHeading}>Hi Hamza</Text>
+          <View style={styles.cartView}>
+            <TouchableOpacity>
+              <EvilIcons name="heart" style={styles.cartIcon} />
+            </TouchableOpacity>
           </View>
-          <Text style={styles.text2}>Lets Start Learning</Text>
-          <View style={styles.searchbar}>
-            <View style={styles.search}>
-              <Octicons
-                onPress={() => navigation.navigate('SearchFile')}
-                name="search"
-                style={styles.searchIcon}
-              />
+          <View style={styles.cartView}>
+            <TouchableOpacity>
+              <EvilIcons name="bell" style={styles.cartIcon} />
+            </TouchableOpacity>
+          </View>
+        </View>
+        <Text style={styles.startText}>Lets Start Learning</Text>
 
-              <TextInput style={styles.searchText} placeholder="Search" />
-            </View>
+        <View style={styles.searchbar}>
+          <Octicons
+            onPress={() => navigation.navigate('SearchFile')}
+            name="search"
+            style={styles.searchIcon}
+          />
+
+          <TextInput
+            style={styles.searchText}
+            placeholderTextColor={styles.placeholderTextColor}
+            placeholder="Search"
+          />
+          <TouchableOpacity onPress={() => navigation.navigate('FilterScreen')}>
+            <Octicons name="filter" style={styles.filterIcon} />
+          </TouchableOpacity>
+        </View>
+      </View>
+      <View style={styles.weekView}>
+        <Text style={styles.weekText}>This Week</Text>
+        <TouchableOpacity>
+          <Text style={styles.seeAllText}>See all</Text>
+        </TouchableOpacity>
+      </View>
+      <FlatList
+        horizontal={true}
+        data={Data}
+        contentContainerStyle={{marginLeft: wp(3), padding: 7}}
+        showsHorizontalScrollIndicator={false}
+        renderItem={({item}) => {
+          return (
             <TouchableOpacity
-              style={{justifyContent: 'center'}}
-              onPress={() => navigation.navigate('FilterScreen')}>
-              <Octicons name="filter" style={styles.filter} />
+              onFocus={false}
+              onPress={() => navigation.navigate('CourseDetail')}
+              style={styles.courseView}>
+              <View style={styles.ratingView}>
+                <Image
+                  source={{
+                    uri: item.startimage,
+                  }}
+                  style={styles.starImage}
+                />
+                <Text style={styles.ratings}>{item.rating}</Text>
+              </View>
+              <Image source={{uri: item.image}} style={styles.courseImage} />
+              <Text numberoflines={2} style={styles.courseHeading}>
+                {item.heading}
+              </Text>
+              <Text style={styles.instructorName}>{item.name}</Text>
+              <Text style={styles.coursePrice}>{item.Price}</Text>
             </TouchableOpacity>
-          </View>
-        </View>
-        <View style={styles.bottomContainer2}>
-          <View style={styles.week_Row}>
-            <Text style={styles.week_Row_txt1}>This Week</Text>
-            <TouchableOpacity>
-              <Text style={styles.week_Row_txt2}>See all</Text>
+          );
+        }}
+      />
+      <View style={styles.weekView}>
+        <Text style={styles.weekText}>Categories</Text>
+        <TouchableOpacity>
+          <Text style={styles.seeAllText}>See all</Text>
+        </TouchableOpacity>
+      </View>
+      <FlatList
+        contentContainerStyle={{marginLeft: 7, padding: 7}}
+        data={DATA}
+        showsHorizontalScrollIndicator={false}
+        horizontal={true}
+        renderItem={({item}) => {
+          return (
+            <TouchableOpacity style={styles.categoriesView}>
+              <Image
+                source={{uri: item.image}}
+                style={styles.categoriesImage}
+              />
+              <Text style={styles.categoriesText}>{item.title}</Text>
             </TouchableOpacity>
-          </View>
-          <FlatList
-            style={styles.scrollView}
-            horizontal={true}
-            data={Data}
-            contentContainerStyle={{marginLeft: 7, padding: 7}}
-            showsHorizontalScrollIndicator={false}
-            renderItem={({item}) => {
-              return (
-                <View style={styles.container1}>
-                  <View style={styles.ratings}>
-                    <Image
-                      onPress={() => navigation.navigate('Courses')}
-                      source={{
-                        uri: item.startimage,
-                      }}
-                      style={styles.star_Img}
-                    />
-                    <Text style={styles.ratings_Txt}>{item.rating}</Text>
-                  </View>
-                  <TouchableOpacity
-                    style={styles.container1Image}
-                    onPress={() => navigation.navigate('Courses')}>
-                    <Image
-                      source={{uri: item.image}}
-                      style={styles.container1_Image}
-                    />
-                  </TouchableOpacity>
-                  <Text numberoflines={3} style={styles.conatiner1_Heading}>
-                    {item.heading}
-                  </Text>
-                  <Text style={styles.conatiner1_Txt1}>{item.name}</Text>
-                  <Text style={styles.conatiner1_Price}>{item.Price}</Text>
-                </View>
-              );
-            }}
-          />
-          <View style={styles.categories_Row}>
-            <Text style={styles.week_Row_txt1}>Categories</Text>
-            <TouchableOpacity>
-              <Text style={styles.week_Row_txt2}>See all</Text>
-            </TouchableOpacity>
-          </View>
-          <FlatList
-            contentContainerStyle={{marginLeft: 7, padding: 7}}
-            data={DATA}
-            showsHorizontalScrollIndicator={false}
-            style={styles.categories_ScrollView}
-            horizontal={true}
-            renderItem={({item}) => {
-              return (
-                <View style={styles.categoriesView}>
-                  <TouchableOpacity style={styles.top_Button}>
-                    <Image
-                      source={{uri: item.image}}
-                      style={styles.categories_Image}
-                    />
-                    <Text style={styles.categories_Text}>{item.title}</Text>
-                  </TouchableOpacity>
-                </View>
-              );
-            }}
-          />
-
-          <View style={styles.categories_Row}>
-            <Text style={styles.week_Row_txt1}>Popular Courses</Text>
-            <TouchableOpacity>
-              <Text style={styles.week_Row_txt2}>See all</Text>
-            </TouchableOpacity>
-          </View>
-          <FlatList
-            data={DATA}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{
-              marginLeft: 7,
-              padding: 7,
-              marginTop: wp(3),
-            }}
-            renderItem={({item}) => {
-              return (
-                <View style={styles.bottom_Card_Container}>
-                  <Image
-                    source={{uri: item.image}}
-                    style={styles.bottom_Card_Image}
-                  />
-                  <View style={styles.titleView}>
-                    <Text numberOfLines={1} style={styles.bottom_Card_Text1}>
-                      {item.title}
-                    </Text>
-                  </View>
-                  <Text style={styles.bottom_Card_Text2}>{item.Time}</Text>
-                </View>
-              );
-            }}
-          />
-        </View>
-      </ScrollView>
-    </View>
+          );
+        }}
+      />
+      <View style={styles.weekView}>
+        <Text style={styles.weekText}>Popular Courses</Text>
+        <TouchableOpacity>
+          <Text style={styles.seeAllText}>See all</Text>
+        </TouchableOpacity>
+      </View>
+      <FlatList
+        data={DATA}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{
+          marginLeft: 7,
+          padding: 7,
+          marginTop: wp(3),
+        }}
+        renderItem={({item}) => {
+          return (
+            <View style={styles.popularCourseView}>
+              <Image
+                source={{uri: item.image}}
+                style={styles.popularCourseImage}
+              />
+              <View style={styles.popularCourseTextView}>
+                <Text numberOfLines={1} style={styles.popularCourseText}>
+                  {item.title}
+                </Text>
+              </View>
+              <Text style={styles.popularCourseTime}>{item.Time}</Text>
+            </View>
+          );
+        }}
+      />
+    </ScrollView>
   );
 };
 

@@ -17,7 +17,7 @@ const loginValidationSchema = yup.object().shape({
   OTP: yup.string().min(5).required('Please enter Full OTP'),
 });
 const Varification = ({navigation}) => {
-  const CELL_COUNT = 5;
+  const CELL_COUNT = 6;
   const [value, setValue] = useState('');
   const ref = useBlurOnFulfill({value, cellCount: CELL_COUNT});
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({

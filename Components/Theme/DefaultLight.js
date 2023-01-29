@@ -8,6 +8,7 @@ const DEFAULT_LIGHT_COLOR_THEME = {
   textWhite: colors.DarkWhite,
   textRed: colors.Red,
   textBlue: colors.DarkBlue,
+  pdfBackground: colors.shadowRed,
 };
 const FONT_FAMILY = {
   regular: fontFamily.regluar,
@@ -18,10 +19,10 @@ const FONT_FAMILY = {
 const FONT_SIZE = {
   xSmall: fontSize.extraSmall,
   small: fontSize.small,
-  // small: fontSize.small,
-  // medium: fontSize.medium,
+  statusSize: fontSize.statusSize,
+  medium: fontSize.medium,
   large: fontSize.large,
-  // xLarge: fontSize.extraLarge,
+  xLarge: fontSize.extraLarge,
 };
 
 const BORDER_RADIUS = {

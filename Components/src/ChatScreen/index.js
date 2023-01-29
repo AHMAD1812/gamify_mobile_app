@@ -1,12 +1,11 @@
 import React, {useCallback, useEffect, useState} from 'react';
-import {View} from 'react-native';
 import {Bubble, GiftedChat, Send} from 'react-native-gifted-chat';
-import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import {COLORS} from '../../Constants/Colors';
-
+import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
 const Chat = ({navigation}) => {
+  const styles = useThemeAwareObject(createStyle);
   const [messages, setMessages] = useState([]);
 
   useEffect(() => {
@@ -14,7 +13,7 @@ const Chat = ({navigation}) => {
       {
         _id: 1,
         text: 'Hello developer',
-        
+
         createdAt: new Date(),
         user: {
           _id: 2,
@@ -40,12 +39,12 @@ const Chat = ({navigation}) => {
         {...props}
         wrapperStyle={{
           right: {
-            backgroundColor: COLORS.Dark_Blue,
+            backgroundColor: styles.sendMsgBackground,
           },
         }}
         textStyle={{
           right: {
-            color: COLORS.Dark_White,
+            color: styles.sendMsgColor,
           },
         }}
       />
@@ -54,20 +53,17 @@ const Chat = ({navigation}) => {
   const renderSend = props => {
     return (
       <Send {...props}>
-        <View>
-          <MaterialCommunityIcons
-            name="send-circle"
-            size={wp(12)}
-            style={{marginRight: 5}}
-            color={COLORS.Dark_Blue}
-          />
-        </View>
+        <MaterialCommunityIcons name="send-circle" style={styles.sendIcon} />
       </Send>
     );
   };
   const scrollToBottomComponent = () => {
     return (
-      <FontAwesome name="angle-double-down" size={wp(8)} color={COLORS.black} />
+      <FontAwesome
+        name="angle-double-down"
+        style={styles.doubleArrow}
+        // size={wp(5)}
+      />
     );
   };
 

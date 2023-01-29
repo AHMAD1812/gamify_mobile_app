@@ -17,11 +17,11 @@ const loginValidationSchema = yup.object().shape({
   password: yup
     .string()
     .min(8, ({min}) => `Password must be at least ${min} character`)
-    .required('Password is required')
-    .matches(
-      /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
-      'Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and One Special Case Character',
-    ),
+    .required('Password is required'),
+  // .matches(
+  //   /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
+  //   'Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and One Special Case Character',
+  // ),
 });
 const SignIn = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
