@@ -9,44 +9,18 @@ const createStyle = theme => {
       backgroundColor: theme.color.backgroundColor,
       flex: 1,
     },
-    topContainer: {
-      backgroundColor: theme.color.primaryColor,
-      borderBottomEndRadius: theme.radius.radius4,
-      borderBottomStartRadius: theme.radius.radius4,
-      height: hp(20),
-    },
-    topView: {
-      flexDirection: 'row',
-      marginTop: hp(2),
-      alignSelf: 'center',
-      width: wp(90),
-      justifyContent: 'space-between',
-    },
+
     nameText: {
       color: theme.color.textWhite,
       fontSize: theme.size.medium,
       fontFamily: theme.family.bold,
       width: wp(65),
     },
-
-    heartIcon: {
-      backgroundColor: theme.color.cartColor,
-      height: hp(5),
-      width: wp(10),
-      justifyContent: 'center',
-      borderRadius: theme.radius.radius1,
-    },
-    icon: {
-      fontSize: theme.size.large,
-      color: theme.color.textWhite,
-      alignSelf: 'center',
-    },
-
-    sartText: {
+    startText: {
       width: wp(90),
       alignSelf: 'center',
       color: theme.color.textWhite,
-      fontSize: theme.size.medium,
+      fontSize: theme.size.small,
       fontFamily: theme.family.medium,
     },
     weekRow: {

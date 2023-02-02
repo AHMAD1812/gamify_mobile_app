@@ -1,7 +1,7 @@
-import React, {useState} from 'react';
-import {View, Image, TouchableOpacity, ScrollView} from 'react-native';
-// import {styles} from './styles';
+import React, {useState, useEffect} from 'react';
+import {View, Image, TouchableOpacity, ScrollView, Alert} from 'react-native';
 import Text from '../../Custom/CustomText';
+import {usePostMutation} from '../../Services';
 import Button from '../../Custom/CustomButton';
 import createStyle from './styles';
 import {useThemeAwareObject} from '../../Theme';
@@ -13,10 +13,12 @@ import {
 } from 'react-native-confirmation-code-field';
 import * as yup from 'yup';
 import {Formik} from 'formik';
+
 const loginValidationSchema = yup.object().shape({
-  OTP: yup.string().min(5).required('Please enter Full OTP'),
+  code: yup.string().min(5).required('Please enter Full OTP'),
 });
-const Varification = ({navigation}) => {
+const Varification = ({navigation, route}) => {
+  console.log('Route::', route.params.email);
   const CELL_COUNT = 6;
   const [value, setValue] = useState('');
   const ref = useBlurOnFulfill({value, cellCount: CELL_COUNT});
@@ -25,14 +27,99 @@ const Varification = ({navigation}) => {
     setValue,
   });
   const styles = useThemeAwareObject(createStyle);
+  const [verify, verifyResponse] = usePostMutation();
+  const [resend, resendResponse] = usePostMutation();
+  const [SVerify, signupverifyResponse] = usePostMutation();
+  const [SResend, signupresendResponse] = usePostMutation();
+  // console.log('SignupResend', signupresendResponse);
+  const verifyData = async data => {
+    let url = 'verify_forgot_password_code';
+    let method = 'POST';
+    try {
+      data.email = route.params.email;
+      let Temp = await verify({url, method, body: data}).unwrap();
+      console.log('Temp::', Temp);
+      if (Temp.status == 200) {
+        console.log('data:::', data.email);
+        navigation.navigate('SetPassword', {email: data.email});
+      } else {
+        console.log(' ELSE ERROR');
+      }
+    } catch (e) {
+      console.log('Network Error');
+    }
+  };
+  const resendData = async () => {
+    let url = 'resend_forgot_password_otp';
+    let method = 'POST';
+    let data = {email: route.params.email};
+    try {
+      let Temp = await resend({url, method, body: data}).unwrap();
+      if (Temp.status == 200) {
+        Alert.alert('Alert Title', `Your code is ${Temp.data.reset_password}`, [
+          {
+            text: 'Ok',
+          },
+        ]);
+      } else {
+        console.log('Else Error');
+      }
+    } catch (e) {
+      console.log('NetWork Error');
+    }
+  };
+  const signupResend = async () => {
+    let url = 'resend_otp';
+    let method = 'POST';
+    let data = {email: route.params.email};
+    try {
+      let Temp = await SVerify({url, method, body: data}).unwrap();
+      console.log('Temp', Temp);
+      if (Temp.status == 200) {
+        Alert.alert('Alert Title', `Your code is ${Temp.data.otp}`, [
+          {
+            text: 'Ok',
+          },
+        ]);
+      }
+    } catch (e) {
+      console.log('NetworkError');
+    }
+  };
+  const signupVerify = async data => {
+    let url = 'verify_email';
+    let method = 'POST';
+    data.user_id = route.params.user_id;
+    data.email = route.params.email;
+    try {
+      let Temp = await SVerify({url, method, body: data}).unwrap();
+      console.log('Temp:', Temp);
+      if (Temp.status == 200) {
+        navigation.navigate('SetPassword', {email: route.params.email});
+      } else {
+        console.log('ELSE ERROR');
+      }
+    } catch (e) {
+      console.log('NetworkError');
+    }
+  };
+  useEffect(() => {
+    Alert.alert('Alert Title', `Your code is ${route.params.otp}`, [
+      {
+        text: 'Ok',
+      },
+    ]);
+  }, []);
   return (
     <Formik
       initialValues={{
-        OTP: '',
+        code: '',
       }}
       validateOnMount={true}
       validationSchema={loginValidationSchema}
-      onSubmit={values => console.log(values)}>
+      onSubmit={values => {
+        !route.params.check ? verifyData(values) : signupVerify(values);
+      }}>
       {({
         handleChange,
         handleBlur,
@@ -62,9 +149,9 @@ const Varification = ({navigation}) => {
               value={value}
               onChangeText={value => {
                 setValue(value);
-                setFieldValue('OTP', value);
+                setFieldValue('code', value);
               }}
-              onBlur={handleBlur('OTP')}
+              onBlur={handleBlur('code')}
               cellCount={CELL_COUNT}
               rootStyle={styles.codeFieldRoot}
               keyboardType="number-pad"
@@ -78,21 +165,24 @@ const Varification = ({navigation}) => {
                 </Text>
               )}
             />
-            {errors.OTP && touched.OTP && (
-              <Text style={styles.errors}>{errors.OTP}</Text>
+            {errors.code && touched.code && (
+              <Text style={styles.errors}>{errors.code}</Text>
             )}
             <View style={styles.textView}>
               <Text style={styles.verification}>
-                Did't Recieve the verification OTP?{' '}
+                Did't Recieve the verification code?{' '}
               </Text>
-              <TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  !route.params.check ? resendData() : signupResend();
+                }}>
                 <Text style={styles.resendTxt}>Resend</Text>
               </TouchableOpacity>
             </View>
 
             <Button
               onPress={() => {
-                isValid && navigation.navigate('SetPassword');
+                handleSubmit();
               }}
               textStyle={styles.verifyBtnText}
               text={'Verify'}

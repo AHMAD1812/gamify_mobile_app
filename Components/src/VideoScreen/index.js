@@ -1,13 +1,10 @@
 import React, {useState} from 'react';
-import {styles} from './styles';
 import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Modal from 'react-native-modal';
 import Text from '../../Custom/CustomText';
 import ICONS from 'react-native-vector-icons/FontAwesome5';
 import Feather from 'react-native-vector-icons/Feather';
-// import VideoPlayer from 'react-native-video-controls';
-// import Video from 'react-native-video';
 import VideoPlayer from 'react-native-video-player';
 import {COLORS} from '../../Constants/Colors';
 import {FlatList} from 'react-native-gesture-handler';
@@ -29,20 +26,16 @@ const Videoplayer = ({navigation}) => {
   const handleModal = () => setisModal(!isModal);
   return (
     <View style={styles.mainContainer}>
-      <View style={styles.videoPlayerView}>
-        <VideoPlayer
-          video={{
-            uri: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-          }}
-          style={styles.videoPlayer}
-          controls={true}
-          resizeMode="cover"
-          hideShutterView={true}
-          paused={false}
-          repeat={true}
-          thumbnail={{uri: 'https://i.picsum.photos/id/866/1600/900.jpg'}}
-        />
-      </View>
+      <VideoPlayer
+        video={{
+          uri: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+        }}
+        style={styles.videoPlayer}
+        resizeMode="cover"
+        paused={false}
+        repeat={true}
+        thumbnail={{uri: 'https://i.picsum.photos/id/866/1600/900.jpg'}}
+      />
       <View style={styles.infoBackView}>
         <View style={styles.infoDataContainer}>
           <View style={styles.infoView}>

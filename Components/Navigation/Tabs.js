@@ -10,8 +10,8 @@ const Tabs = () => {
     <Tab.Navigator
       initialRouteName="MainScreen"
       screenOptions={{
+        tabBarHideOnKeyboard: true,
         tabBarAllowFontScaling: false,
-        tabBarStyle: {position: 'relative'},
       }}>
       <Tab.Screen
         options={{
@@ -40,6 +40,7 @@ const Tabs = () => {
       <Tab.Screen
         options={{
           tabBarAllowFontScaling: false,
+          title: 'Chat',
           headerShown: false,
           tabBarIcon: ({color, size}) => (
             <Icon name="chatbox-outline" color={color} size={size} />

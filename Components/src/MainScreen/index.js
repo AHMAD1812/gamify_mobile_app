@@ -1,13 +1,14 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
-import {FlatList, TextInput} from 'react-native-gesture-handler';
+import {FlatList} from 'react-native-gesture-handler';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
-import EvilIcons from 'react-native-vector-icons/EvilIcons';
-import Octicons from 'react-native-vector-icons/Octicons';
+import StatusBar from '../../Custom/CustomStatusBar';
 import Text from '../../Custom/CustomText';
+import Header from '../../Custom/CustomHeader';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
 const MainScreen = ({navigation}) => {
+  const [searchData, setSearhData] = useState('');
   const Data = [
     {
       image:
@@ -113,43 +114,25 @@ const MainScreen = ({navigation}) => {
     },
   ];
   const styles = useThemeAwareObject(createStyle);
+  const handleSearch = term => {
+    setSearhData(term);
+  };
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}
       style={styles.screenContainer}>
-      <View style={styles.topContainer}>
-        <View style={styles.headingView}>
-          <Text style={styles.nameHeading}>Hi Hamza</Text>
-          <View style={styles.cartView}>
-            <TouchableOpacity>
-              <EvilIcons name="heart" style={styles.cartIcon} />
-            </TouchableOpacity>
-          </View>
-          <View style={styles.cartView}>
-            <TouchableOpacity>
-              <EvilIcons name="bell" style={styles.cartIcon} />
-            </TouchableOpacity>
-          </View>
-        </View>
-        <Text style={styles.startText}>Lets Start Learning</Text>
+      <StatusBar backgroundColor={styles.statusbarColor} />
+      <Header
+        leftIcon
+        rightIcon
+        text={<Text style={styles.nameHeading}>Hi Hamza</Text>}
+        subText={<Text style={styles.startText}>Lets Start Learning</Text>}
+        searchBar
+        value={searchData}
+        onChangeText={handleSearch}
+        onFilterPress={() => navigation.navigate('FilterScreen')}
+      />
 
-        <View style={styles.searchbar}>
-          <Octicons
-            onPress={() => navigation.navigate('SearchFile')}
-            name="search"
-            style={styles.searchIcon}
-          />
-
-          <TextInput
-            style={styles.searchText}
-            placeholderTextColor={styles.placeholderTextColor}
-            placeholder="Search"
-          />
-          <TouchableOpacity onPress={() => navigation.navigate('FilterScreen')}>
-            <Octicons name="filter" style={styles.filterIcon} />
-          </TouchableOpacity>
-        </View>
-      </View>
       <View style={styles.weekView}>
         <Text style={styles.weekText}>This Week</Text>
         <TouchableOpacity>
@@ -165,7 +148,7 @@ const MainScreen = ({navigation}) => {
           return (
             <TouchableOpacity
               onFocus={false}
-              onPress={() => navigation.navigate('CourseDetail')}
+              onPress={() => navigation.navigate('CourseDetail', {Data: item})}
               style={styles.courseView}>
               <View style={styles.ratingView}>
                 <Image

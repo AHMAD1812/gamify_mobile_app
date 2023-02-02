@@ -1,8 +1,9 @@
-import {StyleSheet, TouchableOpacity} from 'react-native';
+import {ActivityIndicator, StyleSheet, TouchableOpacity} from 'react-native';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
+import {colors} from '../Constants';
 import Text from '../Custom/CustomText';
 import {useThemeAwareObject} from '../Theme';
 const CustomButton = props => {
@@ -22,6 +23,7 @@ const CustomButton = props => {
         fontSize: wp(4),
         alignSelf: 'center',
       },
+      indicatorColor: theme.color.backgroundColor,
     });
     return themeStyle;
   };
@@ -31,9 +33,12 @@ const CustomButton = props => {
     <TouchableOpacity
       onPress={props.onPress ?? null}
       style={[styles.mainContainer, props.style]}>
-      {props.text && (
-        <Text style={[styles.buttonText, props.textStyle]}>{props.text}</Text>
+      {props?.loading ? (
+        <ActivityIndicator color={styles.indicatorColor} size="small" />
+      ) : (
+        <Text style={[styles.buttonText, props.textStyle]}>{props?.text}</Text>
       )}
+
       {props.icon}
     </TouchableOpacity>
   );

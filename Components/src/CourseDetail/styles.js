@@ -9,44 +9,63 @@ const createStyle = theme => {
       backgroundColor: theme.color.backgroundColor,
       flex: 1,
     },
+    header: {
+      height: hp(10),
+      backgroundColor: theme.color.primaryColor,
+      borderBottomStartRadius: theme.radius.radius3,
+      borderBottomEndRadius: theme.radius.radius3,
+      justifyContent: 'center',
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    headerName: {
+      color: theme.color.textWhite,
+      textAlign: 'center',
+      fontSize: theme.size.medium,
+      fontFamily: theme.family.semiBold,
+      width: wp(85),
+    },
+    backArrow: {
+      color: theme.color.textWhite,
+      fontSize: theme.size.large,
+    },
     bottomContainer: {
-      // backgroundColor: 'red',
-      marginTop: hp(2),
       width: wp(90),
       marginHorizontal: wp(4),
     },
     image: {
-      marginTop: wp(8),
+      marginTop: wp(5),
       height: hp(25),
       width: wp(90),
       borderRadius: theme.radius.radius3,
     },
-    firstHeading: {
-      fontSize: theme.size.medium,
-      fontFamily: theme.family.medium,
-      marginTop: wp(3),
+    instructorName: {
+      fontSize: theme.size.small,
+      fontFamily: theme.family.semiBold,
       color: theme.color.textBlack,
-      width: wp(90),
+      marginLeft: wp(1),
+    },
+    personIcon: {
+      color: theme.color.textOrange,
+      fontSize: theme.size.medium,
     },
     containerCourseTime: {
       flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginTop: wp(2),
+      alignItems: 'center',
     },
     courseTime: {
       color: theme.color.textOrange,
       fontSize: theme.size.small,
-      marginLeft: wp(2),
-    },
-
-    containerLFC: {
-      width: wp(90),
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignSelf: 'center',
-      marginTop: hp(2),
+      marginLeft: wp(1),
     },
     containerIcons: {
       flexDirection: 'row',
-      alignItems: 'center',
+    },
+    timeView: {
+      flexDirection: 'row',
+      marginBottom: wp(5),
     },
     icons: {
       color: theme.color.textBlue,

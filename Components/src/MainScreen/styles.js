@@ -16,31 +16,12 @@ const createStyle = theme => {
       borderColor: theme.color.primaryColor,
       height: hp(25),
     },
-    headingView: {
-      flexDirection: 'row',
-      marginTop: hp(2),
-      alignItems: 'center',
-      alignSelf: 'center',
-      width: wp(90),
-      justifyContent: 'space-between',
-    },
+
     nameHeading: {
       color: theme.color.textWhite,
       width: wp(65),
       fontSize: theme.size.medium,
-      fontFamily: theme.family.semiBold,
-    },
-    cartView: {
-      backgroundColor: theme.color.cartColor,
-      height: hp(5),
-      width: wp(10),
-      justifyContent: 'center',
-      borderRadius: theme.radius.radius1,
-    },
-    cartIcon: {
-      fontSize: theme.size.large,
-      color: theme.color.textWhite,
-      alignSelf: 'center',
+      fontFamily: theme.family.bold,
     },
 
     startText: {
@@ -50,32 +31,7 @@ const createStyle = theme => {
       fontSize: theme.size.small,
       fontFamily: theme.family.medium,
     },
-    ////SearchBar
-    searchbar: {
-      alignSelf: 'center',
-      backgroundColor: theme.color.backgroundColor,
-      marginTop: wp(4),
-      width: wp(90),
-      height: hp(5),
-      flexDirection: 'row',
-      borderRadius: theme.radius.radius1,
-      paddingHorizontal: wp(2),
-      alignItems: 'center',
-    },
-    searchIcon: {
-      color: theme.color.textBlue,
-      fontSize: theme.size.medium,
-    },
-    searchText: {
-      width: wp(70),
-      marginLeft: wp(1),
-    },
-    filterIcon: {
-      color: theme.color.primaryColor,
-      fontSize: theme.size.medium,
-      marginLeft: wp(3),
-    },
-
+    statusbarColor: theme.color.primaryColor,
     weekView: {
       flexDirection: 'row',
       marginTop: hp(1),

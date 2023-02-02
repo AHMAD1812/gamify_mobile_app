@@ -45,7 +45,14 @@ allprojects {
                 excludeGroup "com.facebook.react"
             }
         }
+        mavenLocal()
+        jcenter()
         google()
-        maven { url 'https://www.jitpack.io' }
+       // ADD THIS
+        maven { url 'https://maven.google.com' }
+
+      // ADD THIS
+        maven { url "https://www.jitpack.io" }
+
     }
 }

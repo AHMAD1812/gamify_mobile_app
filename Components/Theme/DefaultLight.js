@@ -9,6 +9,7 @@ const DEFAULT_LIGHT_COLOR_THEME = {
   textRed: colors.Red,
   textBlue: colors.DarkBlue,
   pdfBackground: colors.shadowRed,
+  avatarColor: colors.Dark_Off_White,
 };
 const FONT_FAMILY = {
   regular: fontFamily.regluar,

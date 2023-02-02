@@ -14,8 +14,11 @@ const createStyle = theme => {
       flex: 1,
       width: wp(90),
       height: hp(75),
+      // backgroundColor: 'red',
+      marginTop: hp(8),
       alignSelf: 'center',
     },
+
     textContainer: {
       alignItems: 'center',
       marginTop: hp(10),
@@ -82,6 +85,10 @@ const createStyle = theme => {
       fontSize: theme.size.small,
       color: theme.color.textBlue,
       fontFamily: theme.family.semiBold,
+    },
+    errors: {
+      color: theme.color.textRed,
+      fontFamily: theme.family.regular,
     },
   });
   return styles;

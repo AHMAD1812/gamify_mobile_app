@@ -1,13 +1,14 @@
-import React, {useState, useEffect} from 'react';
-import createStyle, {styles} from './styles';
-import Icon from 'react-native-vector-icons/Ionicons';
-import TextInput from '../../Custom/CustomTextInput';
-import Button from '../../Custom/CustomButton';
-import {useThemeAwareObject} from '../../Theme';
-import {View, TouchableOpacity, ScrollView} from 'react-native';
-import Text from '../../Custom/CustomText';
 import {Formik} from 'formik';
+import React, {useState} from 'react';
+import {ScrollView, TouchableOpacity, View} from 'react-native';
+import {usePostMutation} from '../../Services';
+import Icon from 'react-native-vector-icons/Ionicons';
 import * as yup from 'yup';
+import Button from '../../Custom/CustomButton';
+import Text from '../../Custom/CustomText';
+import TextInput from '../../Custom/CustomTextInput';
+import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
 
 const loginValidationSchema = yup.object().shape({
   email: yup
@@ -17,22 +18,34 @@ const loginValidationSchema = yup.object().shape({
   password: yup
     .string()
     .min(8, ({min}) => `Password must be at least ${min} character`)
-    .required('Password is required'),
-  // .matches(
-  //   /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
-  //   'Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and One Special Case Character',
-  // ),
-});
+    .required('Password is required'),});
 const SignIn = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
+  const [PostApi, responseInfo] = usePostMutation();
   const [isPasswordSecure, setIsPasswordSecure] = useState(true);
+  // console.log('ResponseInfo::', responseInfo);
 
+  const handleData = async data => {
+    let url = 'login';
+    let method = 'POST';
+    try {
+      let res = await PostApi({url, method, body: data}).unwrap();
+      console.log('resss:::', res);
+      if (res.status == 200) {
+        console.log('Ress:::', res);
+      } else {
+        console.log('Else Error');
+      }
+    } catch (e) {
+      console.log('Catch', e);
+    }
+  };
   return (
     <Formik
       initialValues={{email: '', password: ''}}
       validateOnMount={true}
       validationSchema={loginValidationSchema}
-      onSubmit={values => navigation.navigate('Categories')}>
+      onSubmit={values => handleData(values)}>
       {({
         handleChange,
         handleBlur,

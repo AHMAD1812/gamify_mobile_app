@@ -4,6 +4,8 @@ import Button from '../../Custom/CustomButton';
 import TextInput from '../../Custom/CustomTextInput';
 import {useThemeAwareObject} from '../../Theme';
 import Text from '../../Custom/CustomText';
+import Snackbar from 'react-native-snackbar';
+import {usePostMutation} from '../../Services';
 import createStyle from './styles';
 import {Formik} from 'formik';
 import * as yup from 'yup';
@@ -16,13 +18,43 @@ const forgetValidationSchema = yup.object().shape({
 const Forgot_Password = ({navigation}) => {
   const [agree, setAgree] = useState(false);
   const styles = useThemeAwareObject(createStyle);
+  const [PostApi, responseInfo] = usePostMutation();
+  const handleData = async data => {
+    let url = 'send_forgot_password_code';
+    let method = 'POST';
+    try {
+      let Temp = await PostApi({url, method, body: data});
+      console.log('Temp', Temp);
+      if (Temp.data.status == 200) {
+        // console.log('OTP,EMAIL', Temp.data.data.email);
+        navigation.navigate('VerificationScreen', {
+          email: Temp.data.data.email,
+          otp: Temp.data.data.reset_password,
+        });
+      } else {
+        Snackbar.show({
+          text: Temp?.data?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
+      }
+    } catch (e) {
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
+    }
+  };
 
   return (
     <Formik
       initialValues={{email: ''}}
       validateOnMount={true}
       validationSchema={forgetValidationSchema}
-      onSubmit={values => navigation.navigate('VerificationScreen')}>
+      onSubmit={values => handleData(values)}>
       {({
         handleChange,
         handleBlur,

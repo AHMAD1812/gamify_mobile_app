@@ -53,6 +53,7 @@ const TopNavigation = () => {
         options={{
           title: 'Sign in your Account',
           headerShadowVisible: false,
+          headerShown: false,
           headerTintColor: COLORS.Dark_White,
         }}
       />
@@ -89,6 +90,7 @@ const TopNavigation = () => {
         component={SignUp}
         options={{
           headerShadowVisible: false,
+          headerShown: false,
           headerTintColor: COLORS.Dark_White,
         }}
       />
@@ -97,6 +99,7 @@ const TopNavigation = () => {
         component={Categories}
         options={{
           headerShadowVisible: false,
+          headerShown: false,
           headerTintColor: COLORS.Dark_White,
         }}
       />

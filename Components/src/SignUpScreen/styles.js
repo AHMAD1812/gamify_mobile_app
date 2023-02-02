@@ -11,14 +11,16 @@ const createStyle = theme => {
     },
     bottomContainer: {
       width: wp(90),
-      height: hp(75),
+      // height: hp(75),
+      flex: 1,
+      marginTop: wp(5),
       alignSelf: 'center',
     },
     firstHeading: {
       fontFamily: theme.family.medium,
       alignSelf: 'center',
       fontSize: theme.size.large,
-      marginTop: hp(10),
+      marginTop: hp(5),
       color: theme.color.textBlack,
     },
     firstPara: {
@@ -26,6 +28,35 @@ const createStyle = theme => {
       alignSelf: 'center',
       fontSize: theme.size.small,
       color: theme.color.textBlack,
+    },
+    avatarView: {
+      height: hp(14),
+      width: hp(14),
+      borderRadius: theme.radius.radius5,
+      backgroundColor: theme.color.avatarColor,
+      elevation: 1,
+      alignSelf: 'center',
+      alignContent: 'center',
+    },
+
+    avatarIcon: theme.color.textBlack,
+    avatarImage: {
+      height: hp(14),
+      width: hp(14),
+      borderRadius: theme.radius.radius5,
+    },
+    cameraView: {
+      alignSelf: 'center',
+      height: hp(3.5),
+      width: hp(3.5),
+      borderRadius: theme.radius.radius4,
+      backgroundColor: theme.color.primaryColor,
+    },
+    cameraIcon: {
+      fontSize: hp(2),
+    },
+    imageError: {
+      textAlign: 'center',
     },
     textInputContainer: {
       marginTop: wp(5),
@@ -46,10 +77,13 @@ const createStyle = theme => {
       borderRadius: theme.radius.radius2,
       shadowColor: theme.color.primaryColor,
     },
+    snackbarColor: theme.color.textRed,
+    snackbarText: theme.color.textWhite,
     bottomText: {
       fontFamily: theme.family.regular,
       fontSize: theme.size.small,
       color: theme.color.textBlack,
+      marginTop: hp(7),
       marginBottom: wp(5),
       alignSelf: 'center',
     },
@@ -67,7 +101,7 @@ const createStyle = theme => {
       fontFamily: theme.family.semiBold,
     },
     footer: {
-      marginTop: wp(5),
+      marginTop: hp(10),
     },
     eyeIcon: {
       fontSize: theme.size.large,
@@ -75,8 +109,7 @@ const createStyle = theme => {
     },
     errors: {
       color: theme.color.textRed,
-      fontSize: theme.size.small,
-      marginTop: wp(1),
+      fontFamily: theme.family.regular,
     },
   });
   return styles;

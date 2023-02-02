@@ -4,138 +4,131 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
-const styles = StyleSheet.create({
-  mainContainer: {
-    backgroundColor: COLORS.Dark_White,
-    height: hp('100%'),
-    width: wp('100%'),
-  },
-  FirstContainer: {
-    backgroundColor: COLORS.Dark_Blue,
-    height: hp(15),
-  },
-  bottomContainer: {
-    backgroundColor: COLORS.Dark_White,
-    marginTop: hp(-5),
-    height: hp('100%'),
-    flex: 1,
-    borderTopEndRadius: 50,
-    borderTopStartRadius: 50,
-  },
-  bottomContainer2: {
-    marginLeft: wp(4),
-    marginRight: wp(4),
-  },
-  First_Row: {
-    flexDirection: 'row',
-    marginTop: wp(2),
-    alignItems: 'center',
-    width: wp('92%'),
-    justifyContent: 'space-between',
-  },
-  FirstHeading: {
-    color: COLORS.black,
-    fontFamily: 'Poppins-Bold',
-    fontSize: wp(7),
-  },
-  close_Icon: {
-    color: COLORS.black,
-    fontSize: wp(7),
-  },
-  Type_Heading: {
-    color: COLORS.black,
-    fontFamily: 'Poppins-Medium',
-    fontSize: wp(6),
-    marginTop: wp(5),
-  },
-  btn_Row: {
-    flexDirection: 'row',
-    width: wp('92%'),
-    alignSelf: 'center',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  btn1: {
-    height: hp(6.5),
-    width: wp('30%'),
-    backgroundColor: COLORS.Dark_Blue,
-    borderRadius: 20,
-    justifyContent: 'center',
-  },
-  btn2: {
-    height: hp(6.5),
-    width: wp('30%'),
-    backgroundColor: COLORS.Dark_Blue,
-    borderRadius: 20,
-    justifyContent: 'center',
-  },
-  btn3: {
-    height: hp(6.5),
-    width: wp('30%'),
-    backgroundColor: COLORS.Dark_Blue,
-    borderRadius: 20,
-    justifyContent: 'center',
-  },
-  btn_txt: {
-    fontSize: wp(6),
-    alignSelf: 'center',
-    color: COLORS.Dark_White,
-  },
-  Card: {
-    borderRadius: 20,
-    backgroundColor: COLORS.Dark_White,
-    width: wp('92%'),
-    shadowColor: COLORS.black,
-    elevation: 5,
-    height: hp(7),
-    alignItems: 'center',
-    marginTop: wp(2),
-    flexDirection: 'row',
-  },
+const createStyle = theme => {
+  const styles = StyleSheet.create({
+    mainContainer: {
+      backgroundColor: theme.color.backgroundColor,
+      flex: 1,
+    },
+    header: {
+      backgroundColor: theme.color.primaryColor,
+      height: hp(10),
+      borderBottomStartRadius: theme.radius.radius4,
+      borderBottomEndRadius: theme.radius.radius4,
+      justifyContent: 'center',
+      alignItems: 'center',
+      flexDirection: 'row',
+    },
+    heading: {
+      color: theme.color.textWhite,
+      fontFamily: theme.family.medium,
+      fontSize: theme.size.large,
+      textAlign: 'center',
+      width: wp(85),
+    },
+    backArrow: {
+      color: theme.color.textWhite,
+      fontSize: theme.size.large,
+    },
 
-  checkbox_Txt: {
-    color: COLORS.black,
-    fontSize: wp(5),
-    alignItems: 'center',
-    marginLeft: wp(2),
-  },
+    bottomContainer: {
+      backgroundColor: theme.color.backgroundColor,
+      flex: 1,
+      width: wp(90),
+      alignSelf: 'center',
+    },
+    typeHeading: {
+      color: theme.color.textBlack,
+      fontFamily: theme.family.medium,
+      fontSize: theme.size.medium,
+      marginTop: wp(5),
+      marginBottom: wp(4),
+    },
+    buttonView: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+    },
+    allBtn: {
+      height: hp(6.5),
+      padding: 10,
+      width: wp(27),
+      backgroundColor: theme.color.primaryColor,
+      borderRadius: theme.radius.radius2,
+      justifyContent: 'center',
+    },
 
-  bottom_Button: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: wp('90%'),
-    alignSelf: 'center',
-  },
-  bottom_Button1: {
-    width: wp('40%'),
-    backgroundColor: COLORS.Dark_White,
-    justifyContent: 'center',
-    padding: 5,
-    borderRadius: 20,
-    borderColor: COLORS.Dark_Blue,
-    borderWidth: 1,
-  },
-  bottom_Button2: {
-    width: wp('40%'),
-    borderRadius: 20,
-    backgroundColor: COLORS.Dark_Blue,
-    borderColor: COLORS.Dark_Blue,
-    padding: 5,
-    borderWidth: 1,
-  },
-  button_text1: {
-    textAlign: 'center',
-    padding: wp(2),
-    fontSize: wp(5),
-    fontFamily: 'Poppins-Medium',
-    color: COLORS.Dark_Blue,
-  },
-  button_text2: {
-    textAlign: 'center',
-    padding: wp(2),
-    fontSize: wp(5),
-    fontFamily: 'Poppins-Medium',
-    color: COLORS.Dark_White,
-  },
-});
-export {styles};
+    allBtnText: {
+      fontSize: theme.size.small,
+      fontFamily: theme.family.medium,
+      alignSelf: 'center',
+      color: theme.color.textWhite,
+    },
+    CheckBoxView: {
+      borderRadius: theme.radius.radius1,
+      backgroundColor: theme.color.backgroundColor,
+      width: wp(90),
+      alignSelf: 'center',
+      shadowColor: theme.color.textBlack,
+      elevation: 3,
+      height: hp(7),
+      alignItems: 'center',
+      marginTop: wp(2),
+      flexDirection: 'row',
+    },
+
+    checkboxTxt: {
+      color: theme.color.textBlack,
+      fontSize: theme.size.medium,
+      alignItems: 'center',
+      marginLeft: wp(2),
+    },
+
+    sliderBar: theme.color.primaryColor,
+    sliderRemaining: theme.color.textBlack,
+    sliderRange: {
+      color: theme.color.textBlue,
+      fontSize: theme.size.small,
+    },
+    slider: {
+      width: '100%',
+      height: 30,
+    },
+    footerButton: {
+      width: wp(90),
+      alignSelf: 'center',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      height: hp(7),
+    },
+    resetButton: {
+      width: wp(40),
+      justifyContent: 'center',
+      borderRadius: theme.radius.radius2,
+      borderColor: theme.color.textBlue,
+      borderWidth: 1,
+      backgroundColor: theme.color.backgroundColor,
+    },
+    nextButton: {
+      width: wp(40),
+      borderRadius: theme.radius.radius2,
+      justifyContent: 'center',
+      borderWidth: 1,
+      backgroundColor: theme.color.textBlue,
+    },
+    resetText: {
+      textAlign: 'center',
+      fontSize: theme.size.medium,
+      fontFamily: theme.family.medium,
+      color: theme.color.textBlue,
+    },
+    nextText: {
+      textAlign: 'center',
+      fontSize: theme.size.medium,
+      fontFamily: theme.family.medium,
+      color: theme.color.textWhite,
+    },
+  });
+  return styles;
+};
+
+export default createStyle;

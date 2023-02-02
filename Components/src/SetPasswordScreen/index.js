@@ -33,11 +33,12 @@ const loginValidationSchema = yup.object().shape({
     .oneOf([yup.ref('password')], 'Passwords does not match'),
 });
 
-const SetNewPassword = ({navigation}) => {
+const SetNewPassword = ({navigation, route}) => {
   const [isPasswordSecure, setIsPasswordSecure] = useState(true);
   const [isPasswordSecure2, setIsPasswordSecure2] = useState(true);
   const [isPasswordSecure3, setIsPasswordSecure3] = useState(true);
   const styles = useThemeAwareObject(createStyle);
+  // console.log('Email::::', route.params.email);
   return (
     <Formik
       initialValues={{oldpassword: '', password: '', newpassword: ''}}

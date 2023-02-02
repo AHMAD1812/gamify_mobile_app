@@ -1,15 +1,8 @@
 import React from 'react';
-import {
-  Image,
-  ImageBackground,
-  ScrollView,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import {FlatList} from 'react-native-gesture-handler';
-import {Card} from 'react-native-paper';
-import EvilIcons from 'react-native-vector-icons/EvilIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import Header from '../../Custom/CustomHeader';
 import Text from '../../Custom/CustomText';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
@@ -57,20 +50,12 @@ const MyCourseScreen = ({navigation}) => {
     <ScrollView
       style={styles.screenContainer}
       showsVerticalScrollIndicator={false}>
-      <View style={styles.topContainer}>
-        <View style={styles.topView}>
-          <Text numberOfLines={1} style={styles.nameText}>
-            Hi Hamza
-          </Text>
-          <TouchableOpacity style={styles.heartIcon}>
-            <EvilIcons name="cart" style={styles.icon} />
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.heartIcon}>
-            <EvilIcons name="bell" style={styles.icon} />
-          </TouchableOpacity>
-        </View>
-        <Text style={styles.sartText}>Lets Start Learning</Text>
-      </View>
+      <Header
+        text={<Text style={styles.nameText}>Hi Hamza </Text>}
+        leftIcon
+        rightIcon
+        subText={<Text style={styles.startText}>Lets Start Learning</Text>}
+      />
       <Text style={styles.weekRow}>My Courses</Text>
       <FlatList
         horizontal={true}

@@ -2,6 +2,7 @@ import React from 'react';
 import {FlatList, Image, TouchableOpacity, View} from 'react-native';
 import Text from '../../Custom/CustomText';
 import {useThemeAwareObject} from '../../Theme';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import createStyle from './styles';
 const VideoChat = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
@@ -82,6 +83,9 @@ const VideoChat = ({navigation}) => {
   return (
     <View style={styles.mainContainer}>
       <View style={styles.topContainer}>
+        <TouchableOpacity onPress={() => navigation.navigate('MainScreen')}>
+          <Ionicons name="arrow-back-outline" style={styles.backArrow} />
+        </TouchableOpacity>
         <Text style={styles.topHeading}>Messages</Text>
       </View>
       <FlatList

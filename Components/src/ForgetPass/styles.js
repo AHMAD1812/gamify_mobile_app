@@ -11,7 +11,8 @@ const createStyle = theme => {
       flex: 1,
     },
     placeholderTextColor: theme.color.textBlack,
-
+    snackbarColor: theme.color.textRed,
+    snackbarText: theme.color.textWhite,
     bottomContainer: {
       width: wp(90),
       marginTop: hp(10),

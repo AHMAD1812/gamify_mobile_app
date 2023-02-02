@@ -10,9 +10,7 @@ const createStyle = theme => {
       backgroundColor: theme.color.backgroundColor,
       flex: 1,
     },
-    videoPlayerView: {
-      height: hp(30),
-    },
+
     videoPlayer: {
       height: hp(34),
     },

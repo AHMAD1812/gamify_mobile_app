@@ -1,104 +1,100 @@
-import React, {useCallback, useState} from 'react';
-import {styles} from './styles';
 import CheckBox from '@react-native-community/checkbox';
-import {View, TouchableOpacity, Image} from 'react-native';
-import Text from '../../Custom/CustomText';
-import {Card} from 'react-native-paper';
-import Icon from 'react-native-vector-icons/Ionicons';
 import Slider from '@react-native-community/slider';
+import React, {useState} from 'react';
+import {TouchableOpacity, View} from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import Text from '../../Custom/CustomText';
+import createStyle from './styles';
+// import {styles} from './styles';
+import {useThemeAwareObject} from '../../Theme';
 const FilterScreen = ({navigation}) => {
   const [isSelected, setSelection] = useState(false);
   const [Range, SetRange] = useState('0min');
   const [isSelect, setSelect] = useState(false);
   const [Selected, Selection] = useState(false);
+  const styles = useThemeAwareObject(createStyle);
 
   return (
     <View style={styles.mainContainer}>
-      <View style={styles.FirstContainer}></View>
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => navigation.navigate('MainScreen')}>
+          <Ionicons name="arrow-back-outline" style={styles.backArrow} />
+        </TouchableOpacity>
+        <Text style={styles.heading}>Filter </Text>
+      </View>
       <View style={styles.bottomContainer}>
-        <View style={styles.bottomContainer2}>
-          <View style={styles.First_Row}>
-            <Text style={styles.FirstHeading}>Filter </Text>
-            <Icon name="close" style={styles.close_Icon} />
-          </View>
-          <Text style={styles.Type_Heading}>Type</Text>
-          <View style={styles.btn_Row}>
-            <TouchableOpacity style={styles.btn1}>
-              <Text style={styles.btn_txt}>All</Text>
-            </TouchableOpacity>
+        <Text style={styles.typeHeading}>Type</Text>
+        <View style={styles.buttonView}>
+          <TouchableOpacity style={styles.allBtn}>
+            <Text style={styles.allBtnText}>All</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.allBtn}>
+            <Text style={styles.allBtnText}>Staff Pick</Text>
+          </TouchableOpacity>
 
-            <TouchableOpacity style={styles.btn2}>
-              <Text style={styles.btn_txt}>Staff Pick</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity style={styles.btn3}>
-              <Text style={styles.btn_txt}>Original</Text>
-            </TouchableOpacity>
+          <TouchableOpacity style={styles.allBtn}>
+            <Text style={styles.allBtnText}>Original</Text>
+          </TouchableOpacity>
+        </View>
+        <Text style={styles.typeHeading}>Class Level</Text>
+        <View>
+          <View style={styles.CheckBoxView}>
+            <CheckBox
+              value={isSelected}
+              onValueChange={setSelection}
+              tintColors={{true: '#3454b4', false: 'black'}}
+            />
+            <Text style={styles.checkboxTxt}>
+              Bigenners {isSelected ? '' : ''}
+            </Text>
           </View>
-          <Text style={styles.Type_Heading}>Class Level</Text>
-          <View>
-            <View style={styles.Card}>
-              <CheckBox
-                value={isSelected}
-                onValueChange={setSelection}
-                tintColors={{true: '#3454b4', false: 'black'}}
-              />
-              <Text style={styles.checkbox_Txt}>
-                Bigenners {isSelected ? '' : ''}
-              </Text>
-            </View>
-            <View style={styles.Card}>
-              <CheckBox
-                value={Selected}
-                onValueChange={Selection}
-                tintColors={{true: '#3454b4', false: 'black'}}
-              />
-              <Text style={styles.checkbox_Txt}>
-                Intermediate {isSelected ? '' : ''}
-              </Text>
-            </View>
-            <View style={styles.Card}>
-              <CheckBox
-                value={isSelect}
-                onValueChange={setSelect}
-                tintColors={{true: '#3454b4', false: 'black'}}
-              />
-              <Text style={styles.checkbox_Txt}>
-                Advanced {isSelected ? '' : ''}
-              </Text>
-            </View>
+          <View style={styles.CheckBoxView}>
+            <CheckBox
+              value={Selected}
+              onValueChange={Selection}
+              tintColors={{true: '#3454b4', false: 'black'}}
+            />
+            <Text style={styles.checkboxTxt}>
+              Intermediate {isSelected ? '' : ''}
+            </Text>
           </View>
-          <Text style={styles.Type_Heading}>Class Length</Text>
-          <Slider
-            style={{
-              width: '100%',
-              height: 30,
-              marginTop: 10,
-            }}
-            minimumTrackTintColor="#3454b4"
-            maximumTrackTintColor="black"
-            thumbTintColor="#3454b4"
-            value={0.5}
-            onValueChange={value => SetRange(parseInt(value * 100) + 'min')}
-          />
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-            }}>
-            <Text style={{fontSize: 18, color: '#3454b4'}}>0min</Text>
-            <Text style={{fontSize: 18, color: '#3454b4'}}>{Range}</Text>
+          <View style={styles.CheckBoxView}>
+            <CheckBox
+              value={isSelect}
+              onValueChange={setSelect}
+              tintColors={{true: '#3454b4', false: 'black'}}
+            />
+            <Text style={styles.checkboxTxt}>
+              Advanced {isSelected ? '' : ''}
+            </Text>
           </View>
         </View>
+        <Text style={styles.typeHeading}>Class Length</Text>
+        <Slider
+          style={styles.slider}
+          minimumTrackTintColor={styles.sliderBar}
+          maximumTrackTintColor={styles.sliderRemaining}
+          thumbTintColor={styles.sliderBar}
+          value={0.5}
+          onValueChange={value => SetRange(parseInt(value * 100) + 'min')}
+        />
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+          }}>
+          <Text style={styles.sliderRange}>0min</Text>
+          <Text style={styles.sliderRange}>{Range}</Text>
+        </View>
       </View>
-      <View style={styles.bottom_Button}>
-        <TouchableOpacity style={styles.bottom_Button1}>
-          <Text style={styles.button_text1}>Reset</Text>
+      <View style={styles.footerButton}>
+        <TouchableOpacity style={styles.resetButton}>
+          <Text style={styles.resetText}>Reset</Text>
         </TouchableOpacity>
         <TouchableOpacity
           // onPress={() => navigation.navigate('Notification')}
-          style={styles.bottom_Button2}>
-          <Text style={styles.button_text2}>Next</Text>
+          style={styles.nextButton}>
+          <Text style={styles.nextText}>Next</Text>
         </TouchableOpacity>
       </View>
     </View>
