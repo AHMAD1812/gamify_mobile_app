@@ -11,10 +11,10 @@ import {usePostMutation} from '../../../Services';
 import {useThemeAwareObject} from '../../../Theme';
 import createStyle from './styles';
 import {emptyToken} from '../../../Store/Reducer';
-
+import {baseUrl} from '../../../Constants';
 const Profile = ({navigation}) => {
   const data = useSelector(state => state.reducer.user);
-  // console.log('Profile Data', data);
+  console.log('Profile Data', data);
   const styles = useThemeAwareObject(createStyle);
   const token = useSelector(state => state.reducer.token);
   const dispatch = useDispatch();
@@ -54,15 +54,21 @@ const Profile = ({navigation}) => {
       <View style={styles.bottomContainer}>
         <View style={styles.firstRow}>
           <Image
-            source={require('../../../../assets/faces/face1.jpg')}
+            source={
+              data.profile_img
+                ? {uri: baseUrl.base + data.profile_img}
+                : {
+                    uri: 'https://files.softicons.com/download/application-icons/toolbar-icons-by-gentleface/png/512/user.png',
+                  }
+            }
             style={styles.userDp}
           />
           <View style={styles.nameView}>
             <Text numberOfLines={1} style={styles.name}>
-              Hamza Shah
+              {data.full_name}
             </Text>
             <Text numberOfLines={1} style={styles.position}>
-              Associate Editor
+              {data.email}
             </Text>
           </View>
           <Feather
@@ -150,7 +156,7 @@ const Profile = ({navigation}) => {
               resizeMode={'contain'}
               source={require('../../../../assets/images/Alert.png')}
             />
-            <Text style={styles.modalTextheading}>Wait!</Text>
+            <Text style={styles.modalTextheading}>Warning !</Text>
             <Text style={styles.modalText}>
               Are you sure you want to logout
             </Text>
@@ -159,7 +165,7 @@ const Profile = ({navigation}) => {
             <TouchableOpacity
               style={styles.yesButton}
               onPress={() => handleData()}>
-              <Text style={styles.buttonTxt}>Yes</Text>
+              <Text style={styles.yesText}>Yes</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.noButton} onPress={handleModal}>
               <Text style={styles.buttonTxt}>No</Text>

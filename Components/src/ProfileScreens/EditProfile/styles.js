@@ -35,7 +35,7 @@ const createStyle = theme => {
       width: wp(90),
       alignSelf: 'center',
       marginTop: wp(10),
-      marginBottom: hp(25),
+      marginBottom: hp(10),
     },
     avatarView: {
       height: hp(13),
@@ -89,6 +89,16 @@ const createStyle = theme => {
       borderRadius: theme.radius.radius2,
       marginBottom: wp(1),
     },
+    bioView: {
+      flexDirection: 'row',
+      height: hp(14),
+      marginTop: hp(1),
+      backgroundColor: theme.color.backgroundColor,
+      elevation: 3,
+      borderRadius: theme.radius.radius2,
+      marginBottom: wp(1),
+      zIndex: -1,
+    },
     bottomCardPersonIcon: {
       color: theme.color.textBlue,
       fontSize: theme.size.large,
@@ -102,17 +112,28 @@ const createStyle = theme => {
       borderWidth: 1,
       borderRadius: theme.radius.radius1,
       justifyContent: 'center',
-      alignSelf: 'center',
     },
     inputContainer: {
-      width: wp(75),
+      width: wp(70),
       marginTop: 0,
       borderWidth: 0,
+      // backgroundColor: 'red',
+      padding: 5,
+    },
+    bioText: {
+      color: theme.color.textBlack,
+      width: wp(70),
+      alignSelf: 'center',
+      fontSize: theme.size.small,
+      marginLeft: wp(4),
+      fontFamily: theme.family.medium,
     },
     bottomCardText1: {
       fontFamily: theme.family.medium,
       fontSize: theme.size.small,
       color: theme.color.textBlack,
+      borderRadius: theme.radius.radius1,
+      width: wp(70),
     },
     bottomCardText2: {
       fontFamily: theme.family.medium,
@@ -127,6 +148,10 @@ const createStyle = theme => {
       fontSize: theme.size.large,
       color: theme.color.textBlue,
     },
+    crossIcon: {
+      fontSize: theme.size.large,
+      color: theme.color.textRed,
+    },
     footerBtn: {
       backgroundColor: theme.color.primaryColor,
       marginBottom: wp(5),
@@ -137,6 +162,7 @@ const createStyle = theme => {
       fontFamily: theme.family.medium,
       fontSize: theme.size.small,
     },
+
     errors: {
       color: theme.color.textRed,
       fontFamily: theme.family.regular,
@@ -149,16 +175,18 @@ const createStyle = theme => {
     dropDownColor: theme.color.textBlue,
     dropDownborderColor: theme.color.primaryColor,
     dropdownHeight: {
-      height: hp(2),
-      width: wp(90),
-      marginTop: wp(5),
+      width: wp(65),
+      zIndex: 1,
       color: theme.color.textBlue,
     },
     dropdownStyle: {
-      width: wp(90),
+      width: wp(65),
+      marginLeft: wp(5),
       borderColor: theme.color.primaryColor,
       color: theme.color.textBlue,
     },
+    snackbarColor: theme.color.textRed,
+    snackbarText: theme.color.textWhite,
   });
   return styles;
 };

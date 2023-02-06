@@ -36,9 +36,12 @@ const CustomTextInput = props => {
         keyboardType={props.keyboardType}
         placeholder={props.placeholder}
         maxLength={props.maxLength}
+        numberOfLines={props.numberOfLines}
         editable={props.editable}
         secureTextEntry={props.secureTextEntry}
         onChangeText={props.onChangeText}
+        multiline={props.multiline}
+        scrollEnabled={props.scrollEnabled}
         onBlur={props.onBlur}
         spellCheck={props.spellCheck}
         allowFontScaling={false}

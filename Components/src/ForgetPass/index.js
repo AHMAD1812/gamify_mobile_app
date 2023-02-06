@@ -24,7 +24,6 @@ const Forgot_Password = ({navigation}) => {
     let method = 'POST';
     try {
       let Temp = await PostApi({url, method, body: data});
-      console.log('Temp', Temp);
       if (Temp.data.status == 200) {
         // console.log('OTP,EMAIL', Temp.data.data.email);
         navigation.navigate('VerificationScreen', {

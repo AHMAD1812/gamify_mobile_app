@@ -5,6 +5,9 @@ import Feather from 'react-native-vector-icons/Feather';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Text from '../../../Custom/CustomText';
+import {usePostMutation} from '../../../Services';
+import {setUser} from '../../../Store/Reducer';
+import Snackbar from 'react-native-snackbar';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import TextInput from '../../../Custom/CustomTextInput';
 import DropDownPicker from 'react-native-dropdown-picker';
@@ -15,42 +18,34 @@ import * as yup from 'yup';
 import ImagePicker from 'react-native-image-crop-picker';
 import {Avatar} from 'react-native-elements';
 import {useSelector, useDispatch} from 'react-redux';
+import {baseUrl} from '../../../Constants';
 
 const signUpValidationSchema = yup.object().shape({
-  name: yup.string().required('Name is required'),
-  email: yup
-    .string()
-    .email('Please enter valid email')
-    .required('Email address is required'),
-  password: yup
-    .string()
-    .min(8, ({min}) => `Password must be at least ${min} character`)
-    .required('Password is required')
-    .matches(
-      /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
-      'Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and One Special Case Character',
-    ),
-  userImage: yup.mixed().required('Image Required'),
-  phoneNumber: yup
-    .string()
-    .min(11, ({min}) => `Number must be at least ${min} numbers`)
-    .required('Phone Number required'),
+  full_name: yup.string().required('Name is required'),
+  profile_image: yup.mixed().required('Image Required'),
+  gender: yup.string().required('Phone Number required'),
 });
 
 const EditProfile = ({navigation}) => {
-  const data = useSelector(state => state.reducer.user);
-  console.log('data', data);
+  const Data = useSelector(state => state.reducer.user);
+  console.log('Reducer  Data', Data);
+  const token = useSelector(state => state.reducer.token);
+
+  const dispatch = useDispatch();
+  // console.log('data', data);
   const [editable, setEditable] = useState(false);
   const styles = useThemeAwareObject(createStyle);
   const [image, setImgPath] = useState();
   const [open, setOpen] = useState(false);
-  const [value, setValue] = useState(null);
+  const [avatarIcon, setIcon] = useState();
+  const [update, responseInfo] = usePostMutation();
+  // const [dropdown, setDropdown] = useState(false);
+  const [value, setValue] = useState(Data.gender);
   const [items, setItems] = useState([
     {label: 'Male', value: 'Male'},
     {label: 'Female', value: 'Female'},
     {label: 'Other', value: 'other'},
   ]);
-
   const formikRef = useRef('');
   const gotoPickImage = async () => {
     Alert.alert('Profile Picture', 'Choose an Option', [
@@ -66,7 +61,7 @@ const EditProfile = ({navigation}) => {
       }).then(image => {
         console.log(image);
         setImgPath(image);
-        formikRef.current.setFieldValue('userImage', image.path);
+        formikRef.current.setFieldValue('profile_image', image.path);
       });
     };
     const Gallery = () => {
@@ -76,24 +71,65 @@ const EditProfile = ({navigation}) => {
         cropping: true,
       }).then(image => {
         setImgPath(image);
-        formikRef.current.setFieldValue('userImage', image.path);
+        formikRef.current.setFieldValue('profile_image', image.path);
       });
     };
   };
+
+  const updateProfile = async data => {
+    let formData = new FormData();
+    if (image) {
+      let obj = {};
+      const newImageUri = 'file:/' + image.path.split('file:///').join('');
+      obj['uri'] = newImageUri;
+      obj['type'] = image.mime;
+      obj['name'] = newImageUri.split('/').pop();
+      formData.append('profile_image', obj);
+    }
+    data.gender = value.toLowerCase();
+    formData.append('full_name', data.full_name);
+    formData.append('gender', data.gender);
+    formData.append('bio', data.bio);
+    let url = 'update_profile';
+    let method = 'POST';
+    setEditable(false);
+    try {
+      let Temp = await update({url, method, body: formData, token}).unwrap();
+      console.log('Temp', Temp);
+      if (Temp.status == 200) {
+        dispatch(setUser(Temp.data));
+        navigation.pop();
+      } else {
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
+      }
+    } catch (e) {
+      Snackbar.show({
+        text: 'Network Error ',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
+    }
+  };
+
   return (
     <Formik
       innerRef={formikRef}
       initialValues={{
-        name: data.full_name,
-        email: data.email,
-        password: data.password,
-        userImage: data.profile_img,
-        phoneNumber: '0320-1234567',
-        bio: data.biography,
+        full_name: Data.full_name,
+        email: Data.email,
+        password: '********',
+        profile_image: Data.profile_img ? baseUrl.base + Data.profile_img : '',
+        gender: Data.gender,
+        bio: Data.biography,
       }}
-      // validateOnMount={true}
       validationSchema={signUpValidationSchema}
-      onSubmit={values => handleData(values)}>
+      onSubmit={values => updateProfile(values)}>
       {({
         handleChange,
         handleBlur,
@@ -103,9 +139,12 @@ const EditProfile = ({navigation}) => {
         errors,
         isValid,
       }) => (
-        <ScrollView style={styles.mainContainer}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          style={styles.mainContainer}>
           <View style={styles.topContainer}>
-            <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
+            <TouchableOpacity onPress={() => navigation.pop()}>
               <Ionicons name="arrow-back-outline" style={styles.backArrow} />
             </TouchableOpacity>
             <Text style={styles.topHeading}>Edit Profile</Text>
@@ -113,10 +152,16 @@ const EditProfile = ({navigation}) => {
           <View style={styles.bottomContainer}>
             <Avatar
               style={styles.avatarView}
-              source={image && {uri: image}}
+              source={
+                image
+                  ? {uri: image.path}
+                  : values.profile_image
+                  ? {uri: values.profile_image}
+                  : setIcon(true)
+              }
               imageProps={styles.avatarImage}
               icon={
-                !image && {
+                avatarIcon && {
                   name: 'person-outline',
                   type: 'Ionicons',
                   color: styles.avatarIcon,
@@ -133,17 +178,26 @@ const EditProfile = ({navigation}) => {
                 type="Ionicons"
               />
             </Avatar>
-            {errors.userImage && (
-              <Text style={styles.imageError}>{errors.userImage}</Text>
+            {errors.profile_image && (
+              <Text style={styles.imageError}>{errors.profile_image}</Text>
             )}
             <View style={styles.headingView}>
               <Text style={styles.heading}>Personal Info </Text>
-              <TouchableOpacity
-                onPress={() => {
-                  setEditable(true);
-                }}>
-                <Feather name="edit-3" style={styles.bottomCardIcon} />
-              </TouchableOpacity>
+              {!editable ? (
+                <TouchableOpacity
+                  onPress={() => {
+                    setEditable(true);
+                  }}>
+                  <Feather name="edit-3" style={styles.bottomCardIcon} />
+                </TouchableOpacity>
+              ) : (
+                <TouchableOpacity
+                  onPress={() => {
+                    setEditable(false);
+                  }}>
+                  <Feather name="x" style={styles.crossIcon} />
+                </TouchableOpacity>
+              )}
             </View>
             <View style={styles.bottomCardContainer}>
               <View style={styles.bottomCardperson}>
@@ -152,26 +206,7 @@ const EditProfile = ({navigation}) => {
                   style={styles.bottomCardPersonIcon}
                 />
               </View>
-              <TextInput
-                editable={editable}
-                numberOfLines={1}
-                style={
-                  !editable ? styles.bottomCardText1 : styles.bottomCardText2
-                }
-                textContainer={styles.inputContainer}
-                onChangeText={handleChange('name')}
-                onBlur={handleBlur('name')}
-                value={values.name}
-              />
-            </View>
-            {errors.name && touched.name && (
-              <Text style={styles.errors}>{errors.name}</Text>
-            )}
-            <View style={styles.bottomCardContainer}>
-              <View style={styles.bottomCardperson}>
-                <Fontisto name="email" style={styles.bottomCardPersonIcon} />
-              </View>
-              <View style={styles.bottomCardText}>
+              {editable ? (
                 <TextInput
                   editable={editable}
                   numberOfLines={1}
@@ -179,67 +214,103 @@ const EditProfile = ({navigation}) => {
                     !editable ? styles.bottomCardText1 : styles.bottomCardText2
                   }
                   textContainer={styles.inputContainer}
-                  keyboardType="email-address"
-                  onChangeText={handleChange('email')}
-                  onBlur={handleBlur('email')}
-                  value={values.email}
+                  onChangeText={handleChange('full_name')}
+                  onBlur={handleBlur('full_name')}
+                  value={values.full_name}
                 />
+              ) : (
+                <Text numberOfLines={1} style={styles.bioText}>
+                  {values.full_name}
+                </Text>
+              )}
+            </View>
+            {errors.full_name && touched.full_name && (
+              <Text style={styles.errors}>{errors.full_name}</Text>
+            )}
+            <View style={styles.bottomCardContainer}>
+              <View style={styles.bottomCardperson}>
+                <Fontisto name="email" style={styles.bottomCardPersonIcon} />
               </View>
+              <TextInput
+                editable={false}
+                numberOfLines={1}
+                style={styles.bottomCardText1}
+                textContainer={styles.inputContainer}
+                keyboardType="email-address"
+                onChangeText={handleChange('email')}
+                onBlur={handleBlur('email')}
+                value={values.email}
+              />
             </View>
             {errors.email && touched.email && (
               <Text style={styles.errors}>{errors.email}</Text>
             )}
             <View style={styles.bottomCardContainer}>
               <View style={styles.bottomCardperson}>
-                <Feather name="phone" style={styles.bottomCardPersonIcon} />
-              </View>
-              <View style={styles.bottomCardText}>
-                <TextInput
-                  editable={editable}
-                  numberOfLines={1}
-                  style={
-                    !editable ? styles.bottomCardText1 : styles.bottomCardText2
-                  }
-                  textContainer={styles.inputContainer}
-                  onChangeText={handleChange('phoneNumber')}
-                  onBlur={handleBlur('phoneNumber')}
-                  value={values.phoneNumber}
-                />
-              </View>
-            </View>
-            {errors.phoneNumber && touched.phoneNumber && (
-              <Text style={styles.errors}>{errors.phoneNumber}</Text>
-            )}
-            <View style={styles.bottomCardContainer}>
-              <View style={styles.bottomCardperson}>
                 <Feather name="lock" style={styles.bottomCardPersonIcon} />
               </View>
-              <View style={styles.bottomCardText}>
-                <TextInput
-                  editable={editable}
-                  numberOfLines={1}
-                  style={
-                    !editable ? styles.bottomCardText1 : styles.bottomCardText2
-                  }
-                  textContainer={styles.inputContainer}
-                  onChangeText={handleChange('password')}
-                  onBlur={handleBlur('password')}
-                  value={values.password}
-                />
-              </View>
+              <TextInput
+                editable={false}
+                numberOfLines={1}
+                style={styles.bottomCardText1}
+                textContainer={styles.inputContainer}
+                onChangeText={handleChange('password')}
+                onBlur={handleBlur('password')}
+                value={values.password}
+              />
             </View>
             {errors.password && touched.password && (
               <Text style={styles.errors}>{errors.password}</Text>
             )}
-
             <View style={styles.bottomCardContainer}>
               <View style={styles.bottomCardperson}>
-                <Feather name="clipboard" style={styles.bottomCardPersonIcon} />
+                <Feather name="users" style={styles.bottomCardPersonIcon} />
               </View>
-              <View style={styles.bottomCardText}>
+              {!editable ? (
                 <TextInput
                   editable={editable}
                   numberOfLines={1}
+                  style={
+                    !editable ? styles.bottomCardText1 : styles.bottomCardText2
+                  }
+                  textContainer={styles.inputContainer}
+                  onChangeText={handleChange('gender')}
+                  onBlur={handleBlur('gender')}
+                  value={values.gender}
+                />
+              ) : (
+                <DropDownPicker
+                  open={open}
+                  value={value}
+                  items={items}
+                  showTickIcon={false}
+                  setOpen={setOpen}
+                  setValue={setValue}
+                  setItems={setItems}
+                  containerStyle={styles.dropdownHeight}
+                  dropDownContainerStyle={{
+                    borderColor: styles.dropDownborderColor,
+                    marginLeft: 19,
+                    zIndex: 1,
+                  }}
+                  placeholder={Data.gender}
+                  placeholderStyle={{
+                    color: styles.dropDownColor,
+                  }}
+                  style={styles.dropdownStyle}
+                />
+              )}
+            </View>
+            <View style={styles.bioView}>
+              <View style={styles.bottomCardperson}>
+                <Feather name="clipboard" style={styles.bottomCardPersonIcon} />
+              </View>
+              {editable ? (
+                <TextInput
+                  editable={editable}
+                  numberOfLines={4}
+                  scrollEnabled={true}
+                  multiline={true}
                   style={
                     !editable ? styles.bottomCardText1 : styles.bottomCardText2
                   }
@@ -248,28 +319,18 @@ const EditProfile = ({navigation}) => {
                   onBlur={handleBlur('bio')}
                   value={values.bio}
                 />
-              </View>
+              ) : (
+                <Text numberOfLines={4} style={styles.bioText}>
+                  {values.bio}
+                </Text>
+              )}
             </View>
-
-            <DropDownPicker
-              open={open}
-              value={value}
-              items={items}
-              showTickIcon={false}
-              setOpen={setOpen}
-              setValue={setValue}
-              setItems={setItems}
-              containerStyle={styles.dropdownHeight}
-              dropDownContainerStyle={{borderColor: styles.dropDownborderColor}}
-              placeholder="Gender"
-              placeholderStyle={{
-                color: styles.dropDownColor,
-              }}
-              style={styles.dropdownStyle}
-            />
           </View>
           <Button
-            onPress={() => setEditable(false)}
+            onPress={() => {
+              handleSubmit();
+            }}
+            loading={responseInfo?.isLoading}
             style={styles.footerBtn}
             textStyle={styles.btnText}
             text={'Confirm'}
