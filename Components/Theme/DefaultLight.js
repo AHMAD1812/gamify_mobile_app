@@ -8,8 +8,10 @@ const DEFAULT_LIGHT_COLOR_THEME = {
   textWhite: colors.DarkWhite,
   textRed: colors.Red,
   textBlue: colors.DarkBlue,
+  textGreen: colors.green,
   pdfBackground: colors.shadowRed,
   avatarColor: colors.Dark_Off_White,
+  opacityBlue: colors.opacityBlue,
 };
 const FONT_FAMILY = {
   regular: fontFamily.regluar,

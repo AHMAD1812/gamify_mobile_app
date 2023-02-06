@@ -172,6 +172,69 @@ const createStyle = theme => {
     footerView: {
       marginTop: hp(10),
     },
+    modal: {
+      backgroundColor: theme.color.backgroundColor,
+      height: hp(30),
+      borderRadius: theme.radius.radius2,
+      width: wp(90),
+      alignSelf: 'center',
+    },
+    insideModalView: {
+      flex: 1,
+      marginTop: wp(4),
+    },
+    alertImage: {
+      height: wp(15),
+      width: wp(15),
+      alignSelf: 'center',
+      tintColor: theme.color.textRed,
+    },
+    modalTextheading: {
+      color: theme.color.textRed,
+      fontSize: theme.size.medium,
+      textAlign: 'center',
+      fontFamily: theme.family.semiBold,
+    },
+    modalText: {
+      color: theme.color.textBlue,
+      fontSize: theme.size.small,
+      textAlign: 'center',
+      marginTop: wp(2),
+      fontFamily: theme.family.medium,
+    },
+    modalFooter: {
+      flexDirection: 'row',
+      width: wp(80),
+      alignSelf: 'center',
+      // backgroundColor: 'red',
+      justifyContent: 'space-between',
+    },
+    yesButton: {
+      height: hp(6),
+      width: wp(35),
+      backgroundColor: theme.color.textRed,
+      borderRadius: theme.radius.radius2,
+      justifyContent: 'center',
+      alignSelf: 'center',
+      marginBottom: wp(2),
+    },
+    noButton: {
+      height: hp(6),
+      width: wp(35),
+      backgroundColor: theme.color.textGreen,
+      borderRadius: theme.radius.radius2,
+      justifyContent: 'center',
+      alignSelf: 'center',
+      marginBottom: wp(2),
+    },
+    buttonTxt: {
+      fontSize: theme.size.medium,
+      color: theme.color.textWhite,
+      textAlign: 'center',
+      fontFamily: theme.family.medium,
+    },
+    snackbarColor: theme.color.textRed,
+    snackbarText: theme.color.textWhite,
   });
   return styles;
 };

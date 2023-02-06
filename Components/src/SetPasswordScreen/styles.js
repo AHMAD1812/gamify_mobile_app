@@ -54,6 +54,8 @@ const createStyle = theme => {
       fontSize: theme.size.small,
       marginTop: wp(1),
     },
+    snackbarColor: theme.color.textRed,
+    snackbarText: theme.color.textWhite,
   });
   return styles;
 };

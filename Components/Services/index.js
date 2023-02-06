@@ -1,9 +1,10 @@
 import {createApi, fetchBaseQuery} from '@reduxjs/toolkit/query/react';
+import {baseUrl} from '../Constants';
 
 export const postApi = createApi({
   reducerPath: 'postApi',
   baseQuery: fetchBaseQuery({
-    baseUrl: 'https://gamify.stackup.solutions/api/',
+    baseUrl: baseUrl.api,
   }),
   endpoints: builder => ({
     post: builder.mutation({

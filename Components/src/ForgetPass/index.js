@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Image, ScrollView, View} from 'react-native';
+import {Image, ScrollView, View, ActivityIndicator} from 'react-native';
 import Button from '../../Custom/CustomButton';
 import TextInput from '../../Custom/CustomTextInput';
 import {useThemeAwareObject} from '../../Theme';
@@ -88,6 +88,7 @@ const Forgot_Password = ({navigation}) => {
             <Button
               onPress={() => handleSubmit()}
               textStyle={styles.btnText}
+              loading={responseInfo?.isLoading}
               text={'Send Code'}
               style={styles.sendButton}
             />

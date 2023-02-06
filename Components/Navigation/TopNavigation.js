@@ -17,6 +17,8 @@ import Chat from '../src/ChatScreen/index';
 import EditProfile from '../src/ProfileScreens/EditProfile/index';
 import TrackingCourse from '../src/CourseTracking/index';
 import CertificateScreen from '../src/Certificate';
+import Settings from '../src/Settings';
+import {useSelector} from 'react-redux';
 // import TransactionScreen from '../src/TransactionHistory/index';
 // import SuccessfullyScreen from '../src/SuccessfullScreen/index';
 // import NotificationScreen from '../src/NotificationScreen/index';
@@ -27,26 +29,23 @@ import CertificateScreen from '../src/Certificate';
 // import Checkout from '../src/CheckoutScreen/index';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {COLORS} from '../Constants/Colors';
-
 const TopNavigation = () => {
+  const data = useSelector(state => state);
+  return data.reducer.token ? <HomeStack /> : <AuthStack />;
+};
+
+const AuthStack = () => {
   const Stack = createNativeStackNavigator();
+  const splashScreen = useSelector(state => state.splashScreen);
   return (
     <Stack.Navigator
-      initialRouteName="Splash"
+      initialRouteName="SignIn"
       screenOptions={{
         headerStyle: {
           backgroundColor: COLORS.Dark_Blue,
           headerShown: false,
         },
       }}>
-      <Stack.Screen
-        name="Splash"
-        component={SplashScreen}
-        options={{
-          headerShown: false,
-          headerTintColor: COLORS.Dark_White,
-        }}
-      />
       <Stack.Screen
         name="SignIn"
         component={SignIn}
@@ -103,6 +102,14 @@ const TopNavigation = () => {
           headerTintColor: COLORS.Dark_White,
         }}
       />
+    </Stack.Navigator>
+  );
+};
+
+const HomeStack = () => {
+  const Stack = createNativeStackNavigator();
+  return (
+    <Stack.Navigator>
       <Stack.Screen
         name="Tabs"
         component={Tabs}
@@ -139,15 +146,7 @@ const TopNavigation = () => {
           headerTintColor: COLORS.Dark_White,
         }}
       />
-      {/* <Stack.Screen
-        name="popularity"
-        component={Popularity}
-        options={{
-          headerShadowVisible: false,
-          headerShown: false,
-          headerTintColor: COLORS.Dark_White,
-        }}
-      /> */}
+
       <Stack.Screen
         name="FilterScreen"
         component={FilterScreen}
@@ -157,30 +156,7 @@ const TopNavigation = () => {
           headerTintColor: COLORS.Dark_White,
         }}
       />
-      {/* <Stack.Screen
-        name="Notification"
-        component={NotificationScreen}
-        options={{
-          headerShadowVisible: false,
-          headerTintColor: COLORS.Dark_White,
-        }}
-      /> */}
-      {/* <Stack.Screen
-        name="checkout"
-        component={Checkout}
-        options={{
-          headerShadowVisible: false,
-          headerTintColor: COLORS.Dark_White,
-        }}
-      /> */}
-      {/* <Stack.Screen
-        name="Confirmation"
-        component={SuccessfullScreen}
-        options={{
-          headerShadowVisible: false,
-          headerTintColor: COLORS.Dark_White,
-        }}
-      /> */}
+
       <Stack.Screen
         name="MyCourses"
         component={MyCourseScreen}
@@ -200,23 +176,7 @@ const TopNavigation = () => {
           headerTintColor: COLORS.Dark_White,
         }}
       />
-      {/* <Stack.Screen
-        name="Feedback"
-        component={Feedback}
-        options={{
-          headerShadowVisible: false,
-          headerTintColor: COLORS.Dark_White,
-        }}
-      /> */}
-      {/* <Stack.Screen
-        name="offer"
-        component={offer}
-        options={{
-          headerShadowVisible: false,
-          headerShown: false,
-          headerTintColor: COLORS.Dark_White,
-        }}
-      /> */}
+
       <Stack.Screen
         name="EditProfile"
         component={EditProfile}
@@ -226,14 +186,7 @@ const TopNavigation = () => {
           headerTintColor: COLORS.Dark_White,
         }}
       />
-      {/* <Stack.Screen
-        name="Transaction History"
-        component={TransactionScreen}
-        options={{
-          headerShadowVisible: false,
-          headerTintColor: COLORS.Dark_White,
-        }}
-      /> */}
+
       <Stack.Screen
         name="Tracking Course"
         component={TrackingCourse}
@@ -250,14 +203,7 @@ const TopNavigation = () => {
           headerTintColor: COLORS.Dark_White,
         }}
       />
-      {/* <Stack.Screen
-        name="How can we help you"
-        component={HelpScreen}
-        options={{
-          headerShadowVisible: false,
-          headerTintColor: COLORS.Dark_White,
-        }}
-      /> */}
+
       <Stack.Screen
         name="Chat"
         component={Chat}
@@ -267,6 +213,15 @@ const TopNavigation = () => {
           headerBackTitleVisible: false,
           headerTintColor: COLORS.Dark_White,
         })}
+      />
+      <Stack.Screen
+        name="Settings"
+        component={Settings}
+        options={{
+          headerShadowVisible: false,
+          headerShown:false,
+          headerTintColor: COLORS.Dark_White,
+        }}
       />
     </Stack.Navigator>
   );

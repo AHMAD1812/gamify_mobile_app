@@ -43,6 +43,8 @@ const createStyle = theme => {
       textAlign: 'center',
       marginBottom: hp(1),
     },
+    snackbarColor: theme.color.textRed,
+    snackbarText: theme.color.textWhite,
   });
   return styles;
 };

@@ -24,6 +24,7 @@ const Videoplayer = ({navigation}) => {
   const [isModal, setisModal] = useState(false);
   const [btnColor, setbtnColor] = useState(false);
   const handleModal = () => setisModal(!isModal);
+
   return (
     <View style={styles.mainContainer}>
       <VideoPlayer
@@ -34,8 +35,10 @@ const Videoplayer = ({navigation}) => {
         resizeMode="cover"
         paused={false}
         repeat={true}
+        fullscreen={true}
         thumbnail={{uri: 'https://i.picsum.photos/id/866/1600/900.jpg'}}
       />
+
       <View style={styles.infoBackView}>
         <View style={styles.infoDataContainer}>
           <View style={styles.infoView}>

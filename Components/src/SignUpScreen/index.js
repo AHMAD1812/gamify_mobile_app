@@ -27,24 +27,36 @@ const signUpValidationSchema = yup.object().shape({
       /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
       'Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and One Special Case Character',
     ),
-  userImage: yup.mixed().required('Profile picture is required'),
+  userImage: yup.mixed(),
 });
 
 const SignUp = ({navigation}) => {
   const [passwordVisible, setPasswordVisible] = useState(true);
   const styles = useThemeAwareObject(createStyle);
-  const [imgPath, setImgPath] = useState();
+  const [image, setImgPath] = useState();
   const [signUp, setSignUp] = useState(true);
   const formikRef = useRef('');
+
   const [PostApi, responseInfo] = usePostMutation();
-  console.log('Response Info:::', responseInfo);
 
   const handleData = async data => {
+    let formData = new FormData();
+    if (image) {
+      let obj = {};
+      const newImageUri = 'file:/' + image.path.split('file:///').join('');
+      obj['uri'] = newImageUri;
+      obj['type'] = image.mime;
+      obj['name'] = newImageUri.split('/').pop();
+      formData.append('profile_image', obj);
+    }
+    formData.append('email', data.email);
+    formData.append('full_name', data.full_name);
+    formData.append('password', data.password);
     let url = 'register';
     let method = 'POST';
-    console.log('data:', data);
+    // console.log('formData._parts', formData._parts);
     try {
-      let Temp = await PostApi({url, method, body: data}).unwrap();
+      let Temp = await PostApi({url, method, body: formData}).unwrap();
       console.log('Temp::', Temp);
       if (Temp.status == 200) {
         navigation.navigate('VerificationScreen', {
@@ -62,6 +74,7 @@ const SignUp = ({navigation}) => {
         });
       }
     } catch (e) {
+      console.log(e);
       Snackbar.show({
         text: 'Network Error',
         textColor: styles.snackbarText,
@@ -83,7 +96,8 @@ const SignUp = ({navigation}) => {
         height: 400,
         cropping: true,
       }).then(image => {
-        setImgPath(image.path);
+        console.log(image);
+        setImgPath(image);
         formikRef.current.setFieldValue('userImage', image.path);
       });
     };
@@ -93,7 +107,7 @@ const SignUp = ({navigation}) => {
         height: 400,
         cropping: true,
       }).then(image => {
-        setImgPath(image.path);
+        setImgPath(image);
         formikRef.current.setFieldValue('userImage', image.path);
       });
     };
@@ -129,10 +143,10 @@ const SignUp = ({navigation}) => {
             </Text>
             <Avatar
               style={styles.avatarView}
-              source={imgPath && {uri: imgPath}}
+              source={image && {uri: image.path}}
               imageProps={styles.avatarImage}
               icon={
-                !imgPath && {
+                !image && {
                   name: 'person-outline',
                   type: 'Ionicons',
                   color: styles.avatarIcon,

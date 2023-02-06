@@ -103,7 +103,7 @@ const createStyle = theme => {
     },
     addcartText: {
       textAlign: 'center',
-      fontSize: theme.size.medium,
+      fontSize: theme.size.small,
       fontFamily: theme.family.medium,
       color: theme.color.textBlue,
     },
@@ -117,7 +117,7 @@ const createStyle = theme => {
 
     buyNowText: {
       textAlign: 'center',
-      fontSize: theme.size.medium,
+      fontSize: theme.size.small,
       fontFamily: theme.family.medium,
       color: theme.color.textWhite,
     },

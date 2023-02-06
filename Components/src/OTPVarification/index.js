@@ -1,8 +1,16 @@
 import React, {useState, useEffect} from 'react';
-import {View, Image, TouchableOpacity, ScrollView, Alert} from 'react-native';
+import {
+  View,
+  Image,
+  TouchableOpacity,
+  ScrollView,
+  Alert,
+  ActivityIndicator,
+} from 'react-native';
 import Text from '../../Custom/CustomText';
 import {usePostMutation} from '../../Services';
 import Button from '../../Custom/CustomButton';
+import Snackbar from 'react-native-snackbar';
 import createStyle from './styles';
 import {useThemeAwareObject} from '../../Theme';
 import {
@@ -18,7 +26,7 @@ const loginValidationSchema = yup.object().shape({
   code: yup.string().min(5).required('Please enter Full OTP'),
 });
 const Varification = ({navigation, route}) => {
-  console.log('Route::', route.params.email);
+  // console.log('Route::', route.params.email);
   const CELL_COUNT = 6;
   const [value, setValue] = useState('');
   const ref = useBlurOnFulfill({value, cellCount: CELL_COUNT});
@@ -38,15 +46,25 @@ const Varification = ({navigation, route}) => {
     try {
       data.email = route.params.email;
       let Temp = await verify({url, method, body: data}).unwrap();
-      console.log('Temp::', Temp);
+      // console.log('Temp::', Temp);
       if (Temp.status == 200) {
-        console.log('data:::', data.email);
+        // console.log('data:::', data.email);
         navigation.navigate('SetPassword', {email: data.email});
       } else {
-        console.log(' ELSE ERROR');
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
     } catch (e) {
-      console.log('Network Error');
+      Snackbar.show({
+        text: 'Netwrok Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
   const resendData = async () => {
@@ -62,10 +80,20 @@ const Varification = ({navigation, route}) => {
           },
         ]);
       } else {
-        console.log('Else Error');
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
     } catch (e) {
-      console.log('NetWork Error');
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
   const signupResend = async () => {
@@ -73,34 +101,66 @@ const Varification = ({navigation, route}) => {
     let method = 'POST';
     let data = {email: route.params.email};
     try {
-      let Temp = await SVerify({url, method, body: data}).unwrap();
-      console.log('Temp', Temp);
+      let Temp = await SResend({url, method, body: data}).unwrap();
+      // console.log('Temp', Temp);
       if (Temp.status == 200) {
         Alert.alert('Alert Title', `Your code is ${Temp.data.otp}`, [
           {
             text: 'Ok',
           },
         ]);
+      } else {
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
     } catch (e) {
-      console.log('NetworkError');
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
   const signupVerify = async data => {
+    // signup-verify
+    let data1 = {
+      user_id: route.params.user_id,
+      otp: data.code,
+      email: route.params.email,
+    };
+
     let url = 'verify_email';
     let method = 'POST';
     data.user_id = route.params.user_id;
-    data.email = route.params.email;
+    // data.otp = data.code;
     try {
-      let Temp = await SVerify({url, method, body: data}).unwrap();
+      let Temp = await SVerify({url, method, body: data1}).unwrap();
       console.log('Temp:', Temp);
       if (Temp.status == 200) {
-        navigation.navigate('SetPassword', {email: route.params.email});
+        navigation.navigate('Categories', {
+          token: Temp?.data?.access_token,
+          user: Temp?.data?.user,
+        });
       } else {
-        console.log('ELSE ERROR');
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
     } catch (e) {
-      console.log('NetworkError');
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
   useEffect(() => {
@@ -174,6 +234,7 @@ const Varification = ({navigation, route}) => {
               </Text>
               <TouchableOpacity
                 onPress={() => {
+                  setValue('');
                   !route.params.check ? resendData() : signupResend();
                 }}>
                 <Text style={styles.resendTxt}>Resend</Text>
@@ -186,6 +247,9 @@ const Varification = ({navigation, route}) => {
               }}
               textStyle={styles.verifyBtnText}
               text={'Verify'}
+              loading={
+                verifyResponse?.isLoading || signupverifyResponse?.isLoading
+              }
               style={styles.verifyButton}
             />
           </View>

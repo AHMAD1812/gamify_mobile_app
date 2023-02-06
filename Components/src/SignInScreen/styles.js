@@ -14,7 +14,6 @@ const createStyle = theme => {
       flex: 1,
       width: wp(90),
       height: hp(75),
-      // backgroundColor: 'red',
       marginTop: hp(8),
       alignSelf: 'center',
     },
@@ -24,7 +23,7 @@ const createStyle = theme => {
       marginTop: hp(10),
     },
     firstHeading: {
-      fontFamily: theme.family.medium,
+      fontFamily: theme.family.semiBold,
       fontSize: theme.size.large,
       color: theme.color.textBlack,
     },
@@ -90,6 +89,8 @@ const createStyle = theme => {
       color: theme.color.textRed,
       fontFamily: theme.family.regular,
     },
+    snackbarColor: theme.color.textRed,
+    snackbarText: theme.color.textWhite,
   });
   return styles;
 };

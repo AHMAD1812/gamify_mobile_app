@@ -20,6 +20,7 @@ export const colors = {
   Dark_Off_White: '#E2E2E2',
   Red: '#ff0000',
   white: '#F5F5F5',
+  opacityBlue: '#3454b41a',
 };
 
 export const radius = {
@@ -44,4 +45,9 @@ export const fontFamily = {
   medium: 'Poppins-Medium',
   semiBold: 'Poppins-SemiBold',
   bold: 'Poppins-Bold',
+};
+
+export const baseUrl = {
+  base: 'https://gamify.stackup.solutions/',
+  api: 'https://gamify.stackup.solutions/api/',
 };

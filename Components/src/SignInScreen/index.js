@@ -1,12 +1,20 @@
 import {Formik} from 'formik';
 import React, {useState} from 'react';
-import {ScrollView, TouchableOpacity, View} from 'react-native';
+import {
+  ScrollView,
+  TouchableOpacity,
+  View,
+  ActivityIndicator,
+} from 'react-native';
 import {usePostMutation} from '../../Services';
 import Icon from 'react-native-vector-icons/Ionicons';
 import * as yup from 'yup';
 import Button from '../../Custom/CustomButton';
 import Text from '../../Custom/CustomText';
 import TextInput from '../../Custom/CustomTextInput';
+import Snackbar from 'react-native-snackbar';
+import {setToken, setUser} from '../../Store/Reducer';
+import {useDispatch} from 'react-redux';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
 
@@ -18,10 +26,12 @@ const loginValidationSchema = yup.object().shape({
   password: yup
     .string()
     .min(8, ({min}) => `Password must be at least ${min} character`)
-    .required('Password is required'),});
+    .required('Password is required'),
+});
 const SignIn = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
   const [PostApi, responseInfo] = usePostMutation();
+  const dispatch = useDispatch();
   const [isPasswordSecure, setIsPasswordSecure] = useState(true);
   // console.log('ResponseInfo::', responseInfo);
 
@@ -30,14 +40,25 @@ const SignIn = ({navigation}) => {
     let method = 'POST';
     try {
       let res = await PostApi({url, method, body: data}).unwrap();
-      console.log('resss:::', res);
       if (res.status == 200) {
-        console.log('Ress:::', res);
+        console.log('res', res.data);
+        dispatch(setUser(res.data.user));
+        dispatch(setToken(res.data.access_token));
       } else {
-        console.log('Else Error');
+        Snackbar.show({
+          text: res?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
     } catch (e) {
-      console.log('Catch', e);
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
   return (
@@ -111,6 +132,7 @@ const SignIn = ({navigation}) => {
 
             <Button
               textStyle={styles.btnText}
+              loading={responseInfo?.isLoading}
               text={'SignIn'}
               style={styles.signInbutton}
               onPress={() => {

@@ -28,7 +28,7 @@ const CustomTextInput = props => {
   const styles = useThemeAwareObject(createStyle);
 
   return (
-    <View style={[styles.textInput]}>
+    <View style={[styles.textInput, props.textContainer]}>
       <TextInput
         placeholderTextColor={
           props.placeholderTextColor ?? styles.placeholderColor
@@ -36,13 +36,15 @@ const CustomTextInput = props => {
         keyboardType={props.keyboardType}
         placeholder={props.placeholder}
         maxLength={props.maxLength}
+        editable={props.editable}
         secureTextEntry={props.secureTextEntry}
         onChangeText={props.onChangeText}
         onBlur={props.onBlur}
+        spellCheck={props.spellCheck}
         allowFontScaling={false}
-        style={[styles.textContainer, props.style]}>
-        {props.children}
-      </TextInput>
+        style={[styles.textContainer, props.style]}
+        value={props.value}
+      />
       {props.icon}
     </View>
   );
