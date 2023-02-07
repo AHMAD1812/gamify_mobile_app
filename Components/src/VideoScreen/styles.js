@@ -10,10 +10,16 @@ const createStyle = theme => {
       backgroundColor: theme.color.backgroundColor,
       flex: 1,
     },
-
     videoPlayer: {
       height: hp(34),
+      width: '100%',
     },
+
+    landScape: {
+      height: '100%',
+      width: '100%',
+    },
+    playBtnColor: theme.color.primaryColor,
     infoBackView: {
       borderTopEndRadius: theme.radius.radius4,
       borderTopStartRadius: theme.radius.radius4,

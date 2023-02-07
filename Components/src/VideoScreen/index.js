@@ -1,14 +1,17 @@
-import React, {useState} from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Modal from 'react-native-modal';
 import Text from '../../Custom/CustomText';
 import ICONS from 'react-native-vector-icons/FontAwesome5';
 import Feather from 'react-native-vector-icons/Feather';
-import VideoPlayer from 'react-native-video-player';
+// import VideoPlayer from 'react-native-video-player';
+import Video from 'react-native-video';
+import MediaControls, {PLAYER_STATES} from 'react-native-media-controls';
 import {COLORS} from '../../Constants/Colors';
 import {FlatList} from 'react-native-gesture-handler';
 import {useThemeAwareObject} from '../../Theme';
+import Orientation from 'react-native-orientation-locker';
 import createStyle from './styles';
 const Videoplayer = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
@@ -20,24 +23,105 @@ const Videoplayer = ({navigation}) => {
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
   ];
+  const [landScape, setLandScape] = useState(false);
   const [LFC, setLFC] = useState(false);
   const [isModal, setisModal] = useState(false);
   const [btnColor, setbtnColor] = useState(false);
   const handleModal = () => setisModal(!isModal);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [isFullScreen, setIsFullScreen] = useState(true);
+  const [paused, setPaused] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
+  const [fullScreen, setFullScreen] = useState(false);
+  const [playerState, setPlayerState] = useState(PLAYER_STATES.PAUSED);
+
+  const onSeeking = currentVideoTime => setCurrentTime(currentVideoTime);
+  const videoPlayer = useRef(null);
+  const onReplay = () => {
+    videoPlayer?.current.seek(0);
+    setCurrentTime(0);
+    if (Platform.OS === 'android') {
+      setPlayerState(PLAYER_STATES.PAUSED);
+      setPaused(true);
+    } else {
+      setPlayerState(PLAYER_STATES.PLAYING);
+      setPaused(false);
+    }
+  };
+  const onProgress = data => {
+    if (!isLoading) {
+      setCurrentTime(data.currentTime);
+    }
+  };
+  const onPaused = newState => {
+    setPaused(!paused);
+    setPlayerState(newState);
+  };
+  const onEnd = () => {
+    setPlayerState(PLAYER_STATES.ENDED);
+    setCurrentTime(duration);
+  };
+
+  const onSeek = seek => {
+    videoPlayer?.current.seek(seek);
+  };
+  const onLoadStart = () => setIsLoading(true);
+  const onLoad = data => {
+    setDuration(Math.round(data.duration));
+    setIsLoading(false);
+  };
+
+  const handleOrientation = (orientation: string) => {
+    orientation === 'LANDSCAPE-LEFT' || orientation === 'LANDSCAPE-RIGHT'
+      ? setFullScreen(true)
+      : //  StatusBar.setHidden(true)
+        setFullScreen(false);
+    // StatusBar.setHidden(false));
+  };
+  useEffect(() => {
+    Orientation.addOrientationListener(handleOrientation);
+    return () => {
+      Orientation.removeOrientationListener(handleOrientation);
+    };
+  }, []);
+  const handleFullscreen = () => {
+    setLandScape(!landScape);
+    fullScreen
+      ? Orientation.unlockAllOrientations()
+      : Orientation.lockToLandscapeLeft();
+  };
 
   return (
     <View style={styles.mainContainer}>
-      <VideoPlayer
-        video={{
-          uri: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
-        }}
-        style={styles.videoPlayer}
-        resizeMode="cover"
-        paused={false}
-        repeat={true}
-        fullscreen={true}
-        thumbnail={{uri: 'https://i.picsum.photos/id/866/1600/900.jpg'}}
-      />
+      <View>
+        <Video
+          source={{
+            uri: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+          }}
+          style={landScape ? styles.landScape : styles.videoPlayer}
+          resizeMode="stretch"
+          repeat={true}
+          ref={ref => (videoPlayer.current = ref)}
+          paused={paused}
+          onLoad={onLoad}
+          onEnd={onEnd}
+          onLoadStart={onLoadStart}
+          onProgress={onProgress}
+        />
+        <MediaControls
+          isFullScreen={isFullScreen}
+          duration={duration}
+          isLoading={isLoading}
+          mainColor={styles.playBtnColor}
+          onFullScreen={handleFullscreen}
+          onPaused={onPaused}
+          onReplay={onReplay}
+          onSeek={onSeek}
+          onSeeking={onSeeking}
+          playerState={playerState}
+          progress={currentTime}></MediaControls>
+      </View>
 
       <View style={styles.infoBackView}>
         <View style={styles.infoDataContainer}>

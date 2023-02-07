@@ -3,7 +3,6 @@ import {
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
 import {StyleSheet, View} from 'react-native';
-import {COLORS} from '../../../Constants/Colors';
 const createStyle = theme => {
   const styles = StyleSheet.create({
     mainContainer: {
@@ -24,7 +23,7 @@ const createStyle = theme => {
       marginTop: hp(3),
     },
     bottomContainer: {
-      backgroundColor: COLORS.Dark_White,
+      backgroundColor: theme.color.backgroundColor,
       width: wp(85),
       alignSelf: 'center',
       marginTop: hp(-15),
@@ -170,7 +169,8 @@ const createStyle = theme => {
     },
 
     footerView: {
-      marginTop: hp(10),
+      marginTop: hp(7),
+      marginBottom: wp(2),
     },
     modal: {
       backgroundColor: theme.color.backgroundColor,

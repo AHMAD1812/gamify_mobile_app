@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Image, TouchableOpacity, View} from 'react-native';
+import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Icons from 'react-native-vector-icons/MaterialIcons';
@@ -47,7 +47,10 @@ const Profile = ({navigation}) => {
     }
   };
   return (
-    <View style={styles.mainContainer}>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+      style={styles.mainContainer}>
       <View style={styles.topView}>
         <Text style={styles.title}>Profile</Text>
       </View>
@@ -118,6 +121,17 @@ const Profile = ({navigation}) => {
         </View>
         <View style={styles.infoContainer}>
           <View style={styles.iconView}>
+            <Icon name="lock-closed-outline" style={styles.infoIcons} />
+          </View>
+          <TouchableOpacity
+            onPress={() => navigation.navigate('ChangePassword')}
+            style={styles.infoTextView}>
+            <Text style={styles.infoText}>Change Password</Text>
+          </TouchableOpacity>
+          <Icon name="arrow-forward" style={styles.infoIconArrow} />
+        </View>
+        <View style={styles.infoContainer}>
+          <View style={styles.iconView}>
             <Icon name="help" style={styles.infoIcons} />
           </View>
           <View style={styles.infoTextView}>
@@ -173,7 +187,7 @@ const Profile = ({navigation}) => {
           </View>
         </View>
       </Modal>
-    </View>
+    </ScrollView>
   );
 };
 

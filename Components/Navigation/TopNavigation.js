@@ -29,6 +29,7 @@ import {useSelector} from 'react-redux';
 // import Checkout from '../src/CheckoutScreen/index';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {COLORS} from '../Constants/Colors';
+import ChangePassword from '../src/Change Password';
 const TopNavigation = () => {
   const data = useSelector(state => state);
   return data.reducer.token ? <HomeStack /> : <AuthStack />;
@@ -219,7 +220,16 @@ const HomeStack = () => {
         component={Settings}
         options={{
           headerShadowVisible: false,
-          headerShown:false,
+          headerShown: false,
+          headerTintColor: COLORS.Dark_White,
+        }}
+      />
+      <Stack.Screen
+        name="ChangePassword"
+        component={ChangePassword}
+        options={{
+          headerShadowVisible: false,
+          headerShown: false,
           headerTintColor: COLORS.Dark_White,
         }}
       />
