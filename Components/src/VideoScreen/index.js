@@ -23,11 +23,11 @@ const Videoplayer = ({navigation, route}) => {
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
   ];
   const Options = [
-    {opt: 'Option A is Secure,But chances to be FALSE'},
-    {opt: 'Option B'},
-    {opt: 'Option C'},
-    {opt: 'Option D'},
-    {opt: 'Option E'},
+    {opt: 'Mouse'},
+    {opt: 'Computer'},
+    {opt: 'Keyboard'},
+    {opt: 'Monitor'},
+    {opt: 'All of Them'},
   ];
   useEffect(() => {
     return () => Orientation.lockToPortrait();
@@ -45,6 +45,9 @@ const Videoplayer = ({navigation, route}) => {
   const [isLoading, setIsLoading] = useState(true);
   const [fullScreen, setFullScreen] = useState(false);
   const [playerState, setPlayerState] = useState(PLAYER_STATES.PAUSED);
+  const [showModal, setShowModal] = useState(true);
+
+  const time = [10, 15, 25];
 
   const onSeeking = currentVideoTime => setCurrentTime(currentVideoTime);
   const videoPlayer = useRef(null);
@@ -58,7 +61,16 @@ const Videoplayer = ({navigation, route}) => {
     }
   };
   const onProgress = data => {
-    console.log('Onprogress', data);
+    console.log('Onprogress', data.currentTime);
+    if (time.includes(parseInt(data.currentTime)) && showModal) {
+      console.log('Its Done ');
+      setQuizModal(true);
+      setShowModal(false);
+      setPlayerState(PLAYER_STATES.PAUSED);
+    }
+    if (time.includes(parseInt(data.currentTime) - 1)) {
+      setShowModal(true);
+    }
     if (!isLoading) {
       setCurrentTime(data.currentTime);
     }
@@ -99,8 +111,6 @@ const Videoplayer = ({navigation, route}) => {
   useEffect(() => {}, [Orientation]);
 
   const handleFullscreen = () => {
-    console.log('fullscreen', fullScreen);
-    setQuizModal(true);
     setLandScape(!landScape);
     if (fullScreen) {
       setPlayerState(PLAYER_STATES.PAUSED);
@@ -165,23 +175,19 @@ const Videoplayer = ({navigation, route}) => {
             <Text style={styles.question}>
               Question:
               <Text style={styles.questionStatement}>
-                What is your Name? Also describe that how many times you want to
-                do this task as well as please eleborate theory of autoamata
-                witj respect to math. please use English language. What is your
-                Name? Also describe that how many times you want to do this task
-                as well as please eleborate theory of autoamata witj respect to
-                math. please use English language
+                An electronic machine which takes input and gives useful
+                information is called:
               </Text>
             </Text>
             <FlatList
-              contentContainerStyle={{
-                backgroundColor: 'red',
-              }}
               data={Options}
               renderItem={({item}) => {
                 return (
                   <TouchableOpacity
-                    onPress={() => setQuizModal(false)}
+                    onPress={() => {
+                      setQuizModal(false),
+                        setPlayerState(PLAYER_STATES.PLAYING);
+                    }}
                     style={styles.options}>
                     <Text style={styles.optionText}>{item.opt}</Text>
                   </TouchableOpacity>

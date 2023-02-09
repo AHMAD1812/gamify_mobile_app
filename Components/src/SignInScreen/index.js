@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   View,
   ActivityIndicator,
+  Image,
 } from 'react-native';
 import {usePostMutation} from '../../Services';
 import Icon from 'react-native-vector-icons/Ionicons';
@@ -17,6 +18,7 @@ import {setToken, setUser} from '../../Store/Reducer';
 import {useDispatch} from 'react-redux';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
+import {GoogleSignin} from '@react-native-google-signin/google-signin';
 
 const loginValidationSchema = yup.object().shape({
   email: yup
@@ -59,6 +61,23 @@ const SignIn = ({navigation}) => {
         backgroundColor: styles.snackbarColor,
         duration: Snackbar.LENGTH_SHORT,
       });
+    }
+  };
+  const signIn = async () => {
+    try {
+      await GoogleSignin.hasPlayServices();
+      const userInfo = await GoogleSignin.signIn();
+      this.setState({userInfo});
+    } catch (error) {
+      if (error.code === statusCodes.SIGN_IN_CANCELLED) {
+        // user cancelled the login flow
+      } else if (error.code === statusCodes.IN_PROGRESS) {
+        // operation (e.g. sign in) is in progress already
+      } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+        // play services not available or outdated
+      } else {
+        // some other error happened
+      }
     }
   };
   return (
@@ -139,6 +158,24 @@ const SignIn = ({navigation}) => {
                 handleSubmit();
               }}
             />
+            <View style={styles.logoView}>
+              <TouchableOpacity onPress={() => signIn()}>
+                <Image
+                  style={styles.auhenticLogo}
+                  source={{
+                    uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlerAxwnEQTHrrsrJ16wInXEwfdrpRGgK6kA&usqp=CAU',
+                  }}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity>
+                <Image
+                  style={styles.auhenticLogo}
+                  source={{
+                    uri: 'https://www.edigitalagency.com.au/wp-content/uploads/Facebook-logo-blue-circle-large-transparent-png.png',
+                  }}
+                />
+              </TouchableOpacity>
+            </View>
           </View>
           <View style={styles.footer}>
             <Text style={styles.bottomText}>Dont't Have an Account?</Text>

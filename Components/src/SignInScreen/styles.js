@@ -51,6 +51,19 @@ const createStyle = theme => {
       color: theme.color.primaryColor,
       fontSize: theme.size.small,
     },
+    logoView: {
+      flexDirection: 'row',
+      marginTop: wp(10),
+      // backgroundColor: 'red',
+      alignSelf: 'center',
+      width: wp(25),
+      justifyContent: 'space-between',
+    },
+    auhenticLogo: {
+      height: hp(4),
+      width: hp(4),
+      borderRadius: theme.radius.radius2,
+    },
     signInbutton: {
       marginTop: hp(3),
       backgroundColor: theme.color.primaryColor,

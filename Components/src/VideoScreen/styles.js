@@ -53,14 +53,13 @@ const createStyle = theme => {
       backgroundColor: theme.color.backgroundColor,
       elevation: 3,
       borderRadius: theme.radius.radius2,
-      width: wp(100),
+      width: wp(90),
+      alignSelf: 'center',
       padding: 5,
       marginTop: wp(2),
       marginBottom: wp(2),
-      // marginHorizontal: wp(2),
     },
     flatList: {
-      backgroundColor: 'red',
       width: wp(90),
     },
     optionText: {

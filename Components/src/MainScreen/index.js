@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import {FlatList} from 'react-native-gesture-handler';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
@@ -7,7 +7,13 @@ import Text from '../../Custom/CustomText';
 import Header from '../../Custom/CustomHeader';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
+import {usePostMutation} from '../../Services';
+import {useSelector} from 'react-redux';
+import {baseUrl} from '../../Constants';
+
 const MainScreen = ({navigation}) => {
+  const reducerData = useSelector(state => state.reducer.token);
+  // console.log('ReducerData', reducerData);
   const [searchData, setSearhData] = useState('');
   const Data = [
     {
@@ -113,9 +119,32 @@ const MainScreen = ({navigation}) => {
         'https://media.istockphoto.com/id/1190110382/photo/social-media-concept.jpg?b=1&s=170667a&w=0&k=20&c=trmjbgLOUGPniqhG6CQzavR8gjV8_FIvFKUkZY_lRuo=',
     },
   ];
+  const [Courses, responseInfo] = usePostMutation();
+  const [data, setData] = useState();
+  console.log('Courses', data);
   const styles = useThemeAwareObject(createStyle);
   const handleSearch = term => {
     setSearhData(term);
+  };
+  useEffect(() => {
+    getCourses();
+  }, []);
+
+  const getCourses = async () => {
+    let url = 'get_courses';
+    let method = 'GET';
+    let token = reducerData;
+    try {
+      let Temp = await Courses({url, method, token}).unwrap();
+
+      console.log('Temp', Temp);
+      if (Temp.status == 200) {
+        console.log('Dtaa');
+        setData(Temp.data);
+      }
+    } catch (e) {
+      console.log('Error', e);
+    }
   };
   return (
     <ScrollView
@@ -199,7 +228,7 @@ const MainScreen = ({navigation}) => {
         </TouchableOpacity>
       </View>
       <FlatList
-        data={DATA}
+        data={data}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{
           marginLeft: 7,
@@ -210,7 +239,7 @@ const MainScreen = ({navigation}) => {
           return (
             <View style={styles.popularCourseView}>
               <Image
-                source={{uri: item.image}}
+                source={{uri: baseUrl.base + item.image}}
                 style={styles.popularCourseImage}
               />
               <View style={styles.popularCourseTextView}>
