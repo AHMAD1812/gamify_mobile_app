@@ -212,7 +212,7 @@ const HomeStack = () => {
           headerTitleAlign: 'center',
           title: route.params.username,
           headerBackTitleVisible: false,
-          headerTintColor: COLORS.Dark_White,
+          headerTintColor: COLORS.Dark_Blue,
         })}
       />
       <Stack.Screen

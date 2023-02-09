@@ -72,7 +72,12 @@ const MyCourseScreen = ({navigation}) => {
               />
               <TouchableOpacity
                 style={styles.courseIntro}
-                onPress={() => navigation.navigate('videoScreen')}>
+                onPress={() =>
+                  navigation.navigate('videoScreen', {
+                    courseName: item.Title,
+                    courseTime: item.Time,
+                  })
+                }>
                 <Text numberOfLines={2} style={styles.courseTitle}>
                   {item.Title}
                 </Text>

@@ -5,7 +5,6 @@ import Modal from 'react-native-modal';
 import Text from '../../Custom/CustomText';
 import ICONS from 'react-native-vector-icons/FontAwesome5';
 import Feather from 'react-native-vector-icons/Feather';
-// import VideoPlayer from 'react-native-video-player';
 import Video from 'react-native-video';
 import MediaControls, {PLAYER_STATES} from 'react-native-media-controls';
 import {COLORS} from '../../Constants/Colors';
@@ -13,7 +12,7 @@ import {FlatList} from 'react-native-gesture-handler';
 import {useThemeAwareObject} from '../../Theme';
 import Orientation from 'react-native-orientation-locker';
 import createStyle from './styles';
-const Videoplayer = ({navigation}) => {
+const Videoplayer = ({navigation, route}) => {
   const styles = useThemeAwareObject(createStyle);
   const Data = [
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
@@ -23,15 +22,26 @@ const Videoplayer = ({navigation}) => {
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
   ];
+  const Options = [
+    {opt: 'Option A is Secure,But chances to be FALSE'},
+    {opt: 'Option B'},
+    {opt: 'Option C'},
+    {opt: 'Option D'},
+    {opt: 'Option E'},
+  ];
+  useEffect(() => {
+    return () => Orientation.lockToPortrait();
+  }, []);
+
   const [landScape, setLandScape] = useState(false);
   const [LFC, setLFC] = useState(false);
   const [isModal, setisModal] = useState(false);
+  const [quizModal, setQuizModal] = useState(false);
   const [btnColor, setbtnColor] = useState(false);
   const handleModal = () => setisModal(!isModal);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [isFullScreen, setIsFullScreen] = useState(true);
-  const [paused, setPaused] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const [fullScreen, setFullScreen] = useState(false);
   const [playerState, setPlayerState] = useState(PLAYER_STATES.PAUSED);
@@ -43,19 +53,19 @@ const Videoplayer = ({navigation}) => {
     setCurrentTime(0);
     if (Platform.OS === 'android') {
       setPlayerState(PLAYER_STATES.PAUSED);
-      setPaused(true);
     } else {
       setPlayerState(PLAYER_STATES.PLAYING);
-      setPaused(false);
     }
   };
   const onProgress = data => {
+    console.log('Onprogress', data);
     if (!isLoading) {
       setCurrentTime(data.currentTime);
     }
   };
   const onPaused = newState => {
-    setPaused(!paused);
+    Orientation.lockToLandscape();
+    setLandScape(true);
     setPlayerState(newState);
   };
   const onEnd = () => {
@@ -72,7 +82,7 @@ const Videoplayer = ({navigation}) => {
     setIsLoading(false);
   };
 
-  const handleOrientation = (orientation: string) => {
+  const handleOrientation = orientation => {
     orientation === 'LANDSCAPE-LEFT' || orientation === 'LANDSCAPE-RIGHT'
       ? setFullScreen(true)
       : //  StatusBar.setHidden(true)
@@ -85,11 +95,20 @@ const Videoplayer = ({navigation}) => {
       Orientation.removeOrientationListener(handleOrientation);
     };
   }, []);
+
+  useEffect(() => {}, [Orientation]);
+
   const handleFullscreen = () => {
+    console.log('fullscreen', fullScreen);
+    setQuizModal(true);
     setLandScape(!landScape);
-    fullScreen
-      ? Orientation.unlockAllOrientations()
-      : Orientation.lockToLandscapeLeft();
+    if (fullScreen) {
+      setPlayerState(PLAYER_STATES.PAUSED);
+      Orientation.lockToPortrait();
+    } else {
+      setPlayerState(PLAYER_STATES.PLAYING);
+      Orientation.lockToLandscapeLeft();
+    }
   };
 
   return (
@@ -103,12 +122,13 @@ const Videoplayer = ({navigation}) => {
           resizeMode="stretch"
           repeat={true}
           ref={ref => (videoPlayer.current = ref)}
-          paused={paused}
+          paused={Boolean(playerState)}
           onLoad={onLoad}
           onEnd={onEnd}
           onLoadStart={onLoadStart}
           onProgress={onProgress}
         />
+
         <MediaControls
           isFullScreen={isFullScreen}
           duration={duration}
@@ -120,9 +140,57 @@ const Videoplayer = ({navigation}) => {
           onSeek={onSeek}
           onSeeking={onSeeking}
           playerState={playerState}
-          progress={currentTime}></MediaControls>
+          progress={currentTime}
+        />
       </View>
-
+      {!fullScreen ? (
+        <TouchableOpacity
+          onPress={() => {
+            Orientation.lockToPortrait();
+            setLandScape(false);
+          }}
+          style={styles.backIconView}>
+          <Feather name="arrow-left" style={styles.backicon} />
+        </TouchableOpacity>
+      ) : (
+        <TouchableOpacity
+          onPress={() => navigation.pop()}
+          style={styles.backIconView}>
+          <Feather name="arrow-left" style={styles.backicon} />
+        </TouchableOpacity>
+      )}
+      {fullScreen && (
+        <Modal style={styles.quizModal} isVisible={quizModal}>
+          <ScrollView showsVerticalScrollIndicator={false}>
+            <Text style={styles.question}>
+              Question:
+              <Text style={styles.questionStatement}>
+                What is your Name? Also describe that how many times you want to
+                do this task as well as please eleborate theory of autoamata
+                witj respect to math. please use English language. What is your
+                Name? Also describe that how many times you want to do this task
+                as well as please eleborate theory of autoamata witj respect to
+                math. please use English language
+              </Text>
+            </Text>
+            <FlatList
+              contentContainerStyle={{
+                backgroundColor: 'red',
+              }}
+              data={Options}
+              renderItem={({item}) => {
+                return (
+                  <TouchableOpacity
+                    onPress={() => setQuizModal(false)}
+                    style={styles.options}>
+                    <Text style={styles.optionText}>{item.opt}</Text>
+                  </TouchableOpacity>
+                );
+              }}
+            />
+          </ScrollView>
+        </Modal>
+      )}
       <View style={styles.infoBackView}>
         <View style={styles.infoDataContainer}>
           <View style={styles.infoView}>
@@ -131,13 +199,12 @@ const Videoplayer = ({navigation}) => {
               By James Morris
             </Text>
           </View>
-
           <Text numberOfLines={1} style={styles.courseTitle}>
-            App Development
+            {route.params.courseName}
           </Text>
           <View style={styles.containerCourseTimeView}>
             <ICONS name="clock" size={20} style={styles.courseClock} />
-            <Text style={styles.courseTime}>2h 30m</Text>
+            <Text style={styles.courseTime}>{route.params.courseTime}</Text>
           </View>
 
           <View style={styles.containerLFC}>
