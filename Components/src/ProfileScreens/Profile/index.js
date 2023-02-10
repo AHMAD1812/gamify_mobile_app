@@ -91,10 +91,12 @@ const Profile = ({navigation}) => {
           <TouchableOpacity
             style={styles.pointBtn}
             onPress={() => navigation.navigate('')}>
-            <View style={{flexDirection: 'column'}}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate('Points')}
+              style={{flexDirection: 'column'}}>
               <Text style={styles.pointText}>2 </Text>
               <Text style={styles.pointText}>Points</Text>
-            </View>
+            </TouchableOpacity>
           </TouchableOpacity>
         </View>
       </View>

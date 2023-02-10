@@ -1,5 +1,5 @@
 import {Formik} from 'formik';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   ScrollView,
   TouchableOpacity,
@@ -18,7 +18,10 @@ import {setToken, setUser} from '../../Store/Reducer';
 import {useDispatch} from 'react-redux';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
-import {GoogleSignin} from '@react-native-google-signin/google-signin';
+import {
+  GoogleSignin,
+  statusCodes,
+} from '@react-native-google-signin/google-signin';
 
 const loginValidationSchema = yup.object().shape({
   email: yup
@@ -36,14 +39,13 @@ const SignIn = ({navigation}) => {
   const dispatch = useDispatch();
   const [isPasswordSecure, setIsPasswordSecure] = useState(true);
   // console.log('ResponseInfo::', responseInfo);
-
+  const [user, getUser] = useState({});
   const handleData = async data => {
     let url = 'login';
     let method = 'POST';
     try {
       let res = await PostApi({url, method, body: data}).unwrap();
       if (res.status == 200) {
-        console.log('res', res.data);
         dispatch(setUser(res.data.user));
         dispatch(setToken(res.data.access_token));
       } else {
@@ -63,26 +65,64 @@ const SignIn = ({navigation}) => {
       });
     }
   };
+  //Google Login
+
   const signIn = async () => {
+    GoogleSignin.signOut();
     try {
+      GoogleSignin.configure({
+        scopes: ['profile', 'email'],
+        androidClientId:
+          '886548426384-ahq3cf6avo2vu86oh4pvc8l3tglugu83.apps.googleusercontent.com',
+        webClientId:
+          '886548426384-9n84as4a689gqksrkh7h1brsrhjtlatm.apps.googleusercontent.com',
+        // offlineAccess: true,
+        // forceCodeForRefreshToken: true,
+      });
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
-      this.setState({userInfo});
+      googleLogin(userInfo);
+
+      console.log('userInfo... ', userInfo);
     } catch (error) {
+      console.log('error', error);
       if (error.code === statusCodes.SIGN_IN_CANCELLED) {
+        console.log('err... ', error);
+
         // user cancelled the login flow
       } else if (error.code === statusCodes.IN_PROGRESS) {
+        console.log('err... ', error);
+
         // operation (e.g. sign in) is in progress already
       } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+        console.log('err... ', error);
+
         // play services not available or outdated
       } else {
+        console.log('err... ', error);
+
         // some other error happened
       }
     }
   };
+
+  const googleLogin = async () => {};
+
+  const signOut = async () => {
+    try {
+      await GoogleSignin.revokeAccess();
+      await GoogleSignin.signOut();
+      getUser({});
+    } catch (error) {
+      console.log('ERROR', error);
+    }
+  };
   return (
     <Formik
-      initialValues={{email: '', password: ''}}
+      initialValues={{
+        email: __DEV__ ? 'ali@gmail.com' : '',
+        password: __DEV__ ? 'Ali1234#' : '',
+      }}
       validateOnMount={true}
       validationSchema={loginValidationSchema}
       onSubmit={values => handleData(values)}>
