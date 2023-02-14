@@ -1,18 +1,18 @@
-import React, {useState, useRef} from 'react';
-import createStyle from './styles';
-import Icon from 'react-native-vector-icons/Ionicons';
+import {Formik} from 'formik';
+import React, {useRef, useState} from 'react';
+import {Alert, ScrollView, View} from 'react-native';
+import {Avatar} from 'react-native-elements';
+import ImagePicker from 'react-native-image-crop-picker';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Snackbar from 'react-native-snackbar';
-import {useThemeAwareObject} from '../../Theme';
-import {Avatar} from 'react-native-elements';
-import Text from '../../Custom/CustomText';
-import {usePostMutation} from '../../Services';
-import ImagePicker from 'react-native-image-crop-picker';
-import TextInput from '../../Custom/CustomTextInput';
-import {View, ScrollView, ActivityIndicator, Image, Alert} from 'react-native';
-import Button from '../../Custom/CustomButton';
-import {Formik} from 'formik';
+import Icon from 'react-native-vector-icons/Ionicons';
 import * as yup from 'yup';
+import Button from '../../Custom/CustomButton';
+import Text from '../../Custom/CustomText';
+import TextInput from '../../Custom/CustomTextInput';
+import {usePostMutation} from '../../Services';
+import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
 const signUpValidationSchema = yup.object().shape({
   full_name: yup.string().required('Full name is required'),
   email: yup

@@ -59,10 +59,10 @@ const createStyle = theme => {
     },
     ratingView: {
       backgroundColor: theme.color.backgroundColor,
-      height: hp(5),
+      height: hp(4),
       marginLeft: wp(2),
       marginTop: wp(2),
-      width: wp(18),
+      width: wp(15),
       borderRadius: theme.radius.radius2,
       flexDirection: 'row',
       justifyContent: 'center',
@@ -135,6 +135,7 @@ const createStyle = theme => {
       fontFamily: theme.family.regular,
       fontSize: theme.size.small,
       marginBottom: hp(1),
+      marginTop: wp(1),
     },
     popularCourseView: {
       height: hp(10),

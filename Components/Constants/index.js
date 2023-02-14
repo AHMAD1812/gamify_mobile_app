@@ -20,6 +20,7 @@ export const colors = {
   Dark_Off_White: '#E2E2E2',
   Red: '#ff0000',
   white: '#F5F5F5',
+  darkGreen: '#00cc00',
   opacityBlue: '#3454b41a',
 };
 

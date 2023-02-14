@@ -3,17 +3,17 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-const createStyle = Theme => {
+const createStyle = theme => {
   const styles = StyleSheet.create({
     mainContainer: {
-      backgroundColor: Theme.color.opacityBlue,
+      backgroundColor: theme.color.opacityBlue,
       flex: 1,
     },
     topContainer: {
       height: hp(13),
-      borderBottomStartRadius: Theme.radius.radius3,
-      borderBottomEndRadius: Theme.radius.radius3,
-      backgroundColor: Theme.color.primaryColor,
+      borderBottomStartRadius: theme.radius.radius3,
+      borderBottomEndRadius: theme.radius.radius3,
+      backgroundColor: theme.color.primaryColor,
     },
     iconView: {
       flexDirection: 'row',
@@ -25,18 +25,18 @@ const createStyle = Theme => {
       alignItems: 'center',
     },
     backIcon: {
-      color: Theme.color.textWhite,
-      fontSize: Theme.size.large,
+      color: theme.color.textWhite,
+      fontSize: theme.size.large,
     },
     clearText: {
-      color: Theme.color.textWhite,
-      fontFamily: Theme.family.regular,
-      fontSize: Theme.size.small,
+      color: theme.color.textWhite,
+      fontFamily: theme.family.regular,
+      fontSize: theme.size.small,
     },
     heading: {
-      color: Theme.color.textWhite,
-      fontFamily: Theme.family.semiBold,
-      fontSize: Theme.size.medium,
+      color: theme.color.textWhite,
+      fontFamily: theme.family.semiBold,
+      fontSize: theme.size.medium,
       alignSelf: 'center',
       marginTop: wp(3),
     },
@@ -49,14 +49,14 @@ const createStyle = Theme => {
       alignSelf: 'center',
       padding: 15,
       elevation: 3,
-      backgroundColor: Theme.color.backgroundColor,
-      borderRadius: Theme.radius.radius1,
+      backgroundColor: theme.color.backgroundColor,
+      borderRadius: theme.radius.radius1,
     },
     textView: {
       flexDirection: 'row',
       width: wp(85),
       borderLeftWidth: 1,
-      borderLeftColor: Theme.color.textBlue,
+      borderLeftColor: theme.color.textBlue,
       alignSelf: 'center',
       justifyContent: 'center',
     },
@@ -64,11 +64,11 @@ const createStyle = Theme => {
       width: wp(75),
     },
     notification: {
-      color: Theme.color.textBlack,
-      fontSize: Theme.size.small,
+      color: theme.color.textBlack,
+      fontSize: theme.size.small,
     },
     cross: {
-      fontSize: Theme.size.medium,
+      fontSize: theme.size.medium,
       marginLeft: wp(2),
     },
     time: {
@@ -78,12 +78,12 @@ const createStyle = Theme => {
     },
     clock: {
       marginRight: wp(1),
-      fontSize: Theme.size.xSmall,
-      color: Theme.color.textBlue,
+      fontSize: theme.size.xSmall,
+      color: theme.color.textBlue,
     },
     timeText: {
-      fontSize: Theme.size.xSmall,
-      color: Theme.color.textBlue,
+      fontSize: theme.size.xSmall,
+      color: theme.color.textBlue,
     },
   });
   return styles;
