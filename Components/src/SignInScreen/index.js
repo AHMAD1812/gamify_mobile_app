@@ -198,24 +198,17 @@ const SignIn = ({navigation}) => {
                 handleSubmit();
               }}
             />
-            <View style={styles.logoView}>
-              <TouchableOpacity onPress={() => signIn()}>
-                <Image
-                  style={styles.auhenticLogo}
-                  source={{
-                    uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlerAxwnEQTHrrsrJ16wInXEwfdrpRGgK6kA&usqp=CAU',
-                  }}
-                />
-              </TouchableOpacity>
-              <TouchableOpacity>
-                <Image
-                  style={styles.auhenticLogo}
-                  source={{
-                    uri: 'https://www.edigitalagency.com.au/wp-content/uploads/Facebook-logo-blue-circle-large-transparent-png.png',
-                  }}
-                />
-              </TouchableOpacity>
-            </View>
+            <TouchableOpacity
+              style={styles.googleView}
+              onPress={() => signIn()}>
+              <Image
+                style={styles.auhenticLogo}
+                source={{
+                  uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlerAxwnEQTHrrsrJ16wInXEwfdrpRGgK6kA&usqp=CAU',
+                }}
+              />
+              <Text style={styles.googleText}>Or SignIn with Google</Text>
+            </TouchableOpacity>
           </View>
           <View style={styles.footer}>
             <Text style={styles.bottomText}>Dont't Have an Account?</Text>

@@ -54,7 +54,6 @@ const SignUp = ({navigation}) => {
     formData.append('password', data.password);
     let url = 'register';
     let method = 'POST';
-    // console.log('formData._parts', formData._parts);
     try {
       let Temp = await PostApi({url, method, body: formData}).unwrap();
       console.log('Temp::', Temp);

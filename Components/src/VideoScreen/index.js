@@ -3,7 +3,7 @@ import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import Modal from 'react-native-modal';
 import Text from '../../Custom/CustomText';
-import ICONS from 'react-native-vector-icons/FontAwesome5';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Feather from 'react-native-vector-icons/Feather';
 import Video from 'react-native-video';
 import MediaControls, {PLAYER_STATES} from 'react-native-media-controls';
@@ -23,7 +23,9 @@ const Videoplayer = ({navigation, route}) => {
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
   ];
   const Options = [
-    {opt: 'Mouse'},
+    {
+      opt: 'Mouse is very very important for us because without mouse we can not do anything anywhere so please use mouse.',
+    },
     {opt: 'Computer'},
     {opt: 'Keyboard'},
     {opt: 'Monitor'},
@@ -47,7 +49,7 @@ const Videoplayer = ({navigation, route}) => {
   const [playerState, setPlayerState] = useState(PLAYER_STATES.PAUSED);
   const [showModal, setShowModal] = useState(true);
 
-  const time = [10, 15, 25];
+  const time = [3, 15, 25];
 
   const onSeeking = currentVideoTime => setCurrentTime(currentVideoTime);
   const videoPlayer = useRef(null);
@@ -61,9 +63,7 @@ const Videoplayer = ({navigation, route}) => {
     }
   };
   const onProgress = data => {
-    console.log('Onprogress', data.currentTime);
     if (time.includes(parseInt(data.currentTime)) && showModal) {
-      console.log('Its Done ');
       setQuizModal(true);
       setShowModal(false);
       setPlayerState(PLAYER_STATES.PAUSED);
@@ -153,7 +153,7 @@ const Videoplayer = ({navigation, route}) => {
           progress={currentTime}
         />
       </View>
-      {!fullScreen ? (
+      {fullScreen && (
         <TouchableOpacity
           onPress={() => {
             Orientation.lockToPortrait();
@@ -162,21 +162,15 @@ const Videoplayer = ({navigation, route}) => {
           style={styles.backIconView}>
           <Feather name="arrow-left" style={styles.backicon} />
         </TouchableOpacity>
-      ) : (
-        <TouchableOpacity
-          onPress={() => navigation.pop()}
-          style={styles.backIconView}>
-          <Feather name="arrow-left" style={styles.backicon} />
-        </TouchableOpacity>
       )}
       {fullScreen && (
         <Modal style={styles.quizModal} isVisible={quizModal}>
           <ScrollView showsVerticalScrollIndicator={false}>
             <Text style={styles.question}>
-              Question:
+              Question:{' '}
               <Text style={styles.questionStatement}>
                 An electronic machine which takes input and gives useful
-                information is called:
+                information is called ?
               </Text>
             </Text>
             <FlatList
@@ -189,7 +183,12 @@ const Videoplayer = ({navigation, route}) => {
                         setPlayerState(PLAYER_STATES.PLAYING);
                     }}
                     style={styles.options}>
-                    <Text style={styles.optionText}>{item.opt}</Text>
+                    <View style={styles.textView}>
+                      <Text style={styles.optionText}>{item.opt}</Text>
+                    </View>
+                    <View style={styles.checkView}>
+                      <Feather name="check" style={styles.checkIcon} />
+                    </View>
                   </TouchableOpacity>
                 );
               }}
@@ -209,7 +208,7 @@ const Videoplayer = ({navigation, route}) => {
             {route.params.courseName}
           </Text>
           <View style={styles.containerCourseTimeView}>
-            <ICONS name="clock" size={20} style={styles.courseClock} />
+            <FontAwesome5 name="clock" size={20} style={styles.courseClock} />
             <Text style={styles.courseTime}>{route.params.courseTime}</Text>
           </View>
 

@@ -121,7 +121,6 @@ const MainScreen = ({navigation}) => {
   ];
   const [Courses, responseInfo] = usePostMutation();
   const [data, setData] = useState();
-  console.log('Courses', data);
   const styles = useThemeAwareObject(createStyle);
   const handleSearch = term => {
     setSearhData(term);
@@ -137,9 +136,7 @@ const MainScreen = ({navigation}) => {
     try {
       let Temp = await Courses({url, method, token}).unwrap();
 
-      console.log('Temp', Temp);
       if (Temp.status == 200) {
-        console.log('Dtaa');
         setData(Temp.data);
       }
     } catch (e) {
@@ -154,6 +151,7 @@ const MainScreen = ({navigation}) => {
       <Header
         leftIcon
         rightIcon
+        onBellPress={() => navigation.navigate('Notification')}
         text={<Text style={styles.nameHeading}>Hi Hamza</Text>}
         subText={<Text style={styles.startText}>Lets Start Learning</Text>}
         searchBar

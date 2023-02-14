@@ -1,14 +1,12 @@
-import {width} from 'deprecated-react-native-prop-types/DeprecatedImagePropType';
-import {StyleSheet, View} from 'react-native';
+import {StyleSheet} from 'react-native';
 import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS} from '../../Constants/Colors';
 const createStyle = theme => {
   const styles = StyleSheet.create({
     mainContainer: {
-      backgroundColor: theme.color.backgroundColor,
+      backgroundColor: theme.color.opacityBlue,
       flex: 1,
     },
     headerView: {
@@ -17,10 +15,20 @@ const createStyle = theme => {
       backgroundColor: theme.color.primaryColor,
       borderBottomStartRadius: theme.radius.radius3,
       borderBottomEndRadius: theme.radius.radius3,
+      flexDirection: 'row',
+      justifyContent: 'space-between',
     },
-    pointBackgrond: {
-      flex: 1,
-      backgroundColor: theme.color.opacityBlue,
+    cross: {
+      color: theme.color.textWhite,
+      fontSize: theme.size.large,
+      marginLeft: wp(5),
+      marginTop: wp(5),
+    },
+    leaderBoard: {
+      color: theme.color.textWhite,
+      fontSize: theme.size.large,
+      marginRight: wp(5),
+      marginTop: wp(5),
     },
     userImage: {
       height: hp(15),
@@ -37,11 +45,12 @@ const createStyle = theme => {
     },
     pointView: {
       backgroundColor: theme.color.primaryColor,
-      height: hp(15),
+      flexDirection: 'row',
+      height: hp(10),
       width: wp(90),
       alignSelf: 'center',
       marginTop: wp(5),
-      flexDirection: 'row',
+      alignItems: 'center',
       borderRadius: theme.radius.radius2,
     },
     points: {
@@ -52,21 +61,85 @@ const createStyle = theme => {
     pointsText: {
       color: theme.color.textWhite,
       fontFamily: theme.family.medium,
-      fontSize: theme.size.small,
+      fontSize: theme.size.medium,
+      marginLeft: wp(3),
     },
     pointsIcon: {
       color: theme.color.textWhite,
-      fontSize: theme.size.medium,
+      fontSize: theme.size.large,
     },
-    rank: {
+    points: {
+      flexDirection: 'row',
+      width: wp(60),
+      marginLeft: wp(5),
+    },
+    flatList: {
+      marginTop: wp(5),
+      width: wp(90),
+      marginLeft: wp(5),
+    },
+    flatListView: {
+      marginHorizontal: wp(2),
+      marginVertical: wp(2.5),
+      width: wp(42),
       backgroundColor: theme.color.backgroundColor,
-      justifyContent: 'center',
-      width: wp(45),
+      borderRadius: theme.radius.radius1,
+      height: hp(16),
       alignItems: 'center',
-      borderBottomEndRadius: theme.radius.radius2,
-      borderTopEndRadius: theme.radius.radius2,
+      elevation: 3,
+    },
+    flatlistTitle: {
+      color: theme.color.textBlack,
+      fontFamily: theme.family.regular,
+      fontSize: theme.size.xSmall,
+      marginTop: wp(5),
+    },
+    flatlistScore: {
+      color: theme.color.textBlack,
+      fontFamily: theme.family.bold,
+      fontSize: theme.size.medium,
+      marginTop: wp(5),
+    },
+    totalView: {
+      alignSelf: 'center',
+      height: hp(17),
+      width: wp(90),
+      backgroundColor: theme.color.backgroundColor,
+      borderRadius: theme.radius.radius1,
+      elevation: 3,
+      marginBottom: wp(2),
+      marginTop: wp(2),
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    strengthView: {
+      height: hp(10),
+      width: wp(30),
+      marginLeft: wp(5),
+    },
+    strengthText: {
+      color: theme.color.textBlack,
+      fontFamily: theme.family.medium,
+      fontSize: theme.size.small,
+    },
+    strength: {
+      color: theme.color.textBlack,
+      fontFamily: theme.family.medium,
+      fontSize: theme.size.xLarge,
+    },
+    chart: {
+      backgroundColor: theme.color.primaryColor,
+    },
+    chartContainer: {
+      height: hp(10),
+      width: wp(20),
+      marginLeft: wp(15),
+    },
+    chartText: {
+      fontSize: theme.size.small,
     },
   });
+
   return styles;
 };
 

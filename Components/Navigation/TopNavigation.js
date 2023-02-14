@@ -9,7 +9,6 @@ import Search from '../src/SearchScreen/index';
 import VideoScreen from '../src/VideoScreen/index';
 import CourseDetail from '../src/CourseDetail';
 import Tabs from './Tabs';
-import SplashScreen from '../src/SplashScreen/index';
 import FilterScreen from '../src/FilterScreen/index';
 import MyCourseScreen from '../src/MyCourses/index';
 import VideoChat from '../src/VideoChat/index';
@@ -17,11 +16,13 @@ import Chat from '../src/ChatScreen/index';
 import EditProfile from '../src/ProfileScreens/EditProfile/index';
 import TrackingCourse from '../src/CourseTracking/index';
 import CertificateScreen from '../src/Certificate';
+import LeaderBoard from '../src/LeaderBoard';
 import Settings from '../src/Settings';
+import NotificationDetail from '../src/NotificationDetails';
+import NotificationScreen from '../src/NotificationScreen';
 import {useSelector} from 'react-redux';
 // import TransactionScreen from '../src/TransactionHistory/index';
 // import SuccessfullyScreen from '../src/SuccessfullScreen/index';
-// import NotificationScreen from '../src/NotificationScreen/index';
 // import Popularity from '../src/Popularity/index';
 // import Feedback from '../src/FeedBackScreen/index';
 // import offer from '../src/OfferScreen/index';
@@ -242,6 +243,33 @@ const HomeStack = () => {
           headerShadowVisible: false,
           headerShown: false,
           headerTintColor: COLORS.Dark_White,
+        }}
+      />
+      <Stack.Screen
+        name="LeaderBoard"
+        component={LeaderBoard}
+        options={{
+          headerShadowVisible: false,
+          headerTintColor: COLORS.Dark_White,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="Notification"
+        component={NotificationScreen}
+        options={{
+          headerShadowVisible: false,
+          headerTintColor: COLORS.Dark_White,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="NotificationDetail"
+        component={NotificationDetail}
+        options={{
+          headerShadowVisible: false,
+          headerTintColor: COLORS.Dark_White,
+          headerShown: false,
         }}
       />
     </Stack.Navigator>

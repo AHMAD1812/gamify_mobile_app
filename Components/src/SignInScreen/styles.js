@@ -3,7 +3,6 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS} from '../../Constants/Colors';
 const createStyle = theme => {
   const styles = StyleSheet.create({
     mainContainer: {
@@ -51,29 +50,40 @@ const createStyle = theme => {
       color: theme.color.primaryColor,
       fontSize: theme.size.small,
     },
-    logoView: {
-      flexDirection: 'row',
-      marginTop: wp(10),
-      // backgroundColor: 'red',
-      alignSelf: 'center',
-      width: wp(25),
-      justifyContent: 'space-between',
-    },
-    auhenticLogo: {
-      height: hp(4),
-      width: hp(4),
-      borderRadius: theme.radius.radius2,
-    },
+
     signInbutton: {
       marginTop: hp(3),
       backgroundColor: theme.color.primaryColor,
       borderRadius: theme.radius.radius2,
       shadowColor: theme.color.primaryColor,
+      elevation: 3,
     },
     btnText: {
       fontSize: theme.size.small,
       color: theme.color.textWhite,
       fontFamily: theme.family.semiBold,
+    },
+    googleView: {
+      marginTop: wp(7),
+      backgroundColor: theme.color.backgroundColor,
+      width: wp(90),
+      height: hp(7),
+      elevation: 3,
+      flexDirection: 'row',
+      borderRadius: theme.radius.radius2,
+      alignSelf: 'center',
+      alignItems: 'center',
+    },
+    auhenticLogo: {
+      height: hp(4),
+      width: hp(4),
+      marginLeft: wp(4),
+    },
+    googleText: {
+      fontFamily: theme.family.regular,
+      fontSize: theme.size.small,
+      color: theme.color.textBlack,
+      marginLeft: wp(10),
     },
     footer: {
       marginTop: wp(5),
@@ -87,7 +97,7 @@ const createStyle = theme => {
     },
     signupButton: {
       backgroundColor: theme.color.textWhite,
-      elevation: 5,
+      elevation: 3,
       shadowColor: theme.color.textBlack,
       marginBottom: wp(3),
       shadowRadius: 10,

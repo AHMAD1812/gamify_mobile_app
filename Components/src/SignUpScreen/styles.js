@@ -11,7 +11,6 @@ const createStyle = theme => {
     },
     bottomContainer: {
       width: wp(90),
-      // height: hp(75),
       flex: 1,
       marginTop: wp(5),
       alignSelf: 'center',
@@ -34,7 +33,7 @@ const createStyle = theme => {
       width: hp(14),
       borderRadius: theme.radius.radius5,
       backgroundColor: theme.color.avatarColor,
-      elevation: 1,
+      elevation: 3,
       alignSelf: 'center',
       alignContent: 'center',
     },
@@ -73,6 +72,7 @@ const createStyle = theme => {
     },
     signInbutton: {
       marginTop: hp(4),
+      elevation: 3,
       backgroundColor: theme.color.primaryColor,
       borderRadius: theme.radius.radius2,
       shadowColor: theme.color.primaryColor,
@@ -90,7 +90,7 @@ const createStyle = theme => {
 
     signupButton: {
       backgroundColor: theme.color.textWhite,
-      elevation: 5,
+      elevation: 3,
       shadowRadius: 10,
       marginBottom: wp(3),
       borderRadius: theme.radius.radius2,

@@ -23,7 +23,7 @@ const customHeader = props => {
         )}
         {props?.rightIcon && (
           <View style={styles.cartView}>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={props?.onBellPress}>
               <EvilIcons name="bell" style={[styles.cartIcon, props.style]} />
             </TouchableOpacity>
           </View>
