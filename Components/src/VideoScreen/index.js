@@ -230,7 +230,9 @@ const Videoplayer = ({navigation, route}) => {
               <Text style={styles.iconText}>Files</Text>
             </TouchableOpacity>
             <TouchableOpacity
-              onPress={() => navigation.navigate('VideoChat')}
+              onPress={() =>
+                navigation.navigate('Chat', {username: 'James Morris'})
+              }
               style={styles.iconView}>
               <Icon name="paper-plane" style={styles.icons} />
 

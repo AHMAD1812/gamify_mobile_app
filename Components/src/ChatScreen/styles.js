@@ -14,6 +14,8 @@ const createStyle = theme => {
       color: theme.color.textBlack,
       fontSize: theme.size.large,
     },
+    snackbarColor: theme.color.textRed,
+    snackbarText: theme.color.textWhite,
   });
   return styles;
 };

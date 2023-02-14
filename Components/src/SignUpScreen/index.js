@@ -56,7 +56,6 @@ const SignUp = ({navigation}) => {
     let method = 'POST';
     try {
       let Temp = await PostApi({url, method, body: formData}).unwrap();
-      console.log('Temp::', Temp);
       if (Temp.status == 200) {
         navigation.navigate('VerificationScreen', {
           check: signUp,

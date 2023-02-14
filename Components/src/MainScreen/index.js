@@ -122,6 +122,7 @@ const MainScreen = ({navigation}) => {
   const [Courses, responseInfo] = usePostMutation();
   const [data, setData] = useState();
   const styles = useThemeAwareObject(createStyle);
+  const [getid, setId] = useState();
   const handleSearch = term => {
     setSearhData(term);
   };
@@ -135,7 +136,6 @@ const MainScreen = ({navigation}) => {
     let token = reducerData;
     try {
       let Temp = await Courses({url, method, token}).unwrap();
-
       if (Temp.status == 200) {
         setData(Temp.data);
       }
@@ -235,7 +235,11 @@ const MainScreen = ({navigation}) => {
         }}
         renderItem={({item}) => {
           return (
-            <View style={styles.popularCourseView}>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('CourseDetail', {data: item.id})
+              }
+              style={styles.popularCourseView}>
               <Image
                 source={{uri: baseUrl.base + item.image}}
                 style={styles.popularCourseImage}
@@ -246,7 +250,7 @@ const MainScreen = ({navigation}) => {
                 </Text>
               </View>
               <Text style={styles.popularCourseTime}>{item.Time}</Text>
-            </View>
+            </TouchableOpacity>
           );
         }}
       />

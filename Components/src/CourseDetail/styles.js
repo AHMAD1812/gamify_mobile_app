@@ -170,6 +170,8 @@ const createStyle = theme => {
       width: wp(15),
       alignSelf: 'center',
     },
+    snackbarColor: theme.color.textRed,
+    snackbarText: theme.color.textWhite,
   });
   return styles;
 };
