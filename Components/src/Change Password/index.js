@@ -5,9 +5,13 @@ import Button from '../../Custom/CustomButton';
 import TextInput from '../../Custom/CustomTextInput';
 import Text from '../../Custom/CustomText';
 import {useThemeAwareObject} from '../../Theme';
+import {useSelector, useDispatch} from 'react-redux';
 import createStyle from './styles';
+import {setUser} from '../../Store/Reducer';
 import {Formik} from 'formik';
+import Snackbar from 'react-native-snackbar';
 import * as yup from 'yup';
+import {usePostMutation} from '../../Services';
 
 const changePasswordValidationSchema = yup.object().shape({
   currentPassword: yup
@@ -33,8 +37,45 @@ const ChangePassword = ({navigation, route}) => {
   const [isCurrentPasswordSecure, setIsCurrentPasswordSecure] = useState(true);
   const [isNewPasswordSecure, setIsNewPasswordSecure] = useState(true);
   const [isConfirmPasswordSecure, setIsConfirmPasswordSecure] = useState(true);
+  const [changePass, responseInfo] = usePostMutation();
+  const dispatch = useDispatch();
   const styles = useThemeAwareObject(createStyle);
+  const reducerToken = useSelector(state => state.reducer.token);
+  // console.log('Token', reducerToken);
+  const user = useSelector(state => state.reducer.user);
+  console.log('User', user);
 
+  const handleData = async values => {
+    console.log('Values', values);
+    let url = 'reset_password';
+    let method = 'POST';
+    let token = reducerToken;
+    let data = {
+      password: values.currentPassword,
+      new_password: values.newPassword,
+    };
+    try {
+      let Temp = await changePass({url, method, body: data, token}).unwrap();
+      if (Temp.status == 200) {
+        dispatch(setUser(Temp?.data));
+        navigation.pop();
+      } else {
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
+      }
+    } catch (e) {
+      Snackbar.show({
+        text: 'NetWork Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
+    }
+  };
   return (
     <Formik
       initialValues={{
