@@ -12,7 +12,7 @@ const Chat = ({navigation, route}) => {
   const [messages, setMessages] = useState([]);
   const [initChat, responseInfo] = usePostMutation(); //initial chat
   const [sinChat, singleResponse] = usePostMutation(); //single chat
-  const [sendChat, sendChatResponse] = usePostMutation();
+  const [sendChat, sendChatResponse] = usePostMutation(); //Send Chat
   const [chatId, setChatId] = useState();
   const reducerData = useSelector(state => state.reducer.token);
   const user = useSelector(state => state.reducer.user);

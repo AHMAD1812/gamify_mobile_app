@@ -99,7 +99,6 @@ const Videoplayer = ({navigation, route}) => {
       ? setFullScreen(true)
       : //  StatusBar.setHidden(true)
         setFullScreen(false);
-    // StatusBar.setHidden(false));
   };
   useEffect(() => {
     Orientation.addOrientationListener(handleOrientation);

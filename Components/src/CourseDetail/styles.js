@@ -92,6 +92,7 @@ const createStyle = theme => {
       flexDirection: 'row',
       justifyContent: 'space-between',
       height: hp(7),
+      marginBottom: wp(1),
     },
     addCartBtn: {
       width: wp(40),
@@ -104,15 +105,16 @@ const createStyle = theme => {
     addcartText: {
       textAlign: 'center',
       fontSize: theme.size.small,
-      fontFamily: theme.family.medium,
+      fontFamily: theme.family.regular,
       color: theme.color.textBlue,
     },
     buyNowBtn: {
       width: wp(40),
       borderRadius: theme.radius.radius2,
       justifyContent: 'center',
-      borderWidth: 1,
       backgroundColor: theme.color.textBlue,
+      borderColor: theme.color.textBlue,
+      borderWidth: 1,
     },
 
     buyNowText: {

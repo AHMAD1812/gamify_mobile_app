@@ -60,6 +60,7 @@ const createStyle = theme => {
     ratingView: {
       backgroundColor: theme.color.backgroundColor,
       height: hp(4),
+      elevation: 3,
       marginLeft: wp(2),
       marginTop: wp(2),
       width: wp(15),
@@ -156,7 +157,7 @@ const createStyle = theme => {
       borderRadius: theme.radius.radius1,
     },
     popularCourseTextView: {
-      width: wp(60),
+      width: wp(50),
     },
     popularCourseText: {
       fontFamily: theme.family.semiBold,
@@ -167,9 +168,12 @@ const createStyle = theme => {
     popularCourseTime: {
       fontSize: theme.size.small,
       color: theme.color.textOrange,
-      marginRight: wp(4),
+      width: wp(17),
+      marginRight: wp(2),
     },
     placeholderTextColor: theme.color.textBlack,
+    snackbarColor: theme.color.textRed,
+    snackbarText: theme.color.textWhite,
   });
   return styles;
 };

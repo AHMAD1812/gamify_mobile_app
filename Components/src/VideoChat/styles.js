@@ -35,7 +35,7 @@ const createStyle = theme => {
       height: hp(10),
       alignSelf: 'center',
       marginTop: wp(2),
-      borderRadius: 20,
+      borderRadius: theme.radius.radius2,
       backgroundColor: theme.color.backgroundColor,
       marginBottom: wp(1),
       elevation: 3,
@@ -47,10 +47,10 @@ const createStyle = theme => {
       width: wp(14),
       marginLeft: wp(1),
       borderRadius: theme.radius.radius5,
+      elevation: 3,
     },
     textView: {
       width: wp(57),
-      // backgroundColor: 'red',
       marginLeft: wp(1),
     },
     userName: {
@@ -65,13 +65,11 @@ const createStyle = theme => {
     },
     timeView: {
       alignSelf: 'flex-end',
-      backgroundColor: 'red',
+      width: wp(15),
     },
     time: {
-      alignSelf: 'flex-end',
       fontSize: theme.size.xSmall,
       marginBottom: wp(2),
-      marginRight: wp(2),
     },
   });
   return styles;

@@ -234,6 +234,7 @@ const createStyle = theme => {
       flexDirection: 'row',
       justifyContent: 'space-between',
       height: hp(7),
+      marginBottom: wp(1),
     },
     favoriteButton: {
       width: wp(40),

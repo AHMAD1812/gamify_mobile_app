@@ -7,12 +7,11 @@ import {Provider} from 'react-redux';
 const App = () => {
   useEffect(() => {
     RNBootSplash.hide({fade: true, duration: 200});
-    console.log('Bootsplash has been hidden successfully');
   }, []);
   return (
-    <NavigationContainer >
+    <NavigationContainer>
       <Provider store={store}>
-      <TopNavigation />
+        <TopNavigation />
       </Provider>
     </NavigationContainer>
   );

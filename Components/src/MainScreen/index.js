@@ -6,6 +6,7 @@ import StatusBar from '../../Custom/CustomStatusBar';
 import Text from '../../Custom/CustomText';
 import Header from '../../Custom/CustomHeader';
 import {useThemeAwareObject} from '../../Theme';
+import Snackbar from 'react-native-snackbar';
 import createStyle from './styles';
 import {usePostMutation} from '../../Services';
 import {useSelector} from 'react-redux';
@@ -13,40 +14,7 @@ import {baseUrl} from '../../Constants';
 
 const MainScreen = ({navigation}) => {
   const reducerData = useSelector(state => state.reducer.token);
-  // console.log('ReducerData', reducerData);
   const [searchData, setSearhData] = useState('');
-  const Data = [
-    {
-      image:
-        'https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MXx8YW5kcm9pZCUyMGFwcCUyMGRldmVsb3BtZW50fGVufDB8fDB8fA%3D%3D&w=1000&q=80',
-      startimage:
-        'https://img.freepik.com/free-vector/start_53876-25533.jpg?w=2000',
-      heading: 'Mobile Development ',
-      name: 'Hamza Shah',
-      rating: '4.9',
-      Price: '$75.00',
-    },
-    {
-      image:
-        'https://images.unsplash.com/photo-1658204212985-e0126040f88f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=862&q=80',
-      startimage:
-        'https://img.freepik.com/free-vector/start_53876-25533.jpg?w=2000',
-      heading: 'UIUX Design',
-      name: 'Ahmad Imran',
-      rating: '4.5',
-      Price: '$75.00',
-    },
-    {
-      image:
-        'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=876&q=80',
-      startimage:
-        'https://img.freepik.com/free-vector/start_53876-25533.jpg?w=2000',
-      heading: 'Marketing',
-      name: 'Farhan Tariq',
-      rating: '4.0',
-      Price: '$75.00',
-    },
-  ];
   const DATA = [
     {
       title: 'Mobile Development',
@@ -121,13 +89,16 @@ const MainScreen = ({navigation}) => {
   ];
   const [Courses, responseInfo] = usePostMutation();
   const [data, setData] = useState();
+  const [category, setCategory] = useState();
   const styles = useThemeAwareObject(createStyle);
   const [getid, setId] = useState();
+  const [allCategories, categoriesResponse] = usePostMutation();
   const handleSearch = term => {
     setSearhData(term);
   };
   useEffect(() => {
     getCourses();
+    getCategories();
   }, []);
 
   const getCourses = async () => {
@@ -141,6 +112,31 @@ const MainScreen = ({navigation}) => {
       }
     } catch (e) {
       console.log('Error', e);
+    }
+  };
+  const getCategories = async () => {
+    let url = 'get_categories';
+    let method = 'GET';
+    let token = reducerData;
+    try {
+      let Temp = await allCategories({url, method, token}).unwrap();
+      if (Temp.status == 200) {
+        setCategory(Temp.data);
+      } else {
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
+      }
+    } catch {
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
   return (
@@ -168,30 +164,35 @@ const MainScreen = ({navigation}) => {
       </View>
       <FlatList
         horizontal={true}
-        data={Data}
+        data={data}
         contentContainerStyle={{marginLeft: wp(3), padding: 7}}
         showsHorizontalScrollIndicator={false}
         renderItem={({item}) => {
           return (
             <TouchableOpacity
               onFocus={false}
-              onPress={() => navigation.navigate('CourseDetail', {Data: item})}
+              onPress={() =>
+                navigation.navigate('CourseDetail', {data: item.id})
+              }
               style={styles.courseView}>
               <View style={styles.ratingView}>
                 <Image
                   source={{
-                    uri: item.startimage,
+                    uri: 'https://img.freepik.com/free-vector/start_53876-25533.jpg?w=2000',
                   }}
                   style={styles.starImage}
                 />
-                <Text style={styles.ratings}>{item.rating}</Text>
+                <Text style={styles.ratings}>4.9</Text>
               </View>
-              <Image source={{uri: item.image}} style={styles.courseImage} />
+              <Image
+                source={{uri: baseUrl.base + item.poster}}
+                style={styles.courseImage}
+              />
               <Text numberoflines={2} style={styles.courseHeading}>
-                {item.heading}
+                {item.title}
               </Text>
-              <Text style={styles.instructorName}>{item.name}</Text>
-              <Text style={styles.coursePrice}>{item.Price}</Text>
+              <Text style={styles.instructorName}>Hamza Shah</Text>
+              <Text style={styles.coursePrice}>{item.playing_time}</Text>
             </TouchableOpacity>
           );
         }}
@@ -204,17 +205,17 @@ const MainScreen = ({navigation}) => {
       </View>
       <FlatList
         contentContainerStyle={{marginLeft: 7, padding: 7}}
-        data={DATA}
+        data={category}
         showsHorizontalScrollIndicator={false}
         horizontal={true}
         renderItem={({item}) => {
           return (
             <TouchableOpacity style={styles.categoriesView}>
               <Image
-                source={{uri: item.image}}
+                source={{uri: baseUrl.base + item.image}}
                 style={styles.categoriesImage}
               />
-              <Text style={styles.categoriesText}>{item.title}</Text>
+              <Text style={styles.categoriesText}>{item.name}</Text>
             </TouchableOpacity>
           );
         }}
@@ -241,7 +242,7 @@ const MainScreen = ({navigation}) => {
               }
               style={styles.popularCourseView}>
               <Image
-                source={{uri: baseUrl.base + item.image}}
+                source={{uri: baseUrl.base + item.poster}}
                 style={styles.popularCourseImage}
               />
               <View style={styles.popularCourseTextView}>
@@ -249,7 +250,7 @@ const MainScreen = ({navigation}) => {
                   {item.title}
                 </Text>
               </View>
-              <Text style={styles.popularCourseTime}>{item.Time}</Text>
+              <Text style={styles.popularCourseTime}>{item.playing_time}</Text>
             </TouchableOpacity>
           );
         }}

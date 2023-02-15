@@ -14,7 +14,6 @@ import {emptyToken} from '../../../Store/Reducer';
 import {baseUrl} from '../../../Constants';
 const Profile = ({navigation}) => {
   const data = useSelector(state => state.reducer.user);
-  console.log('Profile Data', data);
   const styles = useThemeAwareObject(createStyle);
   const token = useSelector(state => state.reducer.token);
   const dispatch = useDispatch();

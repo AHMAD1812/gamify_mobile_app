@@ -129,8 +129,6 @@ const Categories = ({navigation, route}) => {
                       });
                     } else {
                       setSelectedCategory([...selectedCategory, item.id]);
-                      console.log('selectedCategorry', selectedCategory);
-                      console.log('push');
                     }
                   }
                 }}>
