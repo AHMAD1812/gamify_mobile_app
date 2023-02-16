@@ -1,32 +1,24 @@
-import React, {useState, useEffect} from 'react';
-import {
-  View,
-  Image,
-  TouchableOpacity,
-  ScrollView,
-  Alert,
-  ActivityIndicator,
-} from 'react-native';
-import Text from '../../Custom/CustomText';
-import {usePostMutation} from '../../Services';
-import Button from '../../Custom/CustomButton';
-import Snackbar from 'react-native-snackbar';
-import createStyle from './styles';
-import {useThemeAwareObject} from '../../Theme';
+import {Formik} from 'formik';
+import React, {useEffect, useState} from 'react';
+import {Alert, Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import {
   CodeField,
   Cursor,
   useBlurOnFulfill,
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field';
+import Snackbar from 'react-native-snackbar';
 import * as yup from 'yup';
-import {Formik} from 'formik';
+import Button from '../../Custom/CustomButton';
+import Text from '../../Custom/CustomText';
+import {usePostMutation} from '../../Services';
+import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
 
 const loginValidationSchema = yup.object().shape({
   code: yup.string().min(5).required('Please enter Full OTP'),
 });
 const Varification = ({navigation, route}) => {
-  // console.log('Route::', route.params.email);
   const CELL_COUNT = 6;
   const [value, setValue] = useState('');
   const ref = useBlurOnFulfill({value, cellCount: CELL_COUNT});
@@ -39,16 +31,13 @@ const Varification = ({navigation, route}) => {
   const [resend, resendResponse] = usePostMutation();
   const [SVerify, signupverifyResponse] = usePostMutation();
   const [SResend, signupresendResponse] = usePostMutation();
-  // console.log('SignupResend', signupresendResponse);
   const verifyData = async data => {
     let url = 'verify_forgot_password_code';
     let method = 'POST';
     try {
       data.email = route.params.email;
       let Temp = await verify({url, method, body: data}).unwrap();
-      // console.log('Temp::', Temp);
       if (Temp.status == 200) {
-        // console.log('data:::', data.email);
         navigation.navigate('SetPassword', {email: data.email});
       } else {
         Snackbar.show({
@@ -102,7 +91,6 @@ const Varification = ({navigation, route}) => {
     let data = {email: route.params.email};
     try {
       let Temp = await SResend({url, method, body: data}).unwrap();
-      // console.log('Temp', Temp);
       if (Temp.status == 200) {
         Alert.alert('Alert Title', `Your code is ${Temp.data.otp}`, [
           {

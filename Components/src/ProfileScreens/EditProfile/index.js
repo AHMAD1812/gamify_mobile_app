@@ -1,26 +1,26 @@
-import React, {useState, useRef} from 'react';
 import {Formik} from 'formik';
-import {Image, ScrollView, TouchableOpacity, View, Alert} from 'react-native';
+import React, {useRef, useState} from 'react';
+import {Alert, ScrollView, TouchableOpacity, View} from 'react-native';
+import DropDownPicker from 'react-native-dropdown-picker';
+import {Avatar} from 'react-native-elements';
+import ImagePicker from 'react-native-image-crop-picker';
+import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
+import Snackbar from 'react-native-snackbar';
 import Feather from 'react-native-vector-icons/Feather';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import {useDispatch, useSelector} from 'react-redux';
+import * as yup from 'yup';
+import {baseUrl} from '../../../Constants';
+import Button from '../../../Custom/CustomButton';
 import Text from '../../../Custom/CustomText';
+import TextInput from '../../../Custom/CustomTextInput';
 import {usePostMutation} from '../../../Services';
 import {setUser} from '../../../Store/Reducer';
-import Snackbar from 'react-native-snackbar';
-import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
-import TextInput from '../../../Custom/CustomTextInput';
-import DropDownPicker from 'react-native-dropdown-picker';
-import Button from '../../../Custom/CustomButton';
 import {useThemeAwareObject} from '../../../Theme';
 import createStyle from './styles';
-import * as yup from 'yup';
-import ImagePicker from 'react-native-image-crop-picker';
-import {Avatar} from 'react-native-elements';
-import {useSelector, useDispatch} from 'react-redux';
-import {baseUrl} from '../../../Constants';
 
-const signUpValidationSchema = yup.object().shape({
+const editProfileSchema = yup.object().shape({
   full_name: yup.string().required('Name is required'),
   profile_image: yup.mixed().required('Image Required'),
   gender: yup.string().required('Phone Number required'),
@@ -28,18 +28,15 @@ const signUpValidationSchema = yup.object().shape({
 
 const EditProfile = ({navigation}) => {
   const Data = useSelector(state => state.reducer.user);
-  console.log('Reducer  Data', Data);
   const token = useSelector(state => state.reducer.token);
 
   const dispatch = useDispatch();
-  // console.log('data', data);
   const [editable, setEditable] = useState(false);
   const styles = useThemeAwareObject(createStyle);
   const [image, setImgPath] = useState();
   const [open, setOpen] = useState(false);
   const [avatarIcon, setIcon] = useState();
   const [update, responseInfo] = usePostMutation();
-  // const [dropdown, setDropdown] = useState(false);
   const [value, setValue] = useState(Data.gender);
   const [items, setItems] = useState([
     {label: 'Male', value: 'Male'},
@@ -59,7 +56,6 @@ const EditProfile = ({navigation}) => {
         height: 400,
         cropping: true,
       }).then(image => {
-        console.log(image);
         setImgPath(image);
         formikRef.current.setFieldValue('profile_image', image.path);
       });
@@ -95,7 +91,6 @@ const EditProfile = ({navigation}) => {
     setEditable(false);
     try {
       let Temp = await update({url, method, body: formData, token}).unwrap();
-      console.log('Temp', Temp);
       if (Temp.status == 200) {
         dispatch(setUser(Temp.data));
         navigation.pop();
@@ -128,7 +123,7 @@ const EditProfile = ({navigation}) => {
         gender: Data.gender,
         bio: Data.biography,
       }}
-      validationSchema={signUpValidationSchema}
+      validationSchema={editProfileSchema}
       onSubmit={values => updateProfile(values)}>
       {({
         handleChange,

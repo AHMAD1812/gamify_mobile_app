@@ -4,8 +4,8 @@ import {FlatList} from 'react-native-gesture-handler';
 import Snackbar from 'react-native-snackbar';
 import {useDispatch} from 'react-redux';
 import {baseUrl} from '../../Constants';
-import Text from '../../Custom/CustomText';
 import Button from '../../Custom/CustomButton';
+import Text from '../../Custom/CustomText';
 import {usePostMutation} from '../../Services';
 import {setToken, setUser} from '../../Store/Reducer';
 import {useThemeAwareObject} from '../../Theme';
@@ -18,9 +18,6 @@ const Categories = ({navigation, route}) => {
   const [getcategories, responseInfo] = usePostMutation();
   const [selectId, Idresponse] = usePostMutation();
   const [selectedCategory, setSelectedCategory] = useState([]);
-  // const [arr, setSelectedCategory] = useState([]);
-
-  // console.log('Arr', categoryId);
   console.log('Selected Categories', selectedCategory);
 
   const handleCategories = async () => {
@@ -111,14 +108,12 @@ const Categories = ({navigation, route}) => {
               ]}>
               <TouchableOpacity
                 onPress={() => {
-                  // setSelectedCategory([item.id]);
                   setCategoryId(item.id);
                   if (selectedCategory.includes(item.id)) {
                     let temp = selectedCategory.filter((num, index) => {
                       return num !== item.id;
                     });
                     setSelectedCategory(temp);
-                    // setSelectedCategory(arr.splice(item.id, 1));
                   } else {
                     if (selectedCategory.length == 5) {
                       Snackbar.show({

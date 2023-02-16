@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import Modal from 'react-native-modal';
 import Snackbar from 'react-native-snackbar';
-import ICONS from 'react-native-vector-icons/FontAwesome5';
+import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useSelector} from 'react-redux';
 import {baseUrl} from '../../Constants';
@@ -12,10 +12,8 @@ import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
 const CourseDetail = ({navigation, route}) => {
   const reducerData = useSelector(state => state.reducer.token);
-  // console.log('Id::::::', route.params.data);
   const [isModal, setisModal] = useState(false);
   const [data, setData] = useState();
-  console.log('CourseDetails:', data);
   const [courses, responseInfo] = usePostMutation();
   const handleModal = () => setisModal(!isModal);
   const styles = useThemeAwareObject(createStyle);
@@ -27,7 +25,6 @@ const CourseDetail = ({navigation, route}) => {
     let url = 'get_course_detail';
     let token = reducerData;
     let data = {course_id: route.params.data};
-    // console.log(method, url, token, data);
     try {
       let Temp = await courses({url, method, body: data, token}).unwrap();
       if (Temp.status == 200) {
@@ -83,7 +80,7 @@ const CourseDetail = ({navigation, route}) => {
         </View>
 
         <View style={styles.timeView}>
-          <ICONS name="clock" style={styles.personIcon} />
+          <FontAwesome5 name="clock" style={styles.personIcon} />
           <Text style={styles.courseTime}>{data?.courses?.playing_time}</Text>
         </View>
 
@@ -104,7 +101,7 @@ const CourseDetail = ({navigation, route}) => {
         <TouchableOpacity
           onPress={() => handleModal()}
           style={styles.buyNowBtn}>
-          <Text style={styles.buyNowText}>Buy Now</Text>
+          <Text style={styles.buyNowText}>Add Now</Text>
         </TouchableOpacity>
       </View>
       <Modal onBackButtonPress={handleModal} isVisible={isModal}>

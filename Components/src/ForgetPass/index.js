@@ -15,7 +15,7 @@ const forgetValidationSchema = yup.object().shape({
     .email('Please enter valid email')
     .required('Email address is required'),
 });
-const Forgot_Password = ({navigation}) => {
+const ForgotPassword = ({navigation}) => {
   const [agree, setAgree] = useState(false);
   const styles = useThemeAwareObject(createStyle);
   const [PostApi, responseInfo] = usePostMutation();
@@ -25,7 +25,6 @@ const Forgot_Password = ({navigation}) => {
     try {
       let Temp = await PostApi({url, method, body: data});
       if (Temp.data.status == 200) {
-        // console.log('OTP,EMAIL', Temp.data.data.email);
         navigation.navigate('VerificationScreen', {
           email: Temp.data.data.email,
           otp: Temp.data.data.reset_password,
@@ -98,4 +97,4 @@ const Forgot_Password = ({navigation}) => {
   );
 };
 
-export default Forgot_Password;
+export default ForgotPassword;

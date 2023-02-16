@@ -3,9 +3,8 @@ import {
   FlatList,
   Image,
   ScrollView,
-  useWindowDimensions,
-  View,
   TouchableOpacity,
+  View,
 } from 'react-native';
 import {DonutChart} from 'react-native-circular-chart';
 import Feather from 'react-native-vector-icons/Feather';

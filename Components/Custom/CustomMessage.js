@@ -24,7 +24,9 @@ const Message = props => {
       />
       <View style={[styles.textView, props?.textViewStyle]}>
         <Text style={[styles.userName, props?.nameStyle]}>{props?.name}</Text>
-        <Text style={[styles.userStatus, props?.messageStyle]}>
+        <Text
+          numberOfLines={1}
+          style={[styles.userStatus, props?.messageStyle]}>
           {props?.lastMessage}
         </Text>
       </View>

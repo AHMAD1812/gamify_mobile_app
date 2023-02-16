@@ -1,7 +1,7 @@
 import React from 'react';
-import {styles} from './styles';
-import {Text, View, ScrollView, TouchableOpacity, Image} from 'react-native';
+import {Image, Text, TouchableOpacity, View} from 'react-native';
 import Tabs from '../../Navigation/Tabs';
+import {styles} from './styles';
 const Certificate_Screen = ({navigation}) => {
   return (
     <View style={styles.mainContainer}>

@@ -9,19 +9,19 @@ const TrackingCourse = ({navigation}) => {
       <View style={styles.bottom_Container}>
         <Text style={styles.firstHeading}>UI UX Design</Text>
         <TouchableOpacity>
-          <Image
+          {/* <Image
             source={require('../../../assets/webDesign.jpg')}
             style={styles.image}
-          />
+          /> */}
         </TouchableOpacity>
         <Text style={styles.secondHeading}>Course Completion Rate</Text>
         <TouchableOpacity onPress={() => navigation.navigate('Certification')}>
-          <Image
+          {/* <Image
             source={{
               uri: 'https://images.nagwa.com/figures/explainers/245194820905/4.png',
             }}
             style={styles.graph}
-          />
+          /> */}
         </TouchableOpacity>
         <Card style={styles.bottom_Card}>
           <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>

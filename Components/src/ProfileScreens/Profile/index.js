@@ -1,17 +1,16 @@
 import React, {useState} from 'react';
 import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
-import Feather from 'react-native-vector-icons/Feather';
-import Icon from 'react-native-vector-icons/Ionicons';
-import Icons from 'react-native-vector-icons/MaterialIcons';
-import Text from '../../../Custom/CustomText';
-import Snackbar from 'react-native-snackbar';
 import Modal from 'react-native-modal';
-import {useSelector, useDispatch} from 'react-redux';
+import Snackbar from 'react-native-snackbar';
+import Feather from 'react-native-vector-icons/Feather';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import {useDispatch, useSelector} from 'react-redux';
+import {baseUrl} from '../../../Constants';
+import Text from '../../../Custom/CustomText';
 import {usePostMutation} from '../../../Services';
+import {emptyToken} from '../../../Store/Reducer';
 import {useThemeAwareObject} from '../../../Theme';
 import createStyle from './styles';
-import {emptyToken} from '../../../Store/Reducer';
-import {baseUrl} from '../../../Constants';
 const Profile = ({navigation}) => {
   const data = useSelector(state => state.reducer.user);
   const styles = useThemeAwareObject(createStyle);
@@ -102,64 +101,64 @@ const Profile = ({navigation}) => {
       <View style={styles.InfoView}>
         <View style={styles.infoContainer}>
           <View style={styles.iconView}>
-            <Icon name="person-outline" style={styles.infoIcons} />
+            <Ionicons name="person-outline" style={styles.infoIcons} />
           </View>
           <TouchableOpacity
             onPress={() => navigation.navigate('Settings')}
             style={styles.infoTextView}>
             <Text style={styles.infoText}>Settings</Text>
           </TouchableOpacity>
-          <Icon name="arrow-forward" style={styles.infoIconArrow} />
+          <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
         </View>
         <View style={styles.infoContainer}>
           <View style={styles.iconView}>
-            <Icon name="stats-chart-outline" style={styles.infoIcons} />
+            <Ionicons name="stats-chart-outline" style={styles.infoIcons} />
           </View>
           <View style={styles.infoTextView}>
             <Text style={styles.infoText}>Statistics</Text>
           </View>
-          <Icon name="arrow-forward" style={styles.infoIconArrow} />
+          <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
         </View>
         <View style={styles.infoContainer}>
           <View style={styles.iconView}>
-            <Icon name="lock-closed-outline" style={styles.infoIcons} />
+            <Ionicons name="lock-closed-outline" style={styles.infoIcons} />
           </View>
           <TouchableOpacity
             onPress={() => navigation.navigate('ChangePassword')}
             style={styles.infoTextView}>
             <Text style={styles.infoText}>Change Password</Text>
           </TouchableOpacity>
-          <Icon name="arrow-forward" style={styles.infoIconArrow} />
+          <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
         </View>
         <View style={styles.infoContainer}>
           <View style={styles.iconView}>
-            <Icon name="help" style={styles.infoIcons} />
+            <Ionicons name="help" style={styles.infoIcons} />
           </View>
           <View style={styles.infoTextView}>
             <Text style={styles.infoText}>Help</Text>
           </View>
-          <Icon name="arrow-forward" style={styles.infoIconArrow} />
+          <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
         </View>
         <View style={styles.infoContainer}>
           <View style={styles.iconDeleteView}>
-            <Icons name="delete-outline" style={styles.deleteIcon} />
+            <Ionicons name="trash-outline" style={styles.deleteIcon} />
           </View>
           <View style={styles.infoTextView}>
             <Text style={styles.infoDeleteText}>Delete Profile</Text>
           </View>
-          <Icon name="arrow-forward" style={styles.deleteIconArrow} />
+          <Ionicons name="arrow-forward" style={styles.deleteIconArrow} />
         </View>
         <View style={styles.footerView}>
           <TouchableOpacity
             onPress={() => setisModal(true)}
             style={styles.infoContainer}>
             <View style={styles.iconView}>
-              <Icon name="log-out-outline" style={styles.infoIcons} />
+              <Ionicons name="log-out-outline" style={styles.infoIcons} />
             </View>
             <View style={styles.infoTextView}>
               <Text style={styles.infoText}>Log Out</Text>
             </View>
-            <Icon name="arrow-forward" style={styles.infoIconArrow} />
+            <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
           </TouchableOpacity>
         </View>
       </View>

@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
-import {View, TouchableOpacity} from 'react-native';
+import {TouchableOpacity, View} from 'react-native';
 import {Switch} from 'react-native-paper';
-import IcOnS from 'react-native-vector-icons/Fontisto';
+import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {COLORS} from '../../Constants/Colors';
 import Text from '../../Custom/CustomText';
@@ -23,7 +23,7 @@ const Settings = ({navigation}) => {
       <View style={styles.bottomContainer}>
         <View style={styles.bottomCardContainer}>
           <View style={styles.bottomCardperson}>
-            <IcOnS name="file-1" style={styles.bottomCardPersonIcon} />
+            <Fontisto name="file-1" style={styles.bottomCardPersonIcon} />
           </View>
           <View style={styles.bottomCardText}>
             <Text numberOfLines={1} style={styles.bottomCardText1}>

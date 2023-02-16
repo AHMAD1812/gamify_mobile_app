@@ -1,11 +1,8 @@
-import React from 'react';
-import {FlatList, Text, View} from 'react-native';
-import {Card} from 'react-native-paper';
-import createStyle from './styles';
-import {useThemeAwareObject} from '../../Theme';
-import {ScrollView} from 'react-native';
+import React, {useState} from 'react';
+import {FlatList, ScrollView, Text, TouchableOpacity, View} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
-import {TouchableOpacity} from 'react-native';
+import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
 const NotificationScreen = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
   const notificationData = [
@@ -39,6 +36,7 @@ const NotificationScreen = ({navigation}) => {
       time: '15 Feb,2021',
     },
   ];
+  const [data, setData] = useState(notificationData);
   return (
     <ScrollView style={styles.mainContainer}>
       <View style={styles.topContainer}>
@@ -46,7 +44,7 @@ const NotificationScreen = ({navigation}) => {
           <TouchableOpacity onPress={() => navigation.pop()}>
             <Feather name="chevron-left" style={styles.backIcon} />
           </TouchableOpacity>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => setData('')}>
             <Text style={styles.clearText}>Clear All</Text>
           </TouchableOpacity>
         </View>
@@ -54,7 +52,7 @@ const NotificationScreen = ({navigation}) => {
       </View>
       <FlatList
         style={styles.flatList}
-        data={notificationData}
+        data={data}
         renderItem={({item}) => {
           return (
             <View style={styles.notificationView}>

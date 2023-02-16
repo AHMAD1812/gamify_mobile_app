@@ -5,7 +5,7 @@ import {Avatar} from 'react-native-elements';
 import ImagePicker from 'react-native-image-crop-picker';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Snackbar from 'react-native-snackbar';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import * as yup from 'yup';
 import Button from '../../Custom/CustomButton';
 import Text from '../../Custom/CustomText';
@@ -199,7 +199,7 @@ const SignUp = ({navigation}) => {
                 value={values.password}
                 placeholder={'Enter Password Here'}
                 icon={
-                  <Icon
+                  <Ionicons
                     name={passwordVisible ? 'eye-off' : 'eye-outline'}
                     onPress={() => {
                       passwordVisible

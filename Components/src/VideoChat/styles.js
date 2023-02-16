@@ -28,7 +28,9 @@ const createStyle = theme => {
       color: theme.color.textWhite,
       textAlign: 'center',
       fontFamily: theme.family.medium,
-      width: wp(85),
+      width: wp(75),
+      marginRight: wp(5),
+      alignSelf: 'center',
     },
     messageView: {
       width: wp(90),

@@ -1,6 +1,6 @@
 import React, {useState, useRef, useEffect} from 'react';
 import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import Modal from 'react-native-modal';
 import Text from '../../Custom/CustomText';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
@@ -198,7 +198,7 @@ const Videoplayer = ({navigation, route}) => {
       <View style={styles.infoBackView}>
         <View style={styles.infoDataContainer}>
           <View style={styles.infoView}>
-            <Icon name="person-outline" style={styles.personIcon} />
+            <Ionicons name="person-outline" style={styles.personIcon} />
             <Text numberOfLines={1} style={styles.instructorName}>
               By James Morris
             </Text>
@@ -217,7 +217,7 @@ const Videoplayer = ({navigation, route}) => {
                 disabled={!LFC}
                 onPress={() => setLFC(!LFC)}
                 style={styles.iconView}>
-                <Icon name="folder" style={styles.icons} />
+                <Ionicons name="folder" style={styles.icons} />
                 <Text style={styles.iconText}>Intro</Text>
               </TouchableOpacity>
             </View>
@@ -225,7 +225,7 @@ const Videoplayer = ({navigation, route}) => {
               disabled={LFC}
               onPress={() => setLFC(!LFC)}
               style={styles.iconView}>
-              <Icon name="file-tray" style={styles.icons} />
+              <Ionicons name="file-tray" style={styles.icons} />
               <Text style={styles.iconText}>Files</Text>
             </TouchableOpacity>
             <TouchableOpacity
@@ -233,7 +233,7 @@ const Videoplayer = ({navigation, route}) => {
                 navigation.navigate('Chat', {username: 'James Morris'})
               }
               style={styles.iconView}>
-              <Icon name="paper-plane" style={styles.icons} />
+              <Ionicons name="paper-plane" style={styles.icons} />
 
               <Text style={styles.iconText}>Chat</Text>
             </TouchableOpacity>

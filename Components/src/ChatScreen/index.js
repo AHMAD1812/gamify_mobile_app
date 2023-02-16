@@ -57,7 +57,6 @@ const Chat = ({navigation, route}) => {
       let temp = await sinChat({url, method, body: data, token}).unwrap();
       if (temp.status == 200) {
         let arr = [];
-        console.log('data::::::', temp?.data?.message?.data);
         temp?.data?.message?.data.length > 0 &&
           temp?.data?.message?.data.map(item => {
             let data = {};
@@ -122,7 +121,6 @@ const Chat = ({navigation, route}) => {
   };
 
   const onSend = async message => {
-    console.log('message', message[0].text);
     let url = 'add_message';
     let method = 'POST';
     let token = reducerData;

@@ -1,17 +1,14 @@
-import React from 'react';
-import {FlatList, Image, TouchableOpacity, View} from 'react-native';
-import Text from '../../Custom/CustomText';
-import {useThemeAwareObject} from '../../Theme';
-import Ionicons from 'react-native-vector-icons/Ionicons';
-import createStyle from './styles';
-import {usePostMutation} from '../../Services';
-import {useSelector} from 'react-redux';
-import {useEffect} from 'react';
-import Snackbar from 'react-native-snackbar';
 import moment from 'moment/moment';
-import {useState} from 'react';
-import {baseUrl} from '../../Constants';
+import React, {useEffect, useState} from 'react';
+import {FlatList, TouchableOpacity, View} from 'react-native';
+import Snackbar from 'react-native-snackbar';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import {useSelector} from 'react-redux';
 import Message from '../../Custom/CustomMessage';
+import Text from '../../Custom/CustomText';
+import {usePostMutation} from '../../Services';
+import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
 const VideoChat = ({navigation}) => {
   const reducerToken = useSelector(state => state.reducer.token);
   const user = useSelector(state => state.reducer.user);

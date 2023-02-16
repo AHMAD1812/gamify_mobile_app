@@ -99,6 +99,7 @@ const createStyle = theme => {
       flexDirection: 'row',
       justifyContent: 'space-between',
       height: hp(7),
+      marginBottom: wp(1),
     },
     resetButton: {
       width: wp(40),
@@ -112,13 +113,14 @@ const createStyle = theme => {
       width: wp(40),
       borderRadius: theme.radius.radius2,
       justifyContent: 'center',
-      borderWidth: 1,
       backgroundColor: theme.color.textBlue,
+      borderColor: theme.color.textBlue,
+      borderWidth: 1,
     },
     resetText: {
       textAlign: 'center',
-      fontSize: theme.size.medium,
-      fontFamily: theme.family.medium,
+      fontSize: theme.size.small,
+      fontFamily: theme.family.regular,
       color: theme.color.textBlue,
     },
     nextText: {

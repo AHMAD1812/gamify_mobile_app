@@ -134,26 +134,26 @@ const createStyle = theme => {
 
     block: {
       height: hp(6),
-      width: wp(40),
-      backgroundColor: theme.color.textBlue,
+      width: wp(35),
+      backgroundColor: theme.color.primaryColor,
       borderRadius: theme.radius.radius2,
       justifyContent: 'center',
+      elevation: 3,
       alignSelf: 'center',
       marginBottom: wp(2),
     },
     modalTextheading: {
       color: theme.color.textBlue,
-      fontSize: theme.size.large,
-      textAlign: 'center',
-      fontFamily: theme.family.bold,
-    },
-    modalText: {
-      marginTop: wp(2),
-      marginHorizontal: wp(2),
-      color: theme.color.textBlue,
       fontSize: theme.size.medium,
       textAlign: 'center',
-      fontFamily: theme.family.regular,
+      fontFamily: theme.family.semiBold,
+    },
+    modalText: {
+      color: theme.color.textBlue,
+      fontSize: theme.size.small,
+      textAlign: 'center',
+      marginTop: wp(2),
+      fontFamily: theme.family.medium,
     },
     buttonTxt: {
       fontSize: theme.size.medium,

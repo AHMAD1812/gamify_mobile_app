@@ -1,27 +1,27 @@
-import React, {useState} from 'react';
-import {Image, ScrollView, View, ActivityIndicator} from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
-import Button from '../../Custom/CustomButton';
-import TextInput from '../../Custom/CustomTextInput';
-import Text from '../../Custom/CustomText';
-import {useThemeAwareObject} from '../../Theme';
-import {useSelector, useDispatch} from 'react-redux';
-import createStyle from './styles';
-import {setUser} from '../../Store/Reducer';
 import {Formik} from 'formik';
+import React, {useState} from 'react';
+import {Image, ScrollView, View} from 'react-native';
 import Snackbar from 'react-native-snackbar';
+import Icon from 'react-native-vector-icons/Ionicons';
+import {useDispatch, useSelector} from 'react-redux';
 import * as yup from 'yup';
+import Button from '../../Custom/CustomButton';
+import Text from '../../Custom/CustomText';
+import TextInput from '../../Custom/CustomTextInput';
 import {usePostMutation} from '../../Services';
+import {setUser} from '../../Store/Reducer';
+import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
 
 const changePasswordValidationSchema = yup.object().shape({
   currentPassword: yup
     .string()
     .min(8, ({min}) => `Password must be at least ${min} character`)
-    .required('Password is required'),
+    .required('Current Password Required'),
   newPassword: yup
     .string()
     .min(8, ({min}) => `Password must be at least ${min} character`)
-    .required('Password is required')
+    .required('New Password is required')
     .matches(
       /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
       'Must Contain 8 Characters, One Uppercase, One Lowercase, One Number and One Special Case Character',
@@ -29,7 +29,7 @@ const changePasswordValidationSchema = yup.object().shape({
   confirmPassword: yup
     .string()
     .min(8, ({min}) => `Password must be at least ${min} character`)
-    .required('Password is required')
+    .required('Confirm Password is required')
     .oneOf([yup.ref('newPassword')], 'Passwords does not match'),
 });
 
@@ -41,12 +41,9 @@ const ChangePassword = ({navigation, route}) => {
   const dispatch = useDispatch();
   const styles = useThemeAwareObject(createStyle);
   const reducerToken = useSelector(state => state.reducer.token);
-  // console.log('Token', reducerToken);
   const user = useSelector(state => state.reducer.user);
-  console.log('User', user);
 
   const handleData = async values => {
-    console.log('Values', values);
     let url = 'reset_password';
     let method = 'POST';
     let token = reducerToken;
@@ -147,7 +144,7 @@ const ChangePassword = ({navigation, route}) => {
                   />
                 }
               />
-              {errors.password && touched.newPassword && (
+              {errors.newPassword && touched.newPassword && (
                 <Text style={styles.errors}>{errors.newPassword}</Text>
               )}
               <TextInput

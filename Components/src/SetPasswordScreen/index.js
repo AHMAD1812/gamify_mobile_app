@@ -1,14 +1,14 @@
+import {Formik} from 'formik';
 import React, {useState} from 'react';
-import {Image, ScrollView, View, ActivityIndicator} from 'react-native';
-import Icon from 'react-native-vector-icons/Ionicons';
+import {Image, ScrollView, View} from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import * as yup from 'yup';
 import Button from '../../Custom/CustomButton';
-import TextInput from '../../Custom/CustomTextInput';
 import Text from '../../Custom/CustomText';
+import TextInput from '../../Custom/CustomTextInput';
 import {usePostMutation} from '../../Services';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
-import {Formik} from 'formik';
-import * as yup from 'yup';
 
 const loginValidationSchema = yup.object().shape({
   password: yup
@@ -95,7 +95,7 @@ const SetNewPassword = ({navigation, route}) => {
                 secureTextEntry={isPasswordSecure2}
                 placeholder={'Enter new password'}
                 icon={
-                  <Icon
+                  <Ionicons
                     name={isPasswordSecure2 ? 'eye-off' : 'eye-outline'}
                     onPress={() => {
                       isPasswordSecure2
@@ -118,7 +118,7 @@ const SetNewPassword = ({navigation, route}) => {
                 secureTextEntry={isPasswordSecure3}
                 placeholder={'Enter confirm password'}
                 icon={
-                  <Icon
+                  <Ionicons
                     name={isPasswordSecure3 ? 'eye-off' : 'eye-outline'}
                     onPress={() => {
                       isPasswordSecure3

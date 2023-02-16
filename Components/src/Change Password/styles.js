@@ -50,7 +50,6 @@ const createStyle = theme => {
     },
     errors: {
       color: theme.color.textRed,
-      fontSize: theme.size.small,
       marginTop: wp(1),
     },
     snackbarColor: theme.color.textRed,

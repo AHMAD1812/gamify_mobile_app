@@ -1,27 +1,21 @@
-import {Formik} from 'formik';
-import React, {useEffect, useState} from 'react';
-import {
-  ScrollView,
-  TouchableOpacity,
-  View,
-  ActivityIndicator,
-  Image,
-} from 'react-native';
-import {usePostMutation} from '../../Services';
-import Icon from 'react-native-vector-icons/Ionicons';
-import * as yup from 'yup';
-import Button from '../../Custom/CustomButton';
-import Text from '../../Custom/CustomText';
-import TextInput from '../../Custom/CustomTextInput';
-import Snackbar from 'react-native-snackbar';
-import {setToken, setUser} from '../../Store/Reducer';
-import {useDispatch} from 'react-redux';
-import {useThemeAwareObject} from '../../Theme';
-import createStyle from './styles';
 import {
   GoogleSignin,
   statusCodes,
 } from '@react-native-google-signin/google-signin';
+import {Formik} from 'formik';
+import React, {useState} from 'react';
+import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
+import Snackbar from 'react-native-snackbar';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import {useDispatch} from 'react-redux';
+import * as yup from 'yup';
+import Button from '../../Custom/CustomButton';
+import Text from '../../Custom/CustomText';
+import TextInput from '../../Custom/CustomTextInput';
+import {usePostMutation} from '../../Services';
+import {setToken, setUser} from '../../Store/Reducer';
+import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
 
 const loginValidationSchema = yup.object().shape({
   email: yup
@@ -36,9 +30,9 @@ const loginValidationSchema = yup.object().shape({
 const SignIn = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
   const [PostApi, responseInfo] = usePostMutation();
+  const [socialLogin, socialLoginResponse] = usePostMutation();
   const dispatch = useDispatch();
   const [isPasswordSecure, setIsPasswordSecure] = useState(true);
-  // console.log('ResponseInfo::', responseInfo);
   const [user, getUser] = useState({});
   const handleData = async data => {
     let url = 'login';
@@ -83,7 +77,7 @@ const SignIn = ({navigation}) => {
       const userInfo = await GoogleSignin.signIn();
       googleLogin(userInfo);
 
-      console.log('userInfo... ', userInfo);
+      console.log('userInfo... ', userInfo.user.id);
     } catch (error) {
       console.log('error', error);
       if (error.code === statusCodes.SIGN_IN_CANCELLED) {
@@ -106,7 +100,35 @@ const SignIn = ({navigation}) => {
     }
   };
 
-  const googleLogin = async () => {};
+  const googleLogin = async userInfo => {
+    let url = 'social_login';
+    let method = 'POST';
+    let data = {google_id: userInfo.user.id, avatar: userInfo.user.photo};
+    try {
+      let Temp = await socialLogin({
+        url,
+        method,
+        body: data,
+      }).unwrap();
+      if (Temp.status == 200) {
+        console.log('API Hit', Temp);
+      } else {
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
+      }
+    } catch (e) {
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
+    }
+  };
 
   const signOut = async () => {
     try {
@@ -168,7 +190,7 @@ const SignIn = ({navigation}) => {
                 style={styles.inputsContainer}
                 placeholder={'Enter Password Here'}
                 icon={
-                  <Icon
+                  <Ionicons
                     name={isPasswordSecure ? 'eye-off' : 'eye-outline'}
                     onPress={() => {
                       isPasswordSecure

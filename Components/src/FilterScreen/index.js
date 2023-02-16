@@ -4,9 +4,8 @@ import React, {useState} from 'react';
 import {TouchableOpacity, View} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Text from '../../Custom/CustomText';
-import createStyle from './styles';
-// import {styles} from './styles';
 import {useThemeAwareObject} from '../../Theme';
+import createStyle from './styles';
 const FilterScreen = ({navigation}) => {
   const [isSelected, setSelection] = useState(false);
   const [Range, SetRange] = useState('0min');
@@ -91,9 +90,7 @@ const FilterScreen = ({navigation}) => {
         <TouchableOpacity style={styles.resetButton}>
           <Text style={styles.resetText}>Reset</Text>
         </TouchableOpacity>
-        <TouchableOpacity
-          // onPress={() => navigation.navigate('Notification')}
-          style={styles.nextButton}>
+        <TouchableOpacity style={styles.nextButton}>
           <Text style={styles.nextText}>Next</Text>
         </TouchableOpacity>
       </View>

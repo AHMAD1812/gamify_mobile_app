@@ -10,7 +10,7 @@ const createStyle = theme => {
       flex: 1,
     },
     topContainer: {
-      height: hp(13),
+      height: hp(12),
       borderBottomStartRadius: theme.radius.radius3,
       borderBottomEndRadius: theme.radius.radius3,
       backgroundColor: theme.color.primaryColor,
@@ -38,7 +38,6 @@ const createStyle = theme => {
       fontFamily: theme.family.semiBold,
       fontSize: theme.size.medium,
       alignSelf: 'center',
-      marginTop: wp(3),
     },
     flatList: {
       marginTop: wp(4),
