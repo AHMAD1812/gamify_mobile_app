@@ -3,6 +3,7 @@ import {TouchableOpacity, View} from 'react-native';
 import {Switch} from 'react-native-paper';
 import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import ProfilCard from '../../Custom/CustomProfileCard';
 import {COLORS} from '../../Constants/Colors';
 import Text from '../../Custom/CustomText';
 import {useThemeAwareObject} from '../../Theme';
@@ -21,56 +22,62 @@ const Settings = ({navigation}) => {
         <Text style={styles.topHeading}>Settings</Text>
       </View>
       <View style={styles.bottomContainer}>
-        <View style={styles.bottomCardContainer}>
-          <View style={styles.bottomCardperson}>
-            <Fontisto name="file-1" style={styles.bottomCardPersonIcon} />
-          </View>
-          <View style={styles.bottomCardText}>
-            <Text numberOfLines={1} style={styles.bottomCardText1}>
-              Pages
-            </Text>
-          </View>
-        </View>
-        <View style={styles.bottomCardContainer}>
-          <View style={styles.bottomCardperson}>
+        <ProfilCard
+          mainContainer={styles.bottomCardContainer}
+          icon={
+            <Ionicons
+              name="document-text-outline"
+              style={styles.bottomCardPersonIcon}
+            />
+          }
+          iconView={styles.bottomCardperson}
+          name={'Pages'}
+        />
+
+        <ProfilCard
+          onPress={() => setSwitchOn(!switchOn)}
+          mainContainer={styles.bottomCardContainer}
+          icon={
             <Ionicons
               name="notifications-outline"
               style={styles.bottomCardPersonIcon}
             />
-          </View>
-          <View style={styles.bottomCardTextToggle}>
-            <Text numberOfLines={1} style={styles.bottomCardText1}>
-              Course Notification
-            </Text>
-          </View>
-          <Switch
-            value={switchOn}
-            trackColor={{true: COLORS.Dark_Blue, false: COLORS.graycolor}}
-            onValueChange={() => {
-              setSwitchOn(!switchOn);
-            }}
-          />
-        </View>
-        <View style={styles.bottomCardContainer}>
-          <View style={styles.bottomCardperson}>
+          }
+          iconView={styles.bottomCardperson}
+          name={'Course Notification'}
+          rightIcon={
+            <Switch
+              style={styles.rightIcon}
+              value={switchOn}
+              textView={styles.textView}
+              trackColor={{true: COLORS.Dark_Blue, false: COLORS.graycolor}}
+              onValueChange={() => {
+                setSwitchOn(!switchOn);
+              }}
+            />
+          }
+        />
+        <ProfilCard
+          onPress={() => setSwitchon(!switchon)}
+          mainContainer={styles.bottomCardContainer}
+          icon={
             <Ionicons
               name="md-videocam-outline"
               style={styles.bottomCardPersonIcon}
             />
-          </View>
-          <View style={styles.bottomCardTextToggle}>
-            <Text numberOfLines={1} style={styles.bottomCardText1}>
-              Video Notification
-            </Text>
-          </View>
-          <Switch
-            value={switchon}
-            trackColor={{true: COLORS.Dark_Blue, false: COLORS.graycolor}}
-            onValueChange={() => {
-              setSwitchon(!switchon);
-            }}
-          />
-        </View>
+          }
+          iconView={styles.bottomCardperson}
+          name={'Video Notification'}
+          rightIcon={
+            <Switch
+              value={switchon}
+              trackColor={{true: COLORS.Dark_Blue, false: COLORS.graycolor}}
+              onValueChange={() => {
+                setSwitchon(!switchon);
+              }}
+            />
+          }
+        />
       </View>
     </View>
   );

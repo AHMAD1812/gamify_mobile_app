@@ -104,12 +104,7 @@ const createStyle = theme => {
       width: wp(90),
       alignSelf: 'center',
     },
-    infoContainer: {
-      height: hp(8),
-      flexDirection: 'row',
-      backgroundColor: theme.color.backgroundColor,
-      elevation: 2,
-      borderRadius: theme.radius.radius2,
+    mainView: {
       marginTop: hp(2),
     },
     iconView: {

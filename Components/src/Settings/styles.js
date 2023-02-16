@@ -40,14 +40,16 @@ const createStyle = theme => {
       backgroundColor: theme.color.backgroundColor,
     },
     bottomCardContainer: {
-      flexDirection: 'row',
-      height: hp(8),
-      alignItems: 'center',
-      marginTop: hp(1),
-      backgroundColor: theme.color.backgroundColor,
-      shadowColor: theme.color.textBlack,
-      elevation: 3,
-      borderRadius: theme.radius.radius2,
+      marginTop: hp(2),
+    },
+    textView: {
+      width: wp(55),
+      backgroundColor: 'red',
+      height: hp(10),
+    },
+    rightIcon: {
+      // marginRight: wp(),
+      // backgroundColor: 'red',
     },
     bottomCardperson: {
       height: hp(6),

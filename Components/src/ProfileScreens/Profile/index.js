@@ -7,6 +7,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useDispatch, useSelector} from 'react-redux';
 import {baseUrl} from '../../../Constants';
 import Text from '../../../Custom/CustomText';
+import ProfilCard from '../../../Custom/CustomProfileCard';
 import {usePostMutation} from '../../../Services';
 import {emptyToken} from '../../../Store/Reducer';
 import {useThemeAwareObject} from '../../../Theme';
@@ -99,67 +100,69 @@ const Profile = ({navigation}) => {
         </View>
       </View>
       <View style={styles.InfoView}>
-        <View style={styles.infoContainer}>
-          <View style={styles.iconView}>
-            <Ionicons name="person-outline" style={styles.infoIcons} />
-          </View>
-          <TouchableOpacity
-            onPress={() => navigation.navigate('Settings')}
-            style={styles.infoTextView}>
-            <Text style={styles.infoText}>Settings</Text>
-          </TouchableOpacity>
-          <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
-        </View>
-        <View style={styles.infoContainer}>
-          <View style={styles.iconView}>
-            <Ionicons name="stats-chart-outline" style={styles.infoIcons} />
-          </View>
-          <View style={styles.infoTextView}>
-            <Text style={styles.infoText}>Statistics</Text>
-          </View>
-          <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
-        </View>
-        <View style={styles.infoContainer}>
-          <View style={styles.iconView}>
-            <Ionicons name="lock-closed-outline" style={styles.infoIcons} />
-          </View>
-          <TouchableOpacity
-            onPress={() => navigation.navigate('ChangePassword')}
-            style={styles.infoTextView}>
-            <Text style={styles.infoText}>Change Password</Text>
-          </TouchableOpacity>
-          <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
-        </View>
-        <View style={styles.infoContainer}>
-          <View style={styles.iconView}>
-            <Ionicons name="help" style={styles.infoIcons} />
-          </View>
-          <View style={styles.infoTextView}>
-            <Text style={styles.infoText}>Help</Text>
-          </View>
-          <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
-        </View>
-        <View style={styles.infoContainer}>
-          <View style={styles.iconDeleteView}>
-            <Ionicons name="trash-outline" style={styles.deleteIcon} />
-          </View>
-          <View style={styles.infoTextView}>
-            <Text style={styles.infoDeleteText}>Delete Profile</Text>
-          </View>
-          <Ionicons name="arrow-forward" style={styles.deleteIconArrow} />
-        </View>
-        <View style={styles.footerView}>
-          <TouchableOpacity
-            onPress={() => setisModal(true)}
-            style={styles.infoContainer}>
-            <View style={styles.iconView}>
-              <Ionicons name="log-out-outline" style={styles.infoIcons} />
-            </View>
-            <View style={styles.infoTextView}>
-              <Text style={styles.infoText}>Log Out</Text>
-            </View>
+        <ProfilCard
+          mainContainer={styles.mainView}
+          onPress={() => navigation.navigate('Settings')}
+          iconView={styles.iconView}
+          icon={<Ionicons name="person-outline" style={styles.infoIcons} />}
+          name={'Settings'}
+          rightIcon={
             <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
-          </TouchableOpacity>
+          }
+        />
+        <ProfilCard
+          mainContainer={styles.mainView}
+          iconView={styles.iconView}
+          icon={
+            <Ionicons name="stats-chart-outline" style={styles.infoIcons} />
+          }
+          name={'Statistics'}
+          rightIcon={
+            <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
+          }
+        />
+        <ProfilCard
+          mainContainer={styles.mainView}
+          iconView={styles.iconView}
+          onPress={() => navigation.navigate('ChangePassword')}
+          icon={
+            <Ionicons name="lock-closed-outline" style={styles.infoIcons} />
+          }
+          name={'Change Password'}
+          rightIcon={
+            <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
+          }
+        />
+        <ProfilCard
+          mainContainer={styles.mainView}
+          iconView={styles.iconView}
+          icon={<Ionicons name="help" style={styles.infoIcons} />}
+          name={'Help'}
+          rightIcon={
+            <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
+          }
+        />
+        <ProfilCard
+          mainContainer={styles.mainView}
+          viewName={styles.infoDeleteText}
+          iconView={styles.iconDeleteView}
+          icon={<Ionicons name="trash-outline" style={styles.deleteIcon} />}
+          name={'Help'}
+          rightIcon={
+            <Ionicons name="arrow-forward" style={styles.deleteIconArrow} />
+          }
+        />
+        <View style={styles.footerView}>
+          <ProfilCard
+            mainContainer={styles.mainView}
+            onPress={() => setisModal(true)}
+            iconView={styles.iconView}
+            icon={<Ionicons name="person-outline" style={styles.infoIcons} />}
+            name={'Log Out'}
+            rightIcon={
+              <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
+            }
+          />
         </View>
       </View>
       <Modal onBackButtonPress={handleModal} isVisible={isModal}>
