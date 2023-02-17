@@ -1,6 +1,5 @@
 import {View, StyleSheet, TouchableOpacity, TextInput} from 'react-native';
-import EvilIcons from 'react-native-vector-icons/EvilIcons';
-import Octicons from 'react-native-vector-icons/Octicons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import Text from './CustomText';
 import {
   widthPercentageToDP as wp,
@@ -17,14 +16,20 @@ const customHeader = props => {
         {props?.leftIcon && (
           <View style={styles.cartView}>
             <TouchableOpacity>
-              <EvilIcons name="heart" style={[styles.cartIcon, props.style]} />
+              <Ionicons
+                name="heart-outline"
+                style={[styles.cartIcon, props.style]}
+              />
             </TouchableOpacity>
           </View>
         )}
         {props?.rightIcon && (
           <View style={styles.cartView}>
             <TouchableOpacity onPress={props?.onBellPress}>
-              <EvilIcons name="bell" style={[styles.cartIcon, props.style]} />
+              <Ionicons
+                name="notifications-outline"
+                style={[styles.cartIcon, props.style]}
+              />
             </TouchableOpacity>
           </View>
         )}
@@ -32,7 +37,7 @@ const customHeader = props => {
       {props?.subText}
       {props?.searchBar && (
         <View style={styles.searchbar}>
-          <Octicons
+          <Ionicons
             // onPress={() => navigation.navigate('SearchFile')}
             name="search"
             style={styles.searchIcon}
@@ -50,7 +55,7 @@ const customHeader = props => {
             onPress={props?.onFilterPress}
             // onPress={() => navigation.navigate('FilterScreen')}
           >
-            <Octicons name="filter" style={styles.filterIcon} />
+            <Ionicons name="ios-filter" style={styles.filterIcon} />
           </TouchableOpacity>
         </View>
       )}

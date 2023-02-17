@@ -4,7 +4,6 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import Modal from 'react-native-modal';
 import Text from '../../Custom/CustomText';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import Feather from 'react-native-vector-icons/Feather';
 import Video from 'react-native-video';
 import MediaControls, {PLAYER_STATES} from 'react-native-media-controls';
 import {COLORS} from '../../Constants/Colors';
@@ -159,7 +158,7 @@ const Videoplayer = ({navigation, route}) => {
             setLandScape(false);
           }}
           style={styles.backIconView}>
-          <Feather name="arrow-left" style={styles.backicon} />
+          <Ionicons name="ios-chevron-back" style={styles.backicon} />
         </TouchableOpacity>
       )}
       {fullScreen && (
@@ -186,7 +185,7 @@ const Videoplayer = ({navigation, route}) => {
                       <Text style={styles.optionText}>{item.opt}</Text>
                     </View>
                     <View style={styles.checkView}>
-                      <Feather name="check" style={styles.checkIcon} />
+                      <Ionicons name="md-checkmark" style={styles.checkIcon} />
                     </View>
                   </TouchableOpacity>
                 );
@@ -280,7 +279,10 @@ const Videoplayer = ({navigation, route}) => {
                     <Text style={styles.pdfHeading}>{item.heading} </Text>
                     <Text style={styles.writerName}>{item.name}</Text>
                   </View>
-                  <Feather name="more-horizontal" style={styles.more} />
+                  <Ionicons
+                    name="ios-ellipsis-horizontal"
+                    style={styles.more}
+                  />
                 </TouchableOpacity>
               );
             }}

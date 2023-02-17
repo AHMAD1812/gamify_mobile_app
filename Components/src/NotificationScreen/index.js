@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {FlatList, ScrollView, Text, TouchableOpacity, View} from 'react-native';
-import Feather from 'react-native-vector-icons/Feather';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
 const NotificationScreen = ({navigation}) => {
@@ -42,7 +42,7 @@ const NotificationScreen = ({navigation}) => {
       <View style={styles.topContainer}>
         <View style={styles.iconView}>
           <TouchableOpacity onPress={() => navigation.pop()}>
-            <Feather name="chevron-left" style={styles.backIcon} />
+            <Ionicons name="ios-chevron-back" style={styles.backIcon} />
           </TouchableOpacity>
           <TouchableOpacity onPress={() => setData('')}>
             <Text style={styles.clearText}>Clear All</Text>
@@ -70,11 +70,11 @@ const NotificationScreen = ({navigation}) => {
                   </Text>
                 </TouchableOpacity>
                 <TouchableOpacity>
-                  <Feather name="x" style={styles.cross} />
+                  <Ionicons name="ios-close-outline" style={styles.cross} />
                 </TouchableOpacity>
               </View>
               <View style={styles.time}>
-                <Feather name="clock" style={styles.clock} />
+                <Ionicons name="ios-time-outline" style={styles.clock} />
                 <Text style={styles.timeText}>{item.time}</Text>
               </View>
             </View>

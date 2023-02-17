@@ -1,6 +1,6 @@
 import React from 'react';
 import {ScrollView, Text, TouchableOpacity, View} from 'react-native';
-import Feather from 'react-native-vector-icons/Feather';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
 const NotificationDetail = ({navigation, route}) => {
@@ -9,7 +9,7 @@ const NotificationDetail = ({navigation, route}) => {
     <ScrollView style={styles.mainContainer}>
       <View style={styles.topContainer}>
         <TouchableOpacity onPress={() => navigation.pop()}>
-          <Feather name="chevron-left" style={styles.backIcon} />
+          <Ionicons name="ios-chevron-back" style={styles.backIcon} />
         </TouchableOpacity>
         <Text style={styles.heading}>Notification Details</Text>
       </View>
@@ -21,7 +21,7 @@ const NotificationDetail = ({navigation, route}) => {
           </View>
         </View>
         <View style={styles.time}>
-          <Feather name="clock" style={styles.clock} />
+          <Ionicons name="ios-time-outline" style={styles.clock} />
           <Text style={styles.timeText}>{route.params.time}</Text>
         </View>
       </View>

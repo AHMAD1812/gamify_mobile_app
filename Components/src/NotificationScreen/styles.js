@@ -67,7 +67,7 @@ const createStyle = theme => {
       fontSize: theme.size.small,
     },
     cross: {
-      fontSize: theme.size.medium,
+      fontSize: theme.size.large,
       marginLeft: wp(2),
     },
     time: {
@@ -77,7 +77,7 @@ const createStyle = theme => {
     },
     clock: {
       marginRight: wp(1),
-      fontSize: theme.size.xSmall,
+      fontSize: theme.size.small,
       color: theme.color.textBlue,
     },
     timeText: {

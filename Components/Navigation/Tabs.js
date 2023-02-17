@@ -1,5 +1,5 @@
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import Icon from 'react-native-vector-icons/Ionicons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import MainScreen from '../src/MainScreen/index';
 import VideoChat from '../src/VideoChat/index';
 import MyCourseScreen from '../src/MyCourses';
@@ -19,7 +19,7 @@ const Tabs = () => {
           tabBarLabel: 'Home',
           headerShown: false,
           tabBarIcon: ({color, size}) => (
-            <Icon name="home-outline" color={color} size={size} />
+            <Ionicons name="home-outline" color={color} size={size} />
           ),
         }}
         name="MainScreen"
@@ -31,7 +31,7 @@ const Tabs = () => {
           tabBarLabel: 'MyCourses',
           headerShown: false,
           tabBarIcon: ({color, size}) => (
-            <Icon name="analytics-outline" color={color} size={size} />
+            <Ionicons name="analytics-outline" color={color} size={size} />
           ),
         }}
         name="MyCourses"
@@ -43,7 +43,7 @@ const Tabs = () => {
           title: 'Chat',
           headerShown: false,
           tabBarIcon: ({color, size}) => (
-            <Icon name="chatbox-outline" color={color} size={size} />
+            <Ionicons name="chatbox-outline" color={color} size={size} />
           ),
         }}
         name="VideoChat"
@@ -55,7 +55,7 @@ const Tabs = () => {
           tabBarLabel: 'profile',
           headerShown: false,
           tabBarIcon: ({color, size}) => (
-            <Icon name="person-outline" color={color} size={size} />
+            <Ionicons name="person-outline" color={color} size={size} />
           ),
         }}
         name="Profile"

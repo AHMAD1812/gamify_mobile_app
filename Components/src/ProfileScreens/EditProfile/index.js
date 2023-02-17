@@ -6,8 +6,6 @@ import {Avatar} from 'react-native-elements';
 import ImagePicker from 'react-native-image-crop-picker';
 import {heightPercentageToDP as hp} from 'react-native-responsive-screen';
 import Snackbar from 'react-native-snackbar';
-import Feather from 'react-native-vector-icons/Feather';
-import Fontisto from 'react-native-vector-icons/Fontisto';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useDispatch, useSelector} from 'react-redux';
 import * as yup from 'yup';
@@ -140,7 +138,7 @@ const EditProfile = ({navigation}) => {
           style={styles.mainContainer}>
           <View style={styles.topContainer}>
             <TouchableOpacity onPress={() => navigation.pop()}>
-              <Ionicons name="arrow-back-outline" style={styles.backArrow} />
+              <Ionicons name="ios-chevron-back" style={styles.backArrow} />
             </TouchableOpacity>
             <Text style={styles.topHeading}>Edit Profile</Text>
           </View>
@@ -183,14 +181,17 @@ const EditProfile = ({navigation}) => {
                   onPress={() => {
                     setEditable(true);
                   }}>
-                  <Feather name="edit-3" style={styles.bottomCardIcon} />
+                  <Ionicons
+                    name="md-create-outline"
+                    style={styles.bottomCardIcon}
+                  />
                 </TouchableOpacity>
               ) : (
                 <TouchableOpacity
                   onPress={() => {
                     setEditable(false);
                   }}>
-                  <Feather name="x" style={styles.crossIcon} />
+                  <Ionicons name="md-close" style={styles.crossIcon} />
                 </TouchableOpacity>
               )}
             </View>
@@ -224,7 +225,10 @@ const EditProfile = ({navigation}) => {
             )}
             <View style={styles.bottomCardContainer}>
               <View style={styles.bottomCardperson}>
-                <Fontisto name="email" style={styles.bottomCardPersonIcon} />
+                <Ionicons
+                  name="ios-mail-outline"
+                  style={styles.bottomCardPersonIcon}
+                />
               </View>
               <TextInput
                 editable={false}
@@ -242,7 +246,10 @@ const EditProfile = ({navigation}) => {
             )}
             <View style={styles.bottomCardContainer}>
               <View style={styles.bottomCardperson}>
-                <Feather name="lock" style={styles.bottomCardPersonIcon} />
+                <Ionicons
+                  name="md-lock-closed-outline"
+                  style={styles.bottomCardPersonIcon}
+                />
               </View>
               <TextInput
                 editable={false}
@@ -259,7 +266,10 @@ const EditProfile = ({navigation}) => {
             )}
             <View style={styles.bottomCardContainer}>
               <View style={styles.bottomCardperson}>
-                <Feather name="users" style={styles.bottomCardPersonIcon} />
+                <Ionicons
+                  name="ios-people-outline"
+                  style={styles.bottomCardPersonIcon}
+                />
               </View>
               {!editable ? (
                 <TextInput
@@ -298,7 +308,10 @@ const EditProfile = ({navigation}) => {
             </View>
             <View style={styles.bioView}>
               <View style={styles.bottomCardperson}>
-                <Feather name="clipboard" style={styles.bottomCardPersonIcon} />
+                <Ionicons
+                  name="md-reader-outline"
+                  style={styles.bottomCardPersonIcon}
+                />
               </View>
               {editable ? (
                 <TextInput

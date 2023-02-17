@@ -6,8 +6,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import Feather from 'react-native-vector-icons/Feather';
-import AntDesign from 'react-native-vector-icons/AntDesign';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useSelector} from 'react-redux';
 import Text from '../../Custom/CustomText';
 import {useThemeAwareObject} from '../../Theme';
@@ -72,7 +71,7 @@ const LeaderBoard = ({navigation}) => {
     <ScrollView style={styles.mainContainer}>
       <View style={styles.headerView}>
         <TouchableOpacity onPress={() => navigation.pop()}>
-          <Feather name="chevron-left" style={styles.cross} />
+          <Ionicons name="ios-chevron-back" style={styles.cross} />
         </TouchableOpacity>
         <View style={styles.topLeadersView}>
           <View style={styles.secondTopperView}>
@@ -88,7 +87,7 @@ const LeaderBoard = ({navigation}) => {
               </Text>
             </View>
             <View style={styles.pointView}>
-              <Feather name="star" style={styles.pointText} />
+              <Ionicons name="md-star-outline" style={styles.pointText} />
               <Text style={styles.pointText}>2406</Text>
             </View>
           </View>
@@ -105,7 +104,7 @@ const LeaderBoard = ({navigation}) => {
               </Text>
             </View>
             <View style={styles.pointView}>
-              <Feather name="star" style={styles.pointText} />
+              <Ionicons name="md-star-outline" style={styles.pointText} />
               <Text style={styles.pointText}>2406</Text>
             </View>
           </View>
@@ -122,7 +121,7 @@ const LeaderBoard = ({navigation}) => {
               </Text>
             </View>
             <View style={styles.pointView}>
-              <Feather name="star" style={styles.pointText} />
+              <Ionicons name="md-star-outline" style={styles.pointText} />
               <Text style={styles.pointText}>2406</Text>
             </View>
           </View>
@@ -145,7 +144,7 @@ const LeaderBoard = ({navigation}) => {
                   {item.strength}
                 </Text>
               </View>
-              <AntDesign name="star" style={styles.ratings} />
+              <Ionicons name="md-star" style={styles.ratings} />
               <Text style={styles.ratingText}> {item.review}</Text>
             </View>
           );

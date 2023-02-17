@@ -7,8 +7,7 @@ import {
   View,
 } from 'react-native';
 import {DonutChart} from 'react-native-circular-chart';
-import Feather from 'react-native-vector-icons/Feather';
-import MateriallIcons from 'react-native-vector-icons/MaterialIcons';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useSelector} from 'react-redux';
 import {baseUrl} from '../../Constants';
 import Text from '../../Custom/CustomText';
@@ -33,10 +32,10 @@ const Points = ({navigation}) => {
     <ScrollView style={styles.mainContainer}>
       <View style={styles.headerView}>
         <TouchableOpacity onPress={() => navigation.pop()}>
-          <Feather name="x" style={styles.cross} />
+          <Ionicons name="md-close" style={styles.cross} />
         </TouchableOpacity>
         <TouchableOpacity onPress={() => navigation.navigate('LeaderBoard')}>
-          <MateriallIcons name="leaderboard" style={styles.leaderBoard} />
+          <Ionicons name="md-stats-chart" style={styles.leaderBoard} />
         </TouchableOpacity>
       </View>
       <Image
@@ -48,7 +47,7 @@ const Points = ({navigation}) => {
       </Text>
       <View style={styles.pointView}>
         <View style={styles.points}>
-          <Feather name="star" style={styles.pointsIcon} />
+          <Ionicons name="md-star-outline" style={styles.pointsIcon} />
           <Text style={styles.pointsText}>Total Points</Text>
         </View>
         <Text numberOfLines={1} style={styles.pointsText}>

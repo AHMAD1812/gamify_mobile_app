@@ -9,7 +9,7 @@ import {
   multiline,
 } from 'react-native';
 import {TextInput} from 'react-native-paper';
-import ICONS from 'react-native-vector-icons/Feather';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 import {COLORS} from '../../Constants/Colors';
 const Feedback = ({navigation}) => {
   return (
@@ -19,11 +19,12 @@ const Feedback = ({navigation}) => {
           <Text style={styles.firstHeading}>Rate your Experience</Text>
           <Text style={styles.courseText}>We'd Love to hear from you </Text>
           <View style={{flexDirection: 'row'}}>
-            <ICONS name="star" style={styles.star} />
-            <ICONS name="star" style={styles.star} />
-            <ICONS name="star" style={styles.star} />
-            <ICONS name="star" style={styles.star} />
-            <ICONS name="star" style={styles.star} />
+            <Ionicons name="md-star-outline" style={styles.star} />
+            <Ionicons name="md-star-outline" style={styles.star} />
+            <Ionicons name="md-star-outline" style={styles.star} />
+            <Ionicons name="md-star-outline" style={styles.star} />
+            <Ionicons name="md-star-outline" style={styles.star} />
+
           </View>
           <Text style={styles.firstHeading}>Tell us what can we improved</Text>
           <View style={{justifyContent: 'space-between', flexDirection: 'row'}}>

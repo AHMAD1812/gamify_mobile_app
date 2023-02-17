@@ -2,15 +2,16 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
+
 export const colors = {
   graycolor: '#85929e',
-  whitecolor: '#f1f1f1',
+  // whitecolor: '#f1f1f1',
   orangecolor: '#ff6600',
   DarkBlue: '#3454b4', //PrimaryColor
   navyBlue: '#0D2241',
   DarkWhite: '#FFFFFF',
-  Light_White: '#CCCCCC',
-  white_white: '#e6e6e6',
+  // Light_White: '#CCCCCC',
+  // white_white: '#e6e6e6',
   shadowRed: '#ffcbd1',
   black: '#000000',
   Light_Black: '#e1e1e1',
@@ -19,7 +20,7 @@ export const colors = {
   shadow_Blue: '#f7fbfd',
   Dark_Off_White: '#E2E2E2',
   Red: '#ff0000',
-  white: '#F5F5F5',
+  // white: '#F5F5F5',
   darkGreen: '#00cc00',
   opacityBlue: '#3454b41a',
 };

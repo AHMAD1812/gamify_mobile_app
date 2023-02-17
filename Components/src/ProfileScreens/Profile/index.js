@@ -2,7 +2,6 @@ import React, {useState} from 'react';
 import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import Modal from 'react-native-modal';
 import Snackbar from 'react-native-snackbar';
-import Feather from 'react-native-vector-icons/Feather';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useDispatch, useSelector} from 'react-redux';
 import {baseUrl} from '../../../Constants';
@@ -73,9 +72,9 @@ const Profile = ({navigation}) => {
               {data.email}
             </Text>
           </View>
-          <Feather
+          <Ionicons
             onPress={() => navigation.navigate('EditProfile')}
-            name="edit-3"
+            name="md-create-outline"
             style={styles.editIcon}
           />
         </View>

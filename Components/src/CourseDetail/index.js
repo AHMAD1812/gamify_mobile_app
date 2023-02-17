@@ -2,7 +2,6 @@ import React, {useEffect, useState} from 'react';
 import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import Modal from 'react-native-modal';
 import Snackbar from 'react-native-snackbar';
-import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useSelector} from 'react-redux';
 import {baseUrl} from '../../Constants';
@@ -50,7 +49,7 @@ const CourseDetail = ({navigation, route}) => {
     <View style={styles.mainContainer}>
       <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.navigate('MainScreen')}>
-          <Ionicons name="arrow-back-outline" style={styles.backArrow} />
+          <Ionicons name="ios-chevron-back" style={styles.backArrow} />
         </TouchableOpacity>
         <Text style={styles.headerName}>{data?.courses?.title}</Text>
       </View>
@@ -80,7 +79,7 @@ const CourseDetail = ({navigation, route}) => {
         </View>
 
         <View style={styles.timeView}>
-          <FontAwesome5 name="clock" style={styles.personIcon} />
+          <Ionicons name="ios-time-outline" style={styles.personIcon} />
           <Text style={styles.courseTime}>{data?.courses?.playing_time}</Text>
         </View>
 

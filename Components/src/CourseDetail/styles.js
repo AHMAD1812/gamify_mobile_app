@@ -23,7 +23,8 @@ const createStyle = theme => {
       textAlign: 'center',
       fontSize: theme.size.medium,
       fontFamily: theme.family.semiBold,
-      width: wp(85),
+      width: wp(75),
+      marginRight: wp(5),
     },
     backArrow: {
       color: theme.color.textWhite,
