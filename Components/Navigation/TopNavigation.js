@@ -5,6 +5,7 @@ import ForgotPassword from '../src/ForgetPass/index';
 import Verification from '../src/OTPVarification/index';
 import SetNewPassword from '../src/SetPasswordScreen/index';
 import Categories from '../src/Categories/index';
+import Favourite from '../src/FavouriteCourses';
 import Search from '../src/SearchScreen/index';
 import VideoScreen from '../src/VideoScreen/index';
 import CourseDetail from '../src/CourseDetail';
@@ -123,6 +124,15 @@ const HomeStack = () => {
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
           headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="Favourite"
+        component={Favourite}
+        options={{
+          headerShadowVisible: false,
+          headerShown: false,
+          headerTintColor: COLORS.Dark_White,
         }}
       />
       <Stack.Screen

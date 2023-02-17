@@ -7,7 +7,7 @@ const createStyle = theme => {
   const styles = StyleSheet.create({
     screenContainer: {
       backgroundColor: theme.color.backgroundColor,
-      height: hp(80),
+      flex: 1,
     },
     topContainer: {
       backgroundColor: theme.color.primaryColor,
@@ -16,7 +16,6 @@ const createStyle = theme => {
       borderColor: theme.color.primaryColor,
       height: hp(25),
     },
-
     nameHeading: {
       color: theme.color.textWhite,
       width: wp(65),
@@ -174,6 +173,14 @@ const createStyle = theme => {
     placeholderTextColor: theme.color.textBlack,
     snackbarColor: theme.color.textRed,
     snackbarText: theme.color.textWhite,
+    indicatorColor: theme.color.primaryColor,
+    indicator: {
+      color: theme.color.primaryColor,
+      alignSelf: 'center',
+      justifyContent: 'center',
+      flex: 1,
+      alignItems: 'center',
+    },
   });
   return styles;
 };

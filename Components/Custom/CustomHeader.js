@@ -15,7 +15,7 @@ const customHeader = props => {
         <Text style={[styles.text, props.style]}>{props.text}</Text>
         {props?.leftIcon && (
           <View style={styles.cartView}>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={props?.onFavouriteScreen}>
               <Ionicons
                 name="heart-outline"
                 style={[styles.cartIcon, props.style]}

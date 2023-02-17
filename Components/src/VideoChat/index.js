@@ -51,7 +51,7 @@ const VideoChat = ({navigation}) => {
     <View style={styles.mainContainer}>
       <View style={styles.topContainer}>
         <TouchableOpacity onPress={() => navigation.navigate('MainScreen')}>
-          <Ionicons name="arrow-back-outline" style={styles.backArrow} />
+          <Ionicons name="ios-chevron-back" style={styles.backArrow} />
         </TouchableOpacity>
         <Text style={styles.topHeading}>Messages</Text>
       </View>

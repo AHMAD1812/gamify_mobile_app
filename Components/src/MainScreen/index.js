@@ -11,6 +11,7 @@ import createStyle from './styles';
 import {usePostMutation} from '../../Services';
 import {useSelector} from 'react-redux';
 import {baseUrl} from '../../Constants';
+import {ActivityIndicator} from 'react-native';
 
 const MainScreen = ({navigation}) => {
   const reducerData = useSelector(state => state.reducer.token);
@@ -68,12 +69,10 @@ const MainScreen = ({navigation}) => {
     }
   };
   return (
-    <ScrollView
-      showsVerticalScrollIndicator={false}
-      style={styles.screenContainer}>
-      <StatusBar backgroundColor={styles.statusbarColor} />
+    <View style={styles.screenContainer}>
       <Header
         leftIcon
+        onFavouriteScreen={() => navigation.navigate('Favourite')}
         rightIcon
         onBellPress={() => navigation.navigate('Notification')}
         text={<Text style={styles.nameHeading}>Hi Hamza</Text>}
@@ -83,107 +82,120 @@ const MainScreen = ({navigation}) => {
         onChangeText={handleSearch}
         onFilterPress={() => navigation.navigate('FilterScreen')}
       />
+      {responseInfo?.isLoading ? (
+        <ActivityIndicator
+          color={styles.indicatorColor}
+          style={styles.indicator}
+          size="large"
+        />
+      ) : (
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <StatusBar backgroundColor={styles.statusbarColor} />
 
-      <View style={styles.weekView}>
-        <Text style={styles.weekText}>This Week</Text>
-        <TouchableOpacity>
-          <Text style={styles.seeAllText}>See all</Text>
-        </TouchableOpacity>
-      </View>
-      <FlatList
-        horizontal={true}
-        data={data}
-        contentContainerStyle={{marginLeft: wp(3), padding: 7}}
-        showsHorizontalScrollIndicator={false}
-        renderItem={({item}) => {
-          return (
-            <TouchableOpacity
-              onFocus={false}
-              onPress={() =>
-                navigation.navigate('CourseDetail', {data: item.id})
-              }
-              style={styles.courseView}>
-              <View style={styles.ratingView}>
-                <Image
-                  source={{
-                    uri: 'https://img.freepik.com/free-vector/start_53876-25533.jpg?w=2000',
-                  }}
-                  style={styles.starImage}
-                />
-                <Text style={styles.ratings}>4.9</Text>
-              </View>
-              <Image
-                source={{uri: baseUrl.base + item.poster}}
-                style={styles.courseImage}
-              />
-              <Text numberoflines={2} style={styles.courseHeading}>
-                {item.title}
-              </Text>
-              <Text style={styles.instructorName}>Hamza Shah</Text>
-              <Text style={styles.coursePrice}>{item.playing_time}</Text>
+          <View style={styles.weekView}>
+            <Text style={styles.weekText}>This Week</Text>
+            <TouchableOpacity>
+              <Text style={styles.seeAllText}>See all</Text>
             </TouchableOpacity>
-          );
-        }}
-      />
-      <View style={styles.weekView}>
-        <Text style={styles.weekText}>Categories</Text>
-        <TouchableOpacity>
-          <Text style={styles.seeAllText}>See all</Text>
-        </TouchableOpacity>
-      </View>
-      <FlatList
-        contentContainerStyle={{marginLeft: 7, padding: 7}}
-        data={category}
-        showsHorizontalScrollIndicator={false}
-        horizontal={true}
-        renderItem={({item}) => {
-          return (
-            <TouchableOpacity style={styles.categoriesView}>
-              <Image
-                source={{uri: baseUrl.base + item.image}}
-                style={styles.categoriesImage}
-              />
-              <Text style={styles.categoriesText}>{item.name}</Text>
+          </View>
+          <FlatList
+            horizontal={true}
+            data={data}
+            contentContainerStyle={{marginLeft: wp(3), padding: 7}}
+            showsHorizontalScrollIndicator={false}
+            renderItem={({item}) => {
+              return (
+                <TouchableOpacity
+                  onFocus={false}
+                  onPress={() =>
+                    navigation.navigate('CourseDetail', {data: item.id})
+                  }
+                  style={styles.courseView}>
+                  <View style={styles.ratingView}>
+                    <Image
+                      source={{
+                        uri: 'https://img.freepik.com/free-vector/start_53876-25533.jpg?w=2000',
+                      }}
+                      style={styles.starImage}
+                    />
+                    <Text style={styles.ratings}>4.9</Text>
+                  </View>
+                  <Image
+                    source={{uri: baseUrl.base + item.poster}}
+                    style={styles.courseImage}
+                  />
+                  <Text numberoflines={2} style={styles.courseHeading}>
+                    {item.title}
+                  </Text>
+                  <Text style={styles.instructorName}>Hamza Shah</Text>
+                  <Text style={styles.coursePrice}>{item.playing_time}</Text>
+                </TouchableOpacity>
+              );
+            }}
+          />
+          <View style={styles.weekView}>
+            <Text style={styles.weekText}>Categories</Text>
+            <TouchableOpacity>
+              <Text style={styles.seeAllText}>See all</Text>
             </TouchableOpacity>
-          );
-        }}
-      />
-      <View style={styles.weekView}>
-        <Text style={styles.weekText}>Popular Courses</Text>
-        <TouchableOpacity>
-          <Text style={styles.seeAllText}>See all</Text>
-        </TouchableOpacity>
-      </View>
-      <FlatList
-        data={data}
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{
-          marginLeft: 7,
-          padding: 7,
-          marginTop: wp(3),
-        }}
-        renderItem={({item}) => {
-          return (
-            <TouchableOpacity
-              onPress={() =>
-                navigation.navigate('CourseDetail', {data: item.id})
-              }
-              style={styles.popularCourseView}>
-              <Image
-                source={{uri: baseUrl.base + item.poster}}
-                style={styles.popularCourseImage}
-              />
-              <View style={styles.popularCourseTextView}>
-                <Text numberOfLines={1} style={styles.popularCourseText}>
-                  {item.title}
-                </Text>
-              </View>
-              <Text style={styles.popularCourseTime}>{item.playing_time}</Text>
+          </View>
+          <FlatList
+            contentContainerStyle={{marginLeft: 7, padding: 7}}
+            data={category}
+            showsHorizontalScrollIndicator={false}
+            horizontal={true}
+            renderItem={({item}) => {
+              return (
+                <TouchableOpacity style={styles.categoriesView}>
+                  <Image
+                    source={{uri: baseUrl.base + item.image}}
+                    style={styles.categoriesImage}
+                  />
+                  <Text style={styles.categoriesText}>{item.name}</Text>
+                </TouchableOpacity>
+              );
+            }}
+          />
+          <View style={styles.weekView}>
+            <Text style={styles.weekText}>Popular Courses</Text>
+            <TouchableOpacity>
+              <Text style={styles.seeAllText}>See all</Text>
             </TouchableOpacity>
-          );
-        }}
-      />
-    </ScrollView>
+          </View>
+          <FlatList
+            data={data}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{
+              marginLeft: 7,
+              padding: 7,
+              marginTop: wp(3),
+            }}
+            renderItem={({item}) => {
+              return (
+                <TouchableOpacity
+                  onPress={() =>
+                    navigation.navigate('CourseDetail', {data: item.id})
+                  }
+                  style={styles.popularCourseView}>
+                  <Image
+                    source={{uri: baseUrl.base + item.poster}}
+                    style={styles.popularCourseImage}
+                  />
+                  <View style={styles.popularCourseTextView}>
+                    <Text numberOfLines={1} style={styles.popularCourseText}>
+                      {item.title}
+                    </Text>
+                  </View>
+                  <Text style={styles.popularCourseTime}>
+                    {item.playing_time}
+                  </Text>
+                </TouchableOpacity>
+              );
+            }}
+          />
+        </ScrollView>
+      )}
+    </View>
   );
 };
 

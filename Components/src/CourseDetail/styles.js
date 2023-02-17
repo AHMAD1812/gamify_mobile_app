@@ -32,7 +32,7 @@ const createStyle = theme => {
     },
     bottomContainer: {
       width: wp(90),
-      marginHorizontal: wp(4),
+      alignSelf: 'center',
     },
     image: {
       marginTop: wp(5),
@@ -175,6 +175,7 @@ const createStyle = theme => {
     },
     snackbarColor: theme.color.textRed,
     snackbarText: theme.color.textWhite,
+    indicatorColor: theme.color.primaryColor,
   });
   return styles;
 };
