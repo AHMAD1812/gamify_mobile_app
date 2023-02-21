@@ -48,6 +48,21 @@ const createStyle = theme => {
       color: theme.color.textOrange,
       fontSize: theme.size.medium,
     },
+    noDataView: {
+      width: wp(90),
+      alignSelf: 'center',
+      height: hp(25),
+      // backgroundColor: 'red',
+    },
+    noData: {
+      height: hp(20),
+      width: wp(40),
+      alignSelf: 'center',
+    },
+    noDataText: {
+      alignSelf: 'center',
+      color: theme.color.textBlack,
+    },
     courseView: {
       backgroundColor: theme.color.backgroundColor,
       width: wp(60),

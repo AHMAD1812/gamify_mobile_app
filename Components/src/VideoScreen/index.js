@@ -2,17 +2,23 @@ import React, {useState, useRef, useEffect} from 'react';
 import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Modal from 'react-native-modal';
+import moment from 'moment/moment';
 import Text from '../../Custom/CustomText';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Video from 'react-native-video';
 import MediaControls, {PLAYER_STATES} from 'react-native-media-controls';
-import {COLORS} from '../../Constants/Colors';
 import {FlatList} from 'react-native-gesture-handler';
 import {useThemeAwareObject} from '../../Theme';
 import Orientation from 'react-native-orientation-locker';
+import {usePostMutation} from '../../Services';
+import {useSelector} from 'react-redux';
 import createStyle from './styles';
+import {baseUrl} from '../../Constants';
+import {ActivityIndicator} from 'react-native';
+
 const Videoplayer = ({navigation, route}) => {
   const styles = useThemeAwareObject(createStyle);
+  const Token = useSelector(state => state.reducer.token);
   const Data = [
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
@@ -21,19 +27,23 @@ const Videoplayer = ({navigation, route}) => {
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
   ];
-  const Options = [
-    {
-      opt: 'Mouse is very very important for us because without mouse we can not do anything anywhere so please use mouse.',
-    },
-    {opt: 'Computer'},
-    {opt: 'Keyboard'},
-    {opt: 'Monitor'},
-    {opt: 'All of Them'},
-  ];
+  // const Options = [
+  //   {
+  //     opt: 'Mouse is very very important for us because without mouse we can not do anything anywhere so please use mouse.',
+  //   },
+  //   {opt: 'Computer'},
+  //   {opt: 'Keyboard'},
+  //   {opt: 'Monitor'},
+  //   {opt: 'All of Them'},
+  // ];
   useEffect(() => {
+    handleCourse();
     return () => Orientation.lockToPortrait();
   }, []);
-
+  const [favourites, favouriteResponse] = usePostMutation();
+  const [removefavourites, remFavouriteResponse] = usePostMutation();
+  const [addedCourseFlag, setAdded] = useState();
+  const [mcqIndex, setMcqIndex] = useState(0);
   const [landScape, setLandScape] = useState(false);
   const [LFC, setLFC] = useState(false);
   const [isModal, setisModal] = useState(false);
@@ -47,9 +57,10 @@ const Videoplayer = ({navigation, route}) => {
   const [fullScreen, setFullScreen] = useState(false);
   const [playerState, setPlayerState] = useState(PLAYER_STATES.PAUSED);
   const [showModal, setShowModal] = useState(true);
-
-  const time = [3, 15, 25];
-
+  const [data, setData] = useState();
+  const [Course, CourseResponse] = usePostMutation();
+  const [quiztime, setQuizTime] = useState([]);
+  const [option, setOption] = useState([]);
   const onSeeking = currentVideoTime => setCurrentTime(currentVideoTime);
   const videoPlayer = useRef(null);
   const onReplay = () => {
@@ -61,14 +72,26 @@ const Videoplayer = ({navigation, route}) => {
       setPlayerState(PLAYER_STATES.PLAYING);
     }
   };
+
   const onProgress = data => {
-    if (time.includes(parseInt(data.currentTime)) && showModal) {
+    // console.log('QUIZTIME', quiztime);
+    // console.log('MCQtime', mcqTime);
+    let time = moment.utc(currentTime * 1000).format('HH:mm:ss');
+    // console.log('Mooment', time);
+
+    if (quiztime.includes(time) && showModal) {
+      // setOption(
+      //   data?.questions[mcqIndex] && data?.questions[mcqIndex]?.options,
+      // );
+      console.log('mcq::::', data?.questions[mcqIndex]);
+      setShowModal(showModal);
       setQuizModal(true);
       setShowModal(false);
       setPlayerState(PLAYER_STATES.PAUSED);
     }
-    if (time.includes(parseInt(data.currentTime) - 1)) {
+    if (quiztime.includes(parseInt(currentTime) - 1)) {
       setShowModal(true);
+      setMcqIndex(mcqIndex + 1);
     }
     if (!isLoading) {
       setCurrentTime(data.currentTime);
@@ -83,16 +106,13 @@ const Videoplayer = ({navigation, route}) => {
     setPlayerState(PLAYER_STATES.ENDED);
     setCurrentTime(duration);
   };
-
   const onSeek = seek => {
     videoPlayer?.current.seek(seek);
   };
-  const onLoadStart = () => setIsLoading(true);
   const onLoad = data => {
     setDuration(Math.round(data.duration));
     setIsLoading(false);
   };
-
   const handleOrientation = orientation => {
     orientation === 'LANDSCAPE-LEFT' || orientation === 'LANDSCAPE-RIGHT'
       ? setFullScreen(true)
@@ -105,9 +125,7 @@ const Videoplayer = ({navigation, route}) => {
       Orientation.removeOrientationListener(handleOrientation);
     };
   }, []);
-
   useEffect(() => {}, [Orientation]);
-
   const handleFullscreen = () => {
     setLandScape(!landScape);
     if (fullScreen) {
@@ -118,13 +136,76 @@ const Videoplayer = ({navigation, route}) => {
       Orientation.lockToLandscapeLeft();
     }
   };
+  const onLoadStart = () => setIsLoading(true);
+  const handleCourse = async () => {
+    let url = 'get_student_course_detail';
+    let method = 'POST';
+    let data = {course_id: route.params.courseId};
+    let token = Token;
+    try {
+      let Temp = await Course({url, method, body: data, token}).unwrap();
+      if (Temp.status == 200) {
+        setData(Temp?.data);
+        setAdded(Temp?.data?.favuorite);
+        setQuizTime(Temp?.data?.times);
+      } else {
+        console.log('ELSE ERROR:::');
+      }
+    } catch (e) {
+      console.log(e);
+    }
+  };
+  const FavoriteList = async () => {
+    let url = 'add_favourite_course';
+    let method = 'POST';
+    let token = Token;
+    let Data = {course_id: data?.courses?.id};
+    try {
+      let Temp = await favourites({url, method, body: Data, token}).unwrap();
+      console.log('Outside Temp  ', Temp);
+      if (Temp.status == 200) {
+        console.log('Api Hit  ', Temp);
+        handleModal();
+        setAdded(true);
+      } else {
+        console.log('ELSE ERROR');
+      }
+    } catch (e) {
+      console.log(e);
+    }
+  };
+  const RemoveFavourite = async () => {
+    let url = 'remove_favourite_course';
+    let method = 'POST';
+    let token = Token;
+    let Data = {course_id: data?.courses?.id};
+    try {
+      let Temp = await removefavourites({
+        url,
+        method,
+        body: Data,
+        token,
+      }).unwrap();
+      if (Temp.status == 200) {
+        console.log('API HIT', Temp);
+        handleModal();
+        setAdded(false);
+      } else {
+        console.log('Else Error');
+      }
+    } catch (e) {
+      console.log(e);
+    }
+  };
+  // console.log('McqTitle', data?.questions[mcqIndex]?.title);
+  // console.log('McqIndex', mcqIndex);
 
   return (
     <View style={styles.mainContainer}>
       <View>
         <Video
           source={{
-            uri: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+            uri: baseUrl.base + data?.courses?.video,
           }}
           style={landScape ? styles.landScape : styles.videoPlayer}
           resizeMode="stretch"
@@ -167,18 +248,19 @@ const Videoplayer = ({navigation, route}) => {
             <Text style={styles.question}>
               Question:{' '}
               <Text style={styles.questionStatement}>
-                An electronic machine which takes input and gives useful
-                information is called ?
+                {data?.questions[mcqIndex]?.title}
               </Text>
             </Text>
             <FlatList
-              data={Options}
+              data={option}
+              ListEmptyComponent={<Text>Empty </Text>}
               renderItem={({item}) => {
+                console.log('Items::::::::', item);
                 return (
                   <TouchableOpacity
                     onPress={() => {
-                      setQuizModal(false),
-                        setPlayerState(PLAYER_STATES.PLAYING);
+                      setQuizModal(false), setMcqIndex(mcqIndex + 1);
+                      setPlayerState(PLAYER_STATES.PLAYING);
                     }}
                     style={styles.options}>
                     <View style={styles.textView}>
@@ -199,15 +281,15 @@ const Videoplayer = ({navigation, route}) => {
           <View style={styles.infoView}>
             <Ionicons name="person-outline" style={styles.personIcon} />
             <Text numberOfLines={1} style={styles.instructorName}>
-              By James Morris
+              {data?.courses?.creator?.full_name}
             </Text>
           </View>
           <Text numberOfLines={1} style={styles.courseTitle}>
-            {route.params.courseName}
+            {data?.courses?.title}
           </Text>
           <View style={styles.containerCourseTimeView}>
             <FontAwesome5 name="clock" size={20} style={styles.courseClock} />
-            <Text style={styles.courseTime}>{route.params.courseTime}</Text>
+            <Text style={styles.courseTime}>{data?.courses?.playing_time}</Text>
           </View>
 
           <View style={styles.containerLFC}>
@@ -229,7 +311,9 @@ const Videoplayer = ({navigation, route}) => {
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() =>
-                navigation.navigate('Chat', {username: 'James Morris'})
+                navigation.navigate('Chat', {
+                  username: data?.courses?.creator?.full_name,
+                })
               }
               style={styles.iconView}>
               <Ionicons name="paper-plane" style={styles.icons} />
@@ -244,18 +328,7 @@ const Videoplayer = ({navigation, route}) => {
         style={styles.descriptionScrollView}>
         {!LFC && (
           <Text style={styles.descriptionText}>
-            Android is a mobile operating system based on a modified version of
-            the Linux kernel and other open-source software, designed primarily
-            for touchscreen mobile devices such as smartphones and tablets.
-            Android is a mobile operating system based on a modified version of
-            the Linux kernel and other open-source software, designed primarily
-            for touchscreen mobile devices such as smartphones and tablets.
-            Android is a mobile operating system based on a modified version of
-            the Linux kernel and other open-source software, designed primarily
-            for touchscreen mobile devices such as smartphones and tablets.
-            Android is a mobile operating system based on a modified version of
-            the Linux kernel and other open-source software, designed primarily
-            for touchscreen mobile devices such as smartphones and tablets.
+            {data?.courses?.description}
           </Text>
         )}
 
@@ -289,39 +362,57 @@ const Videoplayer = ({navigation, route}) => {
           />
         )}
       </ScrollView>
-      <View style={styles.footer}>
-        <TouchableOpacity
-          style={[
-            {
-              backgroundColor: btnColor ? COLORS.Dark_Blue : COLORS.Dark_White,
-            },
-            styles.favoriteButton,
-          ]}
-          onPress={() => {
-            setbtnColor(!btnColor);
-            navigation.navigate('popularity');
-          }}>
-          <Text style={styles.favoriteText}>Favorite</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.watchNowButton}
-          onPress={() => {
-            handleModal();
-          }}>
-          <Text style={styles.watchNowText}>Watch Now</Text>
-        </TouchableOpacity>
-      </View>
+      {CourseResponse?.isLoading ? (
+        <ActivityIndicator color={styles.indicatorColor} size="large" />
+      ) : (
+        <View style={styles.footer}>
+          {addedCourseFlag ? (
+            <TouchableOpacity
+              style={[
+                styles.favoriteButton,
+                {backgroundColor: 'red', borderColor: 'red'},
+              ]}
+              onPress={() => {
+                RemoveFavourite();
+              }}>
+              <Text style={[styles.favoriteText, {color: 'white'}]}>
+                Remove From Favourite
+              </Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              style={styles.favoriteButton}
+              onPress={() => {
+                FavoriteList();
+              }}>
+              <Text style={styles.favoriteText}>Add to Favourite</Text>
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity style={styles.watchNowButton}>
+            <Text style={styles.watchNowText}>Complete</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+
       <Modal onBackButtonPress={handleModal} isVisible={isModal}>
         <View style={styles.modal}>
           <View style={styles.insideModalView}>
             <Image
               style={styles.modalImage}
-              source={{
-                uri: 'https://freepngimg.com/save/107722-verified-badge-facebook-free-download-png-hd/940x930',
-              }}
+              source={require('../../../assets/images/Success.png')}
             />
-            <Text style={styles.modalTextheading}>Success!</Text>
-            <Text style={styles.modalText}>Wait your playList is Loading!</Text>
+            <Text style={[styles.modalTextheading, {color: 'green'}]}>
+              Success!
+            </Text>
+            {!addedCourseFlag ? (
+              <Text style={styles.modalText}>
+                Course remove from your Favourite List
+              </Text>
+            ) : (
+              <Text style={styles.modalText}>
+                Course Add to your Favourite List
+              </Text>
+            )}
           </View>
 
           <TouchableOpacity style={styles.modalButton} onPress={handleModal}>

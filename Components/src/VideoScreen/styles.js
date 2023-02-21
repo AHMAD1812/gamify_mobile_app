@@ -3,7 +3,6 @@ import {
   heightPercentageToDP as hp,
   widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-import {COLORS} from '../../Constants/Colors';
 const createStyle = theme => {
   const styles = StyleSheet.create({
     mainContainer: {
@@ -288,7 +287,7 @@ const createStyle = theme => {
       fontFamily: theme.family.semiBold,
     },
     modalText: {
-      color: theme.color.textBlue,
+      color: theme.color.textBlack,
       fontSize: theme.size.small,
       textAlign: 'center',
       marginTop: wp(2),
@@ -309,6 +308,7 @@ const createStyle = theme => {
       textAlign: 'center',
       fontFamily: theme.family.medium,
     },
+    indicatorColor: theme.color.primaryColor,
   });
   return styles;
 };

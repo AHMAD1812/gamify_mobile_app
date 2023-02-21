@@ -31,12 +31,6 @@ const createStyle = theme => {
       elevation: 5,
       padding: 10,
     },
-    profileView: {
-      marginLeft: wp(5),
-      marginRight: wp(5),
-      marginTop: hp(1),
-      backgroundColor: 'red',
-    },
     firstRow: {
       flexDirection: 'row',
       justifyContent: 'space-between',
@@ -48,7 +42,7 @@ const createStyle = theme => {
       borderRadius: theme.radius.radius2,
       width: hp(8),
       height: hp(8),
-    },
+    },  
     nameView: {
       width: wp(50),
     },

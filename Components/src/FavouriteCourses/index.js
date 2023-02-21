@@ -66,8 +66,7 @@ const Favourite = ({navigation}) => {
               </Text>
             </View>
           )}
-          contentContainerStyle={{marginLeft: wp(3), flexGrow: 1, padding: 7}}
-          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{flexGrow: 1}}
           renderItem={({item}) => {
             return (
               <TouchableOpacity

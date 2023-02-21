@@ -12,6 +12,7 @@ import {usePostMutation} from '../../Services';
 import {useSelector} from 'react-redux';
 import {baseUrl} from '../../Constants';
 import {ActivityIndicator} from 'react-native';
+import {useIsFocused} from '@react-navigation/native';
 
 const MainScreen = ({navigation}) => {
   const reducerData = useSelector(state => state.reducer.token);
@@ -20,15 +21,17 @@ const MainScreen = ({navigation}) => {
   const [data, setData] = useState();
   const [category, setCategory] = useState();
   const styles = useThemeAwareObject(createStyle);
+  const isFocused = useIsFocused();
   const [getid, setId] = useState();
   const [allCategories, categoriesResponse] = usePostMutation();
   const handleSearch = term => {
     setSearhData(term);
   };
+
   useEffect(() => {
-    getCourses();
-    getCategories();
-  }, []);
+    isFocused && getCourses();
+    isFocused && getCategories();
+  }, [isFocused]);
 
   const getCourses = async () => {
     let url = 'get_courses';
@@ -101,6 +104,15 @@ const MainScreen = ({navigation}) => {
           <FlatList
             horizontal={true}
             data={data}
+            ListEmptyComponent={
+              <View style={styles.noDataView}>
+                <Image
+                  source={require('../../../assets/images/noData.png')}
+                  style={styles.noData}
+                />
+                <Text style={styles.noDataText}>No Data Found</Text>
+              </View>
+            }
             contentContainerStyle={{marginLeft: wp(3), padding: 7}}
             showsHorizontalScrollIndicator={false}
             renderItem={({item}) => {
@@ -165,6 +177,15 @@ const MainScreen = ({navigation}) => {
           <FlatList
             data={data}
             showsHorizontalScrollIndicator={false}
+            ListEmptyComponent={
+              <View style={styles.noDataView}>
+                <Image
+                  source={require('../../../assets/images/noData.png')}
+                  style={styles.noData}
+                />
+                <Text style={styles.noDataText}>No Data Found</Text>
+              </View>
+            }
             contentContainerStyle={{
               marginLeft: 7,
               padding: 7,

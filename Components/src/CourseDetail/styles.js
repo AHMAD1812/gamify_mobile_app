@@ -50,12 +50,6 @@ const createStyle = theme => {
       color: theme.color.textOrange,
       fontSize: theme.size.medium,
     },
-    containerCourseTime: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      marginTop: wp(2),
-      alignItems: 'center',
-    },
     courseTime: {
       color: theme.color.textOrange,
       fontSize: theme.size.small,
@@ -63,6 +57,7 @@ const createStyle = theme => {
     },
     containerIcons: {
       flexDirection: 'row',
+      marginTop: wp(2),
     },
     timeView: {
       flexDirection: 'row',
@@ -127,31 +122,40 @@ const createStyle = theme => {
 
     modal: {
       backgroundColor: theme.color.backgroundColor,
-      height: hp(30),
+      height: hp(37),
       borderRadius: theme.radius.radius3,
       width: wp(90),
+      padding: 10,
       alignSelf: 'center',
     },
-
+    modalButtonView: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      width: wp(85),
+      alignSelf: 'center',
+    },
     block: {
-      height: hp(6),
-      width: wp(35),
+      height: hp(7),
+      width: wp(40),
       backgroundColor: theme.color.primaryColor,
       borderRadius: theme.radius.radius2,
       justifyContent: 'center',
       elevation: 3,
       alignSelf: 'center',
-      marginBottom: wp(2),
+      marginBottom: wp(1),
     },
     modalTextheading: {
       color: theme.color.textBlue,
       fontSize: theme.size.medium,
+      marginTop: wp(2),
       textAlign: 'center',
       fontFamily: theme.family.semiBold,
     },
     modalText: {
-      color: theme.color.textBlue,
+      width: wp(80),
+      color: theme.color.textBlack,
       fontSize: theme.size.small,
+      alignSelf: 'center',
       textAlign: 'center',
       marginTop: wp(2),
       fontFamily: theme.family.medium,
@@ -167,6 +171,8 @@ const createStyle = theme => {
     },
     text: {
       flex: 1,
+      width: wp(80),
+      alignSelf: 'center',
     },
     modalImage: {
       height: wp(15),

@@ -48,15 +48,14 @@ const createStyle = theme => {
     courseIntro: {
       borderRadius: theme.radius.radius2,
       width: wp(40),
+      padding: 5,
       backgroundColor: theme.color.backgroundColor,
       position: 'absolute',
       bottom: wp(5),
       zIndex: 1,
     },
     courseTitle: {
-      padding: wp(0.5),
       color: theme.color.textBlue,
-      height: hp(6),
       fontSize: theme.size.small,
       textAlign: 'center',
       fontFamily: theme.family.semiBold,

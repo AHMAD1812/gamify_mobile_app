@@ -19,14 +19,22 @@ const CourseDetail = ({navigation, route}) => {
   const reducerData = useSelector(state => state.reducer.token);
   const [isModal, setisModal] = useState(false);
   const [favouriteModal, setfavouriteModal] = useState(false);
+  const [confirmationModal, setconfirmationModal] = useState(false);
+
   const [data, setData] = useState();
   const [favouriteFlag, setFavouriteFlag] = useState();
+  const [addedCourseFlag, setAdded] = useState();
+  const [courseAdd, courseResponse] = usePostMutation();
   const [courses, responseInfo] = usePostMutation();
   const [favourites, favouriteResponse] = usePostMutation();
   const [removefavourites, remFavouriteResponse] = usePostMutation();
   const handleModal = () => setisModal(!isModal);
   const handleFavouriteModal = () => setfavouriteModal(!favouriteModal);
+  const handleConfirmationModal = () =>
+    setconfirmationModal(!confirmationModal);
+
   const styles = useThemeAwareObject(createStyle);
+  console.log('addedCourseFlag:::', addedCourseFlag);
   useEffect(() => {
     handleData();
   }, [favouriteFlag]);
@@ -38,8 +46,9 @@ const CourseDetail = ({navigation, route}) => {
     try {
       let Temp = await courses({url, method, body: data, token}).unwrap();
       if (Temp.status == 200) {
+        console.log('Course Details:::', Temp);
+        setAdded(Temp?.data?.added);
         setData(Temp?.data);
-        console.log('Temp:::', Temp?.data);
         setFavouriteFlag(Temp?.data?.favuorite);
       } else {
         Snackbar.show({
@@ -103,6 +112,27 @@ const CourseDetail = ({navigation, route}) => {
       console.log(e);
     }
   };
+  const addCourse = async () => {
+    let url = 'add_student_course';
+    let method = 'POST';
+    let data = {course_id: route.params.data};
+    let token = reducerData;
+    handleConfirmationModal();
+
+    try {
+      let Temp = await courseAdd({url, method, body: data, token}).unwrap();
+      console.log('Before Api HIt', Temp);
+      if (Temp.status == 200) {
+        console.log('Course Add', Temp);
+        handleData();
+        handleConfirmationModal();
+      } else {
+        console.log('Else', Temp?.message);
+      }
+    } catch (e) {
+      console.log(e);
+    }
+  };
   return (
     <View style={styles.mainContainer}>
       <View style={styles.header}>
@@ -116,26 +146,12 @@ const CourseDetail = ({navigation, route}) => {
           source={{uri: baseUrl.base + data?.courses?.poster}}
           style={styles.image}
         />
-        <View style={styles.containerCourseTime}>
-          <View style={styles.containerIcons}>
-            <Ionicons name="person-outline" style={styles.personIcon} />
-            <Text numberOfLines={1} style={styles.instructorName}>
-              By hamza
-            </Text>
-          </View>
-          <TouchableOpacity
-            onPress={() =>
-              navigation.navigate('Chat', {
-                id: data?.courses?.creator_id,
-                username: 'hamza',
-              })
-            }
-            style={styles.containerIcons}>
-            <Ionicons name="paper-plane" style={styles.icons} />
-            <Text style={styles.containerText}>chat</Text>
-          </TouchableOpacity>
+        <View style={styles.containerIcons}>
+          <Ionicons name="person-outline" style={styles.personIcon} />
+          <Text numberOfLines={1} style={styles.instructorName}>
+            By hamza
+          </Text>
         </View>
-
         <View style={styles.timeView}>
           <Ionicons name="ios-time-outline" style={styles.personIcon} />
           <Text style={styles.courseTime}>{data?.courses?.playing_time}</Text>
@@ -177,37 +193,69 @@ const CourseDetail = ({navigation, route}) => {
               <Text style={styles.addcartText}>Add to Favourite</Text>
             </TouchableOpacity>
           )}
-          <TouchableOpacity
-            onPress={() => handleModal()}
-            style={styles.buyNowBtn}>
-            <Text style={styles.buyNowText}>Add Now</Text>
-          </TouchableOpacity>
+          {addedCourseFlag ? (
+            <TouchableOpacity
+              onPress={() => {
+                addCourse();
+              }}
+              style={[
+                styles.buyNowBtn,
+                {backgroundColor: 'green', borderColor: 'green'},
+              ]}>
+              <Text style={styles.buyNowText}>Already Added</Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              onPress={() => {
+                handleModal();
+              }}
+              style={styles.buyNowBtn}>
+              <Text style={styles.buyNowText}>Add Now</Text>
+            </TouchableOpacity>
+          )}
         </View>
       )}
+      {/* Add Now Modal */}
       <Modal onBackButtonPress={handleModal} isVisible={isModal}>
         <View style={styles.modal}>
           <View style={styles.text}>
             <Image
               style={styles.modalImage}
-              source={{
-                uri: 'https://freepngimg.com/save/107722-verified-badge-facebook-free-download-png-hd/940x930',
-              }}
+              source={require('../../../assets/images/Pendingsuccessred.png')}
             />
-            <Text style={styles.modalTextheading}>Sucess!</Text>
+            <Text style={[styles.modalTextheading, {color: 'red'}]}>
+              Confirmation!
+            </Text>
             <Text style={styles.modalText}>
-              Course Add to your List successfully
+              Are you sure you want to Add this Course?
             </Text>
           </View>
-
-          <TouchableOpacity
-            style={styles.block}
-            onPress={() => {
-              handleModal();
-            }}>
-            <Text style={styles.buttonTxt}>Ok</Text>
-          </TouchableOpacity>
+          <View style={styles.modalButtonView}>
+            <TouchableOpacity
+              style={[
+                styles.block,
+                {backgroundColor: 'red', borderColor: 'red'},
+              ]}
+              onPress={() => {
+                handleModal();
+              }}>
+              <Text style={styles.buttonTxt}>No</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[
+                styles.block,
+                {backgroundColor: 'green', borderColor: 'green'},
+              ]}
+              onPress={() => {
+                addCourse();
+              }}>
+              <Text style={styles.buttonTxt}>Yes</Text>
+            </TouchableOpacity>
+          </View>
         </View>
       </Modal>
+      {/* Favourite Modal */}
+
       <Modal
         onBackButtonPress={handleFavouriteModal}
         isVisible={favouriteModal}>
@@ -215,9 +263,7 @@ const CourseDetail = ({navigation, route}) => {
           <View style={styles.text}>
             <Image
               style={styles.modalImage}
-              source={{
-                uri: 'https://freepngimg.com/save/107722-verified-badge-facebook-free-download-png-hd/940x930',
-              }}
+              source={require('../../../assets/images/Success.png')}
             />
             <Text style={styles.modalTextheading}>
               {!favouriteFlag ? 'Removed' : 'Added'}
@@ -237,7 +283,34 @@ const CourseDetail = ({navigation, route}) => {
           </TouchableOpacity>
         </View>
       </Modal>
+      {/* Confirmation Modal */}
+      <Modal
+        onBackButtonPress={handleConfirmationModal}
+        isVisible={confirmationModal}>
+        <View style={styles.modal}>
+          <View style={styles.text}>
+            <Image
+              style={styles.modalImage}
+              source={require('../../../assets/images/Success.png')}
+            />
+            <Text style={[styles.modalTextheading, {color: 'green'}]}>
+              Added
+            </Text>
+            <Text style={styles.modalText}>Course Added Successfully</Text>
+          </View>
+          <TouchableOpacity
+            style={styles.block}
+            onPress={() => {
+              navigation.navigate('MyCourses');
+            }}>
+            <Text style={styles.buttonTxt}>OK</Text>
+          </TouchableOpacity>
+        </View>
+      </Modal>
     </View>
   );
 };
 export default CourseDetail;
+// props.navigation.navigate('HomeStack', {
+//   screen: 'VoucherList',
+// });

@@ -78,23 +78,16 @@ const Profile = ({navigation}) => {
             style={styles.editIcon}
           />
         </View>
-
         <View style={styles.bottomContainerBtn}>
           <TouchableOpacity style={styles.enrolledBtn}>
-            <View>
-              <Text style={styles.enrolledText}>7 </Text>
-              <Text style={styles.enrolledText}>Enrolled</Text>
-            </View>
+            <Text style={styles.enrolledText}>7 </Text>
+            <Text style={styles.enrolledText}>Enrolled</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.pointBtn}
-            onPress={() => navigation.navigate('')}>
-            <TouchableOpacity
-              onPress={() => navigation.navigate('Points')}
-              style={{flexDirection: 'column'}}>
-              <Text style={styles.pointText}>2 </Text>
-              <Text style={styles.pointText}>Points</Text>
-            </TouchableOpacity>
+            onPress={() => navigation.navigate('Points')}>
+            <Text style={styles.pointText}>2 </Text>
+            <Text style={styles.pointText}>Points</Text>
           </TouchableOpacity>
         </View>
       </View>

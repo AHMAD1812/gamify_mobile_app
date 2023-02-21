@@ -1,51 +1,46 @@
 import React from 'react';
+import {useEffect} from 'react';
 import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
 import {FlatList} from 'react-native-gesture-handler';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Header from '../../Custom/CustomHeader';
 import Text from '../../Custom/CustomText';
+import {usePostMutation} from '../../Services';
 import {useThemeAwareObject} from '../../Theme';
+import {useSelector} from 'react-redux';
 import createStyle from './styles';
+import {useIsFocused} from '@react-navigation/native';
+import {useState} from 'react';
+import {baseUrl} from '../../Constants';
 const MyCourseScreen = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
-  const Data = [
-    {
-      image:
-        'https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MXx8YW5kcm9pZCUyMGFwcCUyMGRldmVsb3BtZW50fGVufDB8fDB8fA%3D%3D&w=1000&q=80',
-      Title: 'Android Development',
-      Time: '1:10:5',
-    },
-    {
-      image:
-        'https://images.unsplash.com/photo-1658204212985-e0126040f88f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=862&q=80',
-      Title: 'UIUX Design',
-      Time: '1:10:5',
-    },
-    {
-      image:
-        'https://images.unsplash.com/photo-1593720213428-28a5b9e94613?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8V2ViJTIwRGV2ZWxvcG1lbnR8ZW58MHx8MHx8&auto=format&fit=crop&w=500&q=60',
-      Title: 'Web Development',
-      Time: '1:10:5',
-    },
-    {
-      image:
-        'https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=876&q=80',
-      Title: 'Marketing',
-      Time: '1:10:5',
-    },
-    {
-      image:
-        'https://media.istockphoto.com/id/1354397311/photo/top-view-of-laptop-with-text-python.jpg?b=1&s=170667a&w=0&k=20&c=8Umw4ppPIo6F9hySZBBTrhff6MRRLsqCbYw9juYZHrQ=',
-      Title: 'Python',
-      Time: '1:10:5',
-    },
-    {
-      image:
-        'https://media.istockphoto.com/id/1387900612/photo/automation-data-analytic-with-robot-and-digital-visualization-for-big-data-scientist.jpg?b=1&s=170667a&w=0&k=20&c=y04l1VybMF6_DfQqJD9s675R9DCxGr9dOnGrFCDEpxI=',
-      Title: 'Artificial Intelligence',
-      Time: '1:10:5',
-    },
-  ];
+  const reducerData = useSelector(state => state.reducer.token);
+  const [data, setData] = useState();
+  const isFocused = useIsFocused();
+  const [MyCourses, MyCourseResponse] = usePostMutation();
+  console.log('Api Hit ', data);
+
+  useEffect(() => {
+    isFocused && handleMyCourse();
+  }, [isFocused]);
+
+  const handleMyCourse = async () => {
+    let url = 'get_student_courses';
+    let method = 'GET';
+    let token = reducerData;
+    try {
+      let Temp = await MyCourses({url, method, token}).unwrap();
+      if (Temp.status == 200) {
+        console.log('Api Hit ', Temp);
+        setData(Temp?.data);
+      } else {
+        console.log('Else Error');
+      }
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
+
   return (
     <ScrollView
       style={styles.screenContainer}
@@ -53,7 +48,9 @@ const MyCourseScreen = ({navigation}) => {
       <Header
         text={<Text style={styles.nameText}>Hi Hamza </Text>}
         leftIcon
+        onFavouriteScreen={() => navigation.navigate('Favourite')}
         rightIcon
+        onBellPress={() => navigation.navigate('Notification')}
         subText={<Text style={styles.startText}>Lets Start Learning</Text>}
       />
       <Text style={styles.weekRow}>My Courses</Text>
@@ -61,12 +58,12 @@ const MyCourseScreen = ({navigation}) => {
         horizontal={true}
         contentContainerStyle={{marginHorizontal: 10, padding: 5}}
         showsHorizontalScrollIndicator={false}
-        data={Data}
+        data={data}
         renderItem={({item}) => {
           return (
             <View style={styles.myCourseContainer}>
               <Image
-                source={{uri: item.image}}
+                source={{uri: baseUrl.base + item.poster}}
                 style={styles.courseImage}
                 imageStyle={{borderRadius: 25}}
               />
@@ -74,14 +71,13 @@ const MyCourseScreen = ({navigation}) => {
                 style={styles.courseIntro}
                 onPress={() =>
                   navigation.navigate('videoScreen', {
-                    courseName: item.Title,
-                    courseTime: item.Time,
+                    courseId: item.id,
                   })
                 }>
-                <Text numberOfLines={2} style={styles.courseTitle}>
-                  {item.Title}
+                <Text numberOfLines={1} style={styles.courseTitle}>
+                  {item.title}
                 </Text>
-                <Text style={styles.courseTime}>{item.Time}</Text>
+                <Text style={styles.courseTime}>{item.playing_time}</Text>
               </TouchableOpacity>
             </View>
           );
@@ -95,17 +91,20 @@ const MyCourseScreen = ({navigation}) => {
       </View>
       <FlatList
         contentContainerStyle={{marginLeft: 7, padding: 7}}
-        data={Data}
+        data={data}
         renderItem={({item}) => {
           return (
             <View style={styles.previousItemView}>
-              <Image source={{uri: item.image}} style={styles.previousImage} />
+              <Image
+                source={{uri: baseUrl.base + item.poster}}
+                style={styles.previousImage}
+              />
               <View style={styles.textView}>
                 <Text numberOfLines={1} style={styles.textHeading}>
-                  SEO like a pro
+                  {item.course_level}
                 </Text>
                 <Text numberOfLines={1} style={styles.textDescription}>
-                  {item.Title}
+                  {item.title}
                 </Text>
               </View>
               <Ionicons name="arrow-forward" style={styles.arrowIcon} />

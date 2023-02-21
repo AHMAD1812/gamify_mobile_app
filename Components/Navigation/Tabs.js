@@ -1,6 +1,6 @@
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import MainScreen from '../src/MainScreen/index';
+import MainScreen from '../src/MainScreen';
 import VideoChat from '../src/VideoChat/index';
 import MyCourseScreen from '../src/MyCourses';
 import Profile from '../src/ProfileScreens/Profile/index';

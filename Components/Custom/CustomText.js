@@ -1,4 +1,3 @@
-// import {Text, StyleSheet} from 'react-native';
 import {Text, StyleSheet} from 'react-native';
 import {
   widthPercentageToDP as wp,

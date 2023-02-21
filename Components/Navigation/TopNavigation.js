@@ -1,31 +1,29 @@
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import React from 'react';
-import SignIn from '../src/SignInScreen/index';
-import SignUp from '../src/SignUpScreen/index';
-import ForgotPassword from '../src/ForgetPass/index';
-import Verification from '../src/OTPVarification/index';
-import SetNewPassword from '../src/SetPasswordScreen/index';
+import {useSelector} from 'react-redux';
+import {COLORS} from '../Constants/Colors';
 import Categories from '../src/Categories/index';
-import Favourite from '../src/FavouriteCourses';
-import Search from '../src/SearchScreen/index';
-import VideoScreen from '../src/VideoScreen/index';
-import CourseDetail from '../src/CourseDetail';
-import Tabs from './Tabs';
-import FilterScreen from '../src/FilterScreen/index';
-import MyCourseScreen from '../src/MyCourses/index';
-import VideoChat from '../src/VideoChat/index';
-import Chat from '../src/ChatScreen/index';
-import EditProfile from '../src/ProfileScreens/EditProfile/index';
-import TrackingCourse from '../src/CourseTracking/index';
 import CertificateScreen from '../src/Certificate';
+import ChangePassword from '../src/Change Password';
+import Chat from '../src/ChatScreen/index';
+import CourseDetail from '../src/CourseDetail';
+import TrackingCourse from '../src/CourseTracking/index';
+import Favourite from '../src/FavouriteCourses';
+import FilterScreen from '../src/FilterScreen/index';
+import ForgotPassword from '../src/ForgetPass/index';
 import LeaderBoard from '../src/LeaderBoard';
-import Settings from '../src/Settings';
 import NotificationDetail from '../src/NotificationDetails';
 import NotificationScreen from '../src/NotificationScreen';
-import {useSelector} from 'react-redux';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {COLORS} from '../Constants/Colors';
-import ChangePassword from '../src/Change Password';
+import Verification from '../src/OTPVarification/index';
 import Points from '../src/PointsScreen';
+import EditProfile from '../src/ProfileScreens/EditProfile/index';
+import Search from '../src/SearchScreen/index';
+import SetNewPassword from '../src/SetPasswordScreen/index';
+import Settings from '../src/Settings';
+import SignIn from '../src/SignInScreen/index';
+import SignUp from '../src/SignUpScreen/index';
+import VideoScreen from '../src/VideoScreen/index';
+import Tabs from './Tabs';
 const TopNavigation = () => {
   const data = useSelector(state => state.reducer);
 
@@ -126,6 +124,15 @@ const HomeStack = () => {
           headerShown: false,
         }}
       />
+      {/* <Stack.Screen
+        name="MyCourses"
+        component={MyCourseScreen}
+        options={{
+          headerShadowVisible: false,
+          headerTintColor: COLORS.Dark_White,
+          headerShown: false,
+        }}
+      /> */}
       <Stack.Screen
         name="Favourite"
         component={Favourite}
@@ -163,27 +170,6 @@ const HomeStack = () => {
           headerTintColor: COLORS.Dark_White,
         }}
       />
-
-      <Stack.Screen
-        name="MyCourses"
-        component={MyCourseScreen}
-        options={{
-          headerShadowVisible: false,
-          headerShown: false,
-          headerTintColor: COLORS.Dark_White,
-        }}
-      />
-
-      <Stack.Screen
-        name="VideoChat"
-        component={VideoChat}
-        options={{
-          headerShadowVisible: false,
-          headerShown: false,
-          headerTintColor: COLORS.Dark_White,
-        }}
-      />
-
       <Stack.Screen
         name="EditProfile"
         component={EditProfile}
