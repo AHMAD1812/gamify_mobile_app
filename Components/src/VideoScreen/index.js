@@ -15,6 +15,7 @@ import {useSelector} from 'react-redux';
 import createStyle from './styles';
 import {baseUrl} from '../../Constants';
 import {ActivityIndicator} from 'react-native';
+import {heightPercentageToDP} from 'react-native-responsive-screen';
 
 const Videoplayer = ({navigation, route}) => {
   const styles = useThemeAwareObject(createStyle);
@@ -27,38 +28,35 @@ const Videoplayer = ({navigation, route}) => {
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
     {heading: 'UI Fundamentals', name: 'Shared by Surinder T.'},
   ];
-  // const Options = [
-  //   {
-  //     opt: 'Mouse is very very important for us because without mouse we can not do anything anywhere so please use mouse.',
-  //   },
-  //   {opt: 'Computer'},
-  //   {opt: 'Keyboard'},
-  //   {opt: 'Monitor'},
-  //   {opt: 'All of Them'},
-  // ];
+
   useEffect(() => {
     handleCourse();
     return () => Orientation.lockToPortrait();
   }, []);
   const [favourites, favouriteResponse] = usePostMutation();
   const [removefavourites, remFavouriteResponse] = usePostMutation();
+  const [Course, CourseResponse] = usePostMutation();
+  const [CourseQuiz, CourseQuizResponse] = usePostMutation();
   const [addedCourseFlag, setAdded] = useState();
   const [mcqIndex, setMcqIndex] = useState(0);
   const [landScape, setLandScape] = useState(false);
+  const [answer, setAnswer] = useState(false);
   const [LFC, setLFC] = useState(false);
   const [isModal, setisModal] = useState(false);
+  const [score, setScore] = useState(0);
   const [quizModal, setQuizModal] = useState(false);
-  const [btnColor, setbtnColor] = useState(false);
   const handleModal = () => setisModal(!isModal);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [bgcolor, setbgcolor] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const [fullScreen, setFullScreen] = useState(false);
   const [playerState, setPlayerState] = useState(PLAYER_STATES.PAUSED);
   const [showModal, setShowModal] = useState(true);
+  const [nextIcon, setNextIcon] = useState(false);
   const [data, setData] = useState();
-  const [Course, CourseResponse] = usePostMutation();
+  // const [qui]
   const [quiztime, setQuizTime] = useState([]);
   const [option, setOption] = useState([]);
   const onSeeking = currentVideoTime => setCurrentTime(currentVideoTime);
@@ -72,18 +70,10 @@ const Videoplayer = ({navigation, route}) => {
       setPlayerState(PLAYER_STATES.PLAYING);
     }
   };
-
-  const onProgress = data => {
-    // console.log('QUIZTIME', quiztime);
-    // console.log('MCQtime', mcqTime);
+  const onProgress = datas => {
     let time = moment.utc(currentTime * 1000).format('HH:mm:ss');
-    // console.log('Mooment', time);
-
     if (quiztime.includes(time) && showModal) {
-      // setOption(
-      //   data?.questions[mcqIndex] && data?.questions[mcqIndex]?.options,
-      // );
-      console.log('mcq::::', data?.questions[mcqIndex]);
+      setOption(data?.questions[mcqIndex]?.options);
       setShowModal(showModal);
       setQuizModal(true);
       setShowModal(false);
@@ -94,7 +84,7 @@ const Videoplayer = ({navigation, route}) => {
       setMcqIndex(mcqIndex + 1);
     }
     if (!isLoading) {
-      setCurrentTime(data.currentTime);
+      setCurrentTime(datas.currentTime);
     }
   };
   const onPaused = newState => {
@@ -119,13 +109,6 @@ const Videoplayer = ({navigation, route}) => {
       : //  StatusBar.setHidden(true)
         setFullScreen(false);
   };
-  useEffect(() => {
-    Orientation.addOrientationListener(handleOrientation);
-    return () => {
-      Orientation.removeOrientationListener(handleOrientation);
-    };
-  }, []);
-  useEffect(() => {}, [Orientation]);
   const handleFullscreen = () => {
     setLandScape(!landScape);
     if (fullScreen) {
@@ -137,6 +120,9 @@ const Videoplayer = ({navigation, route}) => {
     }
   };
   const onLoadStart = () => setIsLoading(true);
+
+  //Api Hitting
+
   const handleCourse = async () => {
     let url = 'get_student_course_detail';
     let method = 'POST';
@@ -149,11 +135,34 @@ const Videoplayer = ({navigation, route}) => {
         setAdded(Temp?.data?.favuorite);
         setQuizTime(Temp?.data?.times);
       } else {
-        console.log('ELSE ERROR:::');
+        console.log('Hnadle Course Else::');
       }
     } catch (e) {
       console.log(e);
     }
+  };
+  const handleQuiz = async Values => {
+    setNextIcon(true);
+    console.log('Datta', Values);
+    let url = 'attempt_quiz_question';
+    let method = 'POST';
+    let Data = {
+      course_id: data?.courses?.id,
+      question_id: Values.question,
+      answered: Values.answer,
+      score: Values.score,
+    };
+    let token = Token;
+    // try {
+    //   let Temp = await CourseQuiz({url, method, body: Data, token}).unwrap();
+    //   if (Temp.status == 200) {
+    //     console.log('QuizModal:::', Temp);
+    //   } else {
+    //     console.log('Hnadle Quiz Else Error');
+    //   }
+    // } catch (e) {
+    //   console.log('HnadleQuizError', e);
+    // }
   };
   const FavoriteList = async () => {
     let url = 'add_favourite_course';
@@ -162,13 +171,12 @@ const Videoplayer = ({navigation, route}) => {
     let Data = {course_id: data?.courses?.id};
     try {
       let Temp = await favourites({url, method, body: Data, token}).unwrap();
-      console.log('Outside Temp  ', Temp);
       if (Temp.status == 200) {
-        console.log('Api Hit  ', Temp);
+        console.log(' Favourite Api Hit  ', Temp);
         handleModal();
         setAdded(true);
       } else {
-        console.log('ELSE ERROR');
+        console.log('Favourite ELSE ERROR');
       }
     } catch (e) {
       console.log(e);
@@ -187,19 +195,27 @@ const Videoplayer = ({navigation, route}) => {
         token,
       }).unwrap();
       if (Temp.status == 200) {
-        console.log('API HIT', Temp);
+        console.log('Remove Favourite API HIT', Temp);
         handleModal();
         setAdded(false);
       } else {
-        console.log('Else Error');
+        console.log('Remove Favourite Else Error');
       }
     } catch (e) {
       console.log(e);
     }
   };
-  // console.log('McqTitle', data?.questions[mcqIndex]?.title);
-  // console.log('McqIndex', mcqIndex);
 
+  //All Use-Effects
+
+  useEffect(() => {
+    Orientation.addOrientationListener(handleOrientation);
+    return () => {
+      Orientation.removeOrientationListener(handleOrientation);
+    };
+  }, []);
+  useEffect(() => {}, [Orientation]);
+  console.log('Data:::', data);
   return (
     <View style={styles.mainContainer}>
       <View>
@@ -237,38 +253,92 @@ const Videoplayer = ({navigation, route}) => {
           onPress={() => {
             Orientation.lockToPortrait();
             setLandScape(false);
+            setPlayerState(PLAYER_STATES.PAUSED);
           }}
           style={styles.backIconView}>
           <Ionicons name="ios-chevron-back" style={styles.backicon} />
         </TouchableOpacity>
       )}
+      <View style={styles.pointsView}>
+        <Ionicons name="ios-podium-sharp" style={styles.pointsIcon} />
+        <Text>{score}</Text>
+      </View>
       {fullScreen && (
         <Modal style={styles.quizModal} isVisible={quizModal}>
           <ScrollView showsVerticalScrollIndicator={false}>
-            <Text style={styles.question}>
-              Question:{' '}
-              <Text style={styles.questionStatement}>
-                {data?.questions[mcqIndex]?.title}
+            <View style={styles.modalTopRow}>
+              <Text style={styles.question}>
+                Question:{' '}
+                <Text style={styles.questionStatement}>
+                  {/* {data?.questions[mcqIndex]?.title} */}
+                  question no 1 is very important as it depends on our lifes
+                </Text>
               </Text>
-            </Text>
+              {nextIcon && (
+                <TouchableOpacity
+                  onPress={() => {
+                    setQuizModal(false), setPlayerState(PLAYER_STATES.PLAYING);
+                  }}
+                  style={styles.nextView}>
+                  <Ionicons name="md-chevron-forward" style={styles.nextIcon} />
+                </TouchableOpacity>
+              )}
+            </View>
             <FlatList
               data={option}
               ListEmptyComponent={<Text>Empty </Text>}
+              contentContainerStyle={{marginTop: heightPercentageToDP(3)}}
               renderItem={({item}) => {
-                console.log('Items::::::::', item);
+                console.log('Options:::', item);
                 return (
                   <TouchableOpacity
                     onPress={() => {
-                      setQuizModal(false), setMcqIndex(mcqIndex + 1);
-                      setPlayerState(PLAYER_STATES.PLAYING);
+                      setMcqIndex(mcqIndex + 1);
+                      item?.correct
+                        ? [
+                            setScore(
+                              score +
+                                parseInt(data?.questions[mcqIndex]?.score),
+                            ),
+                            ((temp = true),
+                            (SingleScore = parseInt(
+                              data?.questions[mcqIndex]?.score,
+                            ))),
+                          ]
+                        : [((temp = false), (SingleScore = 0))];
+
+                      setbgcolor(true);
+                      let Values = {
+                        question: item.question_id,
+                        score: SingleScore,
+                        answer: temp,
+                      };
+                      handleQuiz(Values);
                     }}
-                    style={styles.options}>
+                    style={[
+                      styles.options,
+                      bgcolor
+                        ? item?.correct
+                          ? {backgroundColor: styles.greenColor}
+                          : {backgroundColor: styles.redColor}
+                        : {backgroundColor: styles.whiteColor},
+                    ]}>
                     <View style={styles.textView}>
-                      <Text style={styles.optionText}>{item.opt}</Text>
+                      <Text style={styles.optionText}>{item.title}</Text>
                     </View>
-                    <View style={styles.checkView}>
-                      <Ionicons name="md-checkmark" style={styles.checkIcon} />
-                    </View>
+                    {/* <View style={styles.checkView}>
+                      {bgcolor ? (
+                        <Ionicons
+                          name="md-checkmark"
+                          style={styles.checkIcon}
+                        />
+                      ) : (
+                        <Ionicons
+                          name="md-close-outline"
+                          style={styles.checkIcon}
+                        />
+                      )}
+                    </View> */}
                   </TouchableOpacity>
                 );
               }}

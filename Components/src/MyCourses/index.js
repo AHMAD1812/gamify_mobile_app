@@ -16,9 +16,10 @@ const MyCourseScreen = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
   const reducerData = useSelector(state => state.reducer.token);
   const [data, setData] = useState();
+  const [PreviousCourse, setPreviousCourse] = useState();
   const isFocused = useIsFocused();
   const [MyCourses, MyCourseResponse] = usePostMutation();
-  console.log('Api Hit ', data);
+  console.log('DATA::::: ', data);
 
   useEffect(() => {
     isFocused && handleMyCourse();
@@ -30,9 +31,11 @@ const MyCourseScreen = ({navigation}) => {
     let token = reducerData;
     try {
       let Temp = await MyCourses({url, method, token}).unwrap();
+      console.log('MyCourseResponse', MyCourseResponse);
       if (Temp.status == 200) {
-        console.log('Api Hit ', Temp);
-        setData(Temp?.data);
+        console.log('TEMP ', Temp);
+        setData(Temp?.data?.current_courses);
+        setPreviousCourse(Temp?.data?.previous_courses);
       } else {
         console.log('Else Error');
       }
@@ -91,7 +94,7 @@ const MyCourseScreen = ({navigation}) => {
       </View>
       <FlatList
         contentContainerStyle={{marginLeft: 7, padding: 7}}
-        data={data}
+        data={PreviousCourse}
         renderItem={({item}) => {
           return (
             <View style={styles.previousItemView}>

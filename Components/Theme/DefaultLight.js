@@ -13,6 +13,7 @@ const DEFAULT_LIGHT_COLOR_THEME = {
   avatarColor: colors.Dark_Off_White,
   opacityBlue: colors.opacityBlue,
   darkGreen: colors.darkGreen,
+  mcqGreen: colors.lightGreen,
 };
 const FONT_FAMILY = {
   regular: fontFamily.regluar,

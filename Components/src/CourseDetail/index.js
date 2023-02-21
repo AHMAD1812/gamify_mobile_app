@@ -195,9 +195,7 @@ const CourseDetail = ({navigation, route}) => {
           )}
           {addedCourseFlag ? (
             <TouchableOpacity
-              onPress={() => {
-                addCourse();
-              }}
+            disabled
               style={[
                 styles.buyNowBtn,
                 {backgroundColor: 'green', borderColor: 'green'},
