@@ -317,6 +317,13 @@ const createStyle = theme => {
       width: wp(90),
       alignSelf: 'center',
     },
+    reviewmodal: {
+      backgroundColor: theme.color.backgroundColor,
+      height: hp(40),
+      borderRadius: theme.radius.radius2,
+      width: wp(90),
+      alignSelf: 'center',
+    },
     insideModalView: {
       flex: 1,
       marginTop: wp(4),
@@ -354,10 +361,46 @@ const createStyle = theme => {
       textAlign: 'center',
       fontFamily: theme.family.medium,
     },
+    textInputView: {
+      width: wp(85),
+      borderWidth: 1,
+      marginTop: 0,
+      alignSelf: 'center',
+    },
+    feedbackInput: {
+      width: wp(80),
+      height: hp(20),
+      fontSize: theme.size.small,
+      textAlignVertical: 'top',
+    },
+    emptyView: {
+      alignSelf: 'center',
+      justifyContent: 'center',
+      flex: 1,
+      alignItems: 'center',
+    },
+    image: {
+      height: hp(20),
+      width: wp(40),
+      alignSelf: 'center',
+    },
+    emptyText: {
+      color: theme.color.textBlack,
+      textAlign: 'center',
+      marginTop: wp(5),
+    },
     indicatorColor: theme.color.primaryColor,
     greenColor: theme.color.mcqGreen,
     redColor: theme.color.pdfBackground,
     whiteColor: theme.color.backgroundColor,
+    ratings: {
+      alignSelf: 'center',
+    },
+    starColors: {
+      color: theme.color.primaryColor,
+      fontSize: theme.size.xLarge,
+    },
+    placeholderTextColor: theme.color.textBlack,
   });
   return styles;
 };

@@ -97,7 +97,13 @@ const MyCourseScreen = ({navigation}) => {
         data={PreviousCourse}
         renderItem={({item}) => {
           return (
-            <View style={styles.previousItemView}>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('videoScreen', {
+                  courseId: item.id,
+                })
+              }
+              style={styles.previousItemView}>
               <Image
                 source={{uri: baseUrl.base + item.poster}}
                 style={styles.previousImage}
@@ -111,7 +117,7 @@ const MyCourseScreen = ({navigation}) => {
                 </Text>
               </View>
               <Ionicons name="arrow-forward" style={styles.arrowIcon} />
-            </View>
+            </TouchableOpacity>
           );
         }}
       />

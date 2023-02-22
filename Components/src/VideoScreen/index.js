@@ -1,10 +1,12 @@
 import React, {useState, useRef, useEffect} from 'react';
 import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
+import TextInput from '../../Custom/CustomTextInput';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Modal from 'react-native-modal';
 import moment from 'moment/moment';
 import Text from '../../Custom/CustomText';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
+import StarRating from 'react-native-star-rating-widget';
 import Video from 'react-native-video';
 import MediaControls, {PLAYER_STATES} from 'react-native-media-controls';
 import {FlatList} from 'react-native-gesture-handler';
@@ -37,6 +39,7 @@ const Videoplayer = ({navigation, route}) => {
   const [removefavourites, remFavouriteResponse] = usePostMutation();
   const [Course, CourseResponse] = usePostMutation();
   const [CourseQuiz, CourseQuizResponse] = usePostMutation();
+  const [CourseReview, CourseReviewResponse] = usePostMutation();
   const [addedCourseFlag, setAdded] = useState();
   const [mcqIndex, setMcqIndex] = useState(0);
   const [landScape, setLandScape] = useState(false);
@@ -45,7 +48,11 @@ const Videoplayer = ({navigation, route}) => {
   const [isModal, setisModal] = useState(false);
   const [score, setScore] = useState(0);
   const [quizModal, setQuizModal] = useState(false);
+  const [reviewModal, setReviewModal] = useState(false);
+  const [description, setDescription] = useState('');
   const handleModal = () => setisModal(!isModal);
+  const handleReviewModal = () => setReviewModal(!reviewModal);
+  const [rating, setRating] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [bgcolor, setbgcolor] = useState(false);
@@ -56,9 +63,10 @@ const Videoplayer = ({navigation, route}) => {
   const [showModal, setShowModal] = useState(true);
   const [nextIcon, setNextIcon] = useState(false);
   const [data, setData] = useState();
-  // const [qui]
   const [quiztime, setQuizTime] = useState([]);
   const [option, setOption] = useState([]);
+  const [Lecture, setLecture] = useState('');
+
   const onSeeking = currentVideoTime => setCurrentTime(currentVideoTime);
   const videoPlayer = useRef(null);
   const onReplay = () => {
@@ -72,17 +80,13 @@ const Videoplayer = ({navigation, route}) => {
   };
   const onProgress = datas => {
     let time = moment.utc(currentTime * 1000).format('HH:mm:ss');
-    if (quiztime.includes(time) && showModal) {
+    if (quiztime[mcqIndex] == time && showModal) {
       setOption(data?.questions[mcqIndex]?.options);
-      setShowModal(showModal);
       setQuizModal(true);
       setShowModal(false);
       setPlayerState(PLAYER_STATES.PAUSED);
     }
-    if (quiztime.includes(parseInt(currentTime) - 1)) {
-      setShowModal(true);
-      setMcqIndex(mcqIndex + 1);
-    }
+
     if (!isLoading) {
       setCurrentTime(datas.currentTime);
     }
@@ -122,7 +126,6 @@ const Videoplayer = ({navigation, route}) => {
   const onLoadStart = () => setIsLoading(true);
 
   //Api Hitting
-
   const handleCourse = async () => {
     let url = 'get_student_course_detail';
     let method = 'POST';
@@ -134,6 +137,7 @@ const Videoplayer = ({navigation, route}) => {
         setData(Temp?.data);
         setAdded(Temp?.data?.favuorite);
         setQuizTime(Temp?.data?.times);
+        setLecture(Temp?.data?.courses?.lecture);
       } else {
         console.log('Hnadle Course Else::');
       }
@@ -205,7 +209,28 @@ const Videoplayer = ({navigation, route}) => {
       console.log(e);
     }
   };
-
+  const handleReview = async () => {
+    let url = 'mark_complete_course';
+    let method = 'POST';
+    let datas = {
+      course_id: data?.courses?.id,
+      rating: rating,
+      description: description,
+    };
+    console.log('data::::::::', datas);
+    let token = Token;
+    try {
+      let Temp = await CourseReview({url, method, body: datas, token}).unwrap();
+      if (Temp.status == 200) {
+        console.log('REVIEW API HIT ', Temp);
+        handleReviewModal();
+      } else {
+        console.log('Review  Else Error ');
+      }
+    } catch (e) {
+      console.log('Error', e);
+    }
+  };
   //All Use-Effects
 
   useEffect(() => {
@@ -215,7 +240,9 @@ const Videoplayer = ({navigation, route}) => {
     };
   }, []);
   useEffect(() => {}, [Orientation]);
-  console.log('Data:::', data);
+  console.log('data::', data);
+
+  console.log('ratings::', Lecture);
   return (
     <View style={styles.mainContainer}>
       <View>
@@ -270,14 +297,17 @@ const Videoplayer = ({navigation, route}) => {
               <Text style={styles.question}>
                 Question:{' '}
                 <Text style={styles.questionStatement}>
-                  {/* {data?.questions[mcqIndex]?.title} */}
-                  question no 1 is very important as it depends on our lifes
+                  {data?.questions[mcqIndex]?.title}
                 </Text>
               </Text>
               {nextIcon && (
                 <TouchableOpacity
                   onPress={() => {
-                    setQuizModal(false), setPlayerState(PLAYER_STATES.PLAYING);
+                    setbgcolor(false);
+                    setMcqIndex(mcqIndex + 1);
+                    setQuizModal(false);
+                    setPlayerState(PLAYER_STATES.PLAYING);
+                    setShowModal(true);
                   }}
                   style={styles.nextView}>
                   <Ionicons name="md-chevron-forward" style={styles.nextIcon} />
@@ -289,11 +319,11 @@ const Videoplayer = ({navigation, route}) => {
               ListEmptyComponent={<Text>Empty </Text>}
               contentContainerStyle={{marginTop: heightPercentageToDP(3)}}
               renderItem={({item}) => {
-                console.log('Options:::', item);
                 return (
                   <TouchableOpacity
                     onPress={() => {
-                      setMcqIndex(mcqIndex + 1);
+                      // setMcqIndex(mcqIndex + 1);
+                      console.log('Questions::', data?.questions[mcqIndex]);
                       item?.correct
                         ? [
                             setScore(
@@ -377,7 +407,7 @@ const Videoplayer = ({navigation, route}) => {
               onPress={() => setLFC(!LFC)}
               style={styles.iconView}>
               <Ionicons name="file-tray" style={styles.icons} />
-              <Text style={styles.iconText}>Files</Text>
+              <Text style={styles.iconText}>Lectures</Text>
             </TouchableOpacity>
             <TouchableOpacity
               onPress={() =>
@@ -405,22 +435,32 @@ const Videoplayer = ({navigation, route}) => {
         {LFC && (
           <FlatList
             style={styles.flatList}
+            ListEmptyComponent={() => (
+              <View style={styles.emptyView}>
+                <Image
+                  style={styles.image}
+                  source={require('../../../assets/images/Favourite.png')}
+                />
+                <Text style={styles.emptyText}>No lecture Found</Text>
+              </View>
+            )}
             data={Data}
             renderItem={({item}) => {
+              console.log('Itemmm:::::::', item);
               return (
                 <TouchableOpacity style={styles.pdfView}>
                   <View style={styles.pdfImageView}>
                     <Image
                       resizeMode={'contain'}
                       source={{
-                        uri: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/PDF_file_icon.svg/640px-PDF_file_icon.svg.png',
+                        uri: baseUrl.base + item.file,
                       }}
                       style={styles.pdfImage}
                     />
                   </View>
                   <View style={styles.pdfTextView}>
-                    <Text style={styles.pdfHeading}>{item.heading} </Text>
-                    <Text style={styles.writerName}>{item.name}</Text>
+                    <Text style={styles.pdfHeading}>{item.title} </Text>
+                    <Text style={styles.writerName}>{item.description}</Text>
                   </View>
                   <Ionicons
                     name="ios-ellipsis-horizontal"
@@ -458,9 +498,23 @@ const Videoplayer = ({navigation, route}) => {
               <Text style={styles.favoriteText}>Add to Favourite</Text>
             </TouchableOpacity>
           )}
-          <TouchableOpacity style={styles.watchNowButton}>
-            <Text style={styles.watchNowText}>Complete</Text>
-          </TouchableOpacity>
+          {data?.student_courses?.status == 'completed' ? (
+            <TouchableOpacity
+              disabled
+              onPress={() => handleReviewModal()}
+              style={[
+                styles.watchNowButton,
+                {backgroundColor: 'green', borderColor: 'green'},
+              ]}>
+              <Text style={styles.watchNowText}>Completed</Text>
+            </TouchableOpacity>
+          ) : (
+            <TouchableOpacity
+              onPress={() => handleReviewModal()}
+              style={styles.watchNowButton}>
+              <Text style={styles.watchNowText}>Complete</Text>
+            </TouchableOpacity>
+          )}
         </View>
       )}
 
@@ -487,6 +541,35 @@ const Videoplayer = ({navigation, route}) => {
 
           <TouchableOpacity style={styles.modalButton} onPress={handleModal}>
             <Text style={styles.buttonTxt}>Ok</Text>
+          </TouchableOpacity>
+        </View>
+      </Modal>
+      <Modal onBackButtonPress={handleReviewModal} isVisible={reviewModal}>
+        <View style={styles.reviewmodal}>
+          <View style={styles.insideModalView}>
+            <Text style={styles.modalTextheading}>Feedback!</Text>
+            <StarRating
+              style={styles.ratings}
+              color={styles.starColors.color}
+              starSize={styles.starColors.fontSize}
+              rating={rating}
+              onChange={setRating}
+            />
+            <TextInput
+              scrollEnabled={true}
+              multiline={true}
+              onChangeText={setDescription}
+              placeholder={'We`d love to hear your feedback'}
+              placeholderTextColor={styles.placeholderTextColor}
+              textContainer={styles.textInputView}
+              style={styles.feedbackInput}
+            />
+          </View>
+
+          <TouchableOpacity
+            style={styles.modalButton}
+            onPress={() => handleReview()}>
+            <Text style={styles.buttonTxt}>Submit</Text>
           </TouchableOpacity>
         </View>
       </Modal>
