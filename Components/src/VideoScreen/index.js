@@ -124,7 +124,7 @@ const Videoplayer = ({navigation, route}) => {
     }
   };
   const onLoadStart = () => setIsLoading(true);
-
+  console.log('data:::::::', data);
   //Api Hitting
   const handleCourse = async () => {
     let url = 'get_student_course_detail';
@@ -413,6 +413,7 @@ const Videoplayer = ({navigation, route}) => {
               onPress={() =>
                 navigation.navigate('Chat', {
                   username: data?.courses?.creator?.full_name,
+                  id: data?.courses?.creator?.id,
                 })
               }
               style={styles.iconView}>

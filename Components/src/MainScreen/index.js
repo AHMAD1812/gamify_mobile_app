@@ -16,6 +16,7 @@ import {useIsFocused} from '@react-navigation/native';
 
 const MainScreen = ({navigation}) => {
   const reducerData = useSelector(state => state.reducer.token);
+  const user = useSelector(state => state.reducer.user);
   const [searchData, setSearhData] = useState('');
   const [Courses, responseInfo] = usePostMutation();
   const [data, setData] = useState();
@@ -27,7 +28,7 @@ const MainScreen = ({navigation}) => {
   const handleSearch = term => {
     setSearhData(term);
   };
-
+  console.log('User Data', user);
   useEffect(() => {
     isFocused && getCourses();
     isFocused && getCategories();
@@ -78,7 +79,7 @@ const MainScreen = ({navigation}) => {
         onFavouriteScreen={() => navigation.navigate('Favourite')}
         rightIcon
         onBellPress={() => navigation.navigate('Notification')}
-        text={<Text style={styles.nameHeading}>Hi Hamza</Text>}
+        text={<Text style={styles.nameHeading}>Hi {user?.full_name}</Text>}
         subText={<Text style={styles.startText}>Lets Start Learning</Text>}
         searchBar
         value={searchData}

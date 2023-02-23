@@ -1,5 +1,11 @@
 import React, {useState} from 'react';
-import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
+import {
+  ActivityIndicator,
+  Image,
+  ScrollView,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import Modal from 'react-native-modal';
 import Snackbar from 'react-native-snackbar';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -45,7 +51,7 @@ const Profile = ({navigation}) => {
     }
   };
   return (
-    <ScrollView
+    <View
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
       style={styles.mainContainer}>
@@ -91,7 +97,7 @@ const Profile = ({navigation}) => {
           </TouchableOpacity>
         </View>
       </View>
-      <View style={styles.InfoView}>
+      <ScrollView showsVerticalScrollIndicator={false} style={styles.InfoView}>
         <ProfilCard
           mainContainer={styles.mainView}
           onPress={() => navigation.navigate('Settings')}
@@ -139,7 +145,7 @@ const Profile = ({navigation}) => {
           viewName={styles.infoDeleteText}
           iconView={styles.iconDeleteView}
           icon={<Ionicons name="trash-outline" style={styles.deleteIcon} />}
-          name={'Help'}
+          name={'Delete Profile'}
           rightIcon={
             <Ionicons name="arrow-forward" style={styles.deleteIconArrow} />
           }
@@ -156,7 +162,7 @@ const Profile = ({navigation}) => {
             }
           />
         </View>
-      </View>
+      </ScrollView>
       <Modal onBackButtonPress={handleModal} isVisible={isModal}>
         <View style={styles.modal}>
           <View style={styles.insideModalView}>
@@ -174,7 +180,11 @@ const Profile = ({navigation}) => {
             <TouchableOpacity
               style={styles.yesButton}
               onPress={() => handleData()}>
-              <Text style={styles.yesText}>Yes</Text>
+              {responseInfo?.isLoading ? (
+                <ActivityIndicator color={styles.indicatorColor} size="small" />
+              ) : (
+                <Text style={styles.yesText}>Yes</Text>
+              )}
             </TouchableOpacity>
             <TouchableOpacity style={styles.noButton} onPress={handleModal}>
               <Text style={styles.buttonTxt}>No</Text>
@@ -182,7 +192,7 @@ const Profile = ({navigation}) => {
           </View>
         </View>
       </Modal>
-    </ScrollView>
+    </View>
   );
 };
 

@@ -117,7 +117,16 @@ const createStyle = theme => {
       fontSize: theme.size.large,
       color: theme.color.textBlue,
     },
+    indicatorColor: theme.color.primaryColor,
+    indicator: {
+      color: theme.color.primaryColor,
+      alignSelf: 'center',
+      justifyContent: 'center',
+      flex: 1,
+      alignItems: 'center',
+    },
   });
+
   return styles;
 };
 

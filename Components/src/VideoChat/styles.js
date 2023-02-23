@@ -73,6 +73,14 @@ const createStyle = theme => {
       fontSize: theme.size.xSmall,
       marginBottom: wp(2),
     },
+    indicatorColor: theme.color.primaryColor,
+    indicator: {
+      color: theme.color.primaryColor,
+      alignSelf: 'center',
+      justifyContent: 'center',
+      flex: 1,
+      alignItems: 'center',
+    },
   });
   return styles;
 };

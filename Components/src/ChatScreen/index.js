@@ -1,4 +1,5 @@
 import React, {useEffect, useState} from 'react';
+import {ActivityIndicator} from 'react-native';
 import {Bubble, GiftedChat, Send} from 'react-native-gifted-chat';
 import Snackbar from 'react-native-snackbar';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
@@ -20,6 +21,8 @@ const Chat = ({navigation, route}) => {
     initiateChat();
   }, []);
 
+  console.log('chatId', chatId, 'route.params.id', route.params.id);
+
   const initiateChat = async () => {
     let url = 'initiate_chat';
     let method = 'POST';
@@ -38,7 +41,9 @@ const Chat = ({navigation, route}) => {
           duration: Snackbar.LENGTH_SHORT,
         });
       }
+      console.log('temp', temp);
     } catch (e) {
+      console.log('e', e);
       Snackbar.show({
         text: 'NetWork Error',
         textColor: styles.snackbarText,
@@ -125,7 +130,6 @@ const Chat = ({navigation, route}) => {
     let method = 'POST';
     let token = reducerData;
     let data = {type: 'text', message: message[0].text, chat_id: chatId};
-
     try {
       let temp = await sendChat({url, method, body: data, token}).unwrap();
       if (temp.status == 200) {
@@ -152,7 +156,9 @@ const Chat = ({navigation, route}) => {
     );
   };
 
-  return (
+  return responseInfo.isLoading ? (
+    <ActivityIndicator />
+  ) : (
     <GiftedChat
       messages={messages}
       onSend={messages => onSend(messages)}

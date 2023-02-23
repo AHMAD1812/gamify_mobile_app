@@ -180,9 +180,13 @@ const CourseDetail = ({navigation, route}) => {
                 styles.addCartBtn,
                 {backgroundColor: 'red', borderColor: 'red'},
               ]}>
-              <Text style={[styles.addcartText, {color: 'white'}]}>
-                Remove From Favourite
-              </Text>
+              {remFavouriteResponse?.isLoading ? (
+                <ActivityIndicator color={'white'} size="small" />
+              ) : (
+                <Text style={[styles.addcartText, {color: 'white'}]}>
+                  Remove From Favourite
+                </Text>
+              )}
             </TouchableOpacity>
           ) : (
             <TouchableOpacity
@@ -190,12 +194,16 @@ const CourseDetail = ({navigation, route}) => {
                 FavoriteList();
               }}
               style={styles.addCartBtn}>
-              <Text style={styles.addcartText}>Add to Favourite</Text>
+              {favouriteResponse.isLoading ? (
+                <ActivityIndicator color={styles.indicatorColor} size="small" />
+              ) : (
+                <Text style={styles.addcartText}>Add to Favourite</Text>
+              )}
             </TouchableOpacity>
           )}
           {addedCourseFlag ? (
             <TouchableOpacity
-            disabled
+              disabled
               style={[
                 styles.buyNowBtn,
                 {backgroundColor: 'green', borderColor: 'green'},

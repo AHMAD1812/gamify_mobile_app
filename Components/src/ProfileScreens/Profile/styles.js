@@ -24,12 +24,12 @@ const createStyle = theme => {
     },
     bottomContainer: {
       backgroundColor: theme.color.backgroundColor,
-      width: wp(85),
+      width: wp(90),
       alignSelf: 'center',
       marginTop: hp(-15),
       borderRadius: theme.radius.radius3,
       elevation: 5,
-      padding: 10,
+      padding: 15,
     },
     firstRow: {
       flexDirection: 'row',
@@ -42,7 +42,7 @@ const createStyle = theme => {
       borderRadius: theme.radius.radius2,
       width: hp(8),
       height: hp(8),
-    },  
+    },
     nameView: {
       width: wp(50),
     },
@@ -67,7 +67,7 @@ const createStyle = theme => {
       marginBottom: wp(4),
     },
     enrolledBtn: {
-      width: wp(35),
+      width: wp(38),
       backgroundColor: theme.color.backgroundColor,
       padding: 5,
       borderRadius: theme.radius.radius2,
@@ -75,7 +75,7 @@ const createStyle = theme => {
       borderWidth: 1,
     },
     pointBtn: {
-      width: wp(35),
+      width: wp(38),
       borderRadius: theme.radius.radius2,
       backgroundColor: theme.color.primaryColor,
       borderColor: theme.color.primaryColor,
@@ -95,11 +95,12 @@ const createStyle = theme => {
       color: theme.color.textWhite,
     },
     InfoView: {
-      width: wp(90),
-      alignSelf: 'center',
+      width: wp(100),
     },
     mainView: {
       marginTop: hp(2),
+      width: wp(90),
+      alignSelf: 'center',
     },
     iconView: {
       height: hp(6),
@@ -232,6 +233,7 @@ const createStyle = theme => {
     },
     snackbarColor: theme.color.textRed,
     snackbarText: theme.color.textWhite,
+    indicatorColor: theme.color.primaryColor,
   });
   return styles;
 };
