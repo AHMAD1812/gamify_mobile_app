@@ -157,16 +157,16 @@ const Videoplayer = ({navigation, route}) => {
       score: Values.score,
     };
     let token = Token;
-    // try {
-    //   let Temp = await CourseQuiz({url, method, body: Data, token}).unwrap();
-    //   if (Temp.status == 200) {
-    //     console.log('QuizModal:::', Temp);
-    //   } else {
-    //     console.log('Hnadle Quiz Else Error');
-    //   }
-    // } catch (e) {
-    //   console.log('HnadleQuizError', e);
-    // }
+    try {
+      let Temp = await CourseQuiz({url, method, body: Data, token}).unwrap();
+      if (Temp.status == 200) {
+        console.log('QuizModal:::', Temp);
+      } else {
+        console.log('Hnadle Quiz Else Error');
+      }
+    } catch (e) {
+      console.log('HnadleQuizError', e);
+    }
   };
   const FavoriteList = async () => {
     let url = 'add_favourite_course';

@@ -113,6 +113,7 @@ const HomeStack = () => {
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
           headerShown: false,
+          unmountonBlur: true,
         }}
       />
       <Stack.Screen
@@ -122,6 +123,7 @@ const HomeStack = () => {
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
           headerShown: false,
+          unmountonBlur: true,
         }}
       />
       {/* <Stack.Screen
@@ -131,6 +133,7 @@ const HomeStack = () => {
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
           headerShown: false,
+          unmountonBlur: true,
         }}
       /> */}
       <Stack.Screen
@@ -139,6 +142,7 @@ const HomeStack = () => {
         options={{
           headerShadowVisible: false,
           headerShown: false,
+          unmountonBlur: true,
           headerTintColor: COLORS.Dark_White,
         }}
       />
@@ -149,6 +153,7 @@ const HomeStack = () => {
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
           headerShown: false,
+          unmountonBlur: true,
         }}
       />
       <Stack.Screen
@@ -157,6 +162,7 @@ const HomeStack = () => {
         options={{
           headerShadowVisible: false,
           headerShown: false,
+          unmountonBlur: true,
           headerTintColor: COLORS.Dark_White,
         }}
       />
@@ -167,6 +173,7 @@ const HomeStack = () => {
         options={{
           headerShadowVisible: false,
           headerShown: false,
+          unmountonBlur: true,
           headerTintColor: COLORS.Dark_White,
         }}
       />
@@ -176,6 +183,7 @@ const HomeStack = () => {
         options={{
           headerShadowVisible: false,
           headerShown: false,
+          unmountonBlur: true,
           headerTintColor: COLORS.Dark_White,
         }}
       />
@@ -186,12 +194,14 @@ const HomeStack = () => {
         options={{
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
+          unmountonBlur: true,
         }}
       />
       <Stack.Screen
         name="Certification"
         component={CertificateScreen}
         options={{
+          unmountonBlur: true,
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
         }}
@@ -201,6 +211,7 @@ const HomeStack = () => {
         name="Chat"
         component={Chat}
         options={({route}) => ({
+          unmountonBlur: true,
           headerTitleAlign: 'center',
           title: route.params.username,
           headerBackTitleVisible: false,
@@ -213,6 +224,7 @@ const HomeStack = () => {
         options={{
           headerShadowVisible: false,
           headerShown: false,
+          unmountonBlur: true,
           headerTintColor: COLORS.Dark_White,
         }}
       />
@@ -222,6 +234,7 @@ const HomeStack = () => {
         options={{
           headerShadowVisible: false,
           headerShown: false,
+          unmountonBlur: true,
           headerTintColor: COLORS.Dark_White,
         }}
       />
@@ -231,6 +244,7 @@ const HomeStack = () => {
         options={{
           headerShadowVisible: false,
           headerShown: false,
+          unmountonBlur: true,
           headerTintColor: COLORS.Dark_White,
         }}
       />
@@ -241,6 +255,7 @@ const HomeStack = () => {
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
           headerShown: false,
+          unmountonBlur: true,
         }}
       />
       <Stack.Screen
@@ -250,6 +265,7 @@ const HomeStack = () => {
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
           headerShown: false,
+          unmountonBlur: true,
         }}
       />
       <Stack.Screen
@@ -259,6 +275,7 @@ const HomeStack = () => {
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,
           headerShown: false,
+          unmountonBlur: true,
         }}
       />
     </Stack.Navigator>

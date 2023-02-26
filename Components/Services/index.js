@@ -9,7 +9,7 @@ export const postApi = createApi({
   endpoints: builder => ({
     post: builder.mutation({
       query: ({url, method, body, token}) => {
-        console.log('Data:::', url, method, body, token);
+        // console.log('Data:::', url, method, body, token);
         return {
           url: url,
           method: method,
