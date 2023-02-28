@@ -123,6 +123,7 @@ const Videoplayer = ({navigation, route}) => {
       Orientation.lockToLandscapeLeft();
     }
   };
+
   const onLoadStart = () => setIsLoading(true);
   console.log('data:::::::', data);
   //Api Hitting

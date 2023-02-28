@@ -1,7 +1,12 @@
 import React from 'react';
 import {useEffect} from 'react';
-import {Image, ScrollView, TouchableOpacity, View} from 'react-native';
-import {FlatList} from 'react-native-gesture-handler';
+import {
+  Image,
+  ScrollView,
+  TouchableOpacity,
+  View,
+  FlatList,
+} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Header from '../../Custom/CustomHeader';
 import Text from '../../Custom/CustomText';
@@ -34,7 +39,6 @@ const MyCourseScreen = ({navigation}) => {
     let token = reducerData;
     try {
       let Temp = await MyCourses({url, method, token}).unwrap();
-      // console.log('MyCourseResponse', MyCourseResponse);
       if (Temp.status == 200) {
         console.log('TEMP ', Temp);
         setData(Temp?.data?.current_courses);
@@ -68,6 +72,15 @@ const MyCourseScreen = ({navigation}) => {
           <Text style={styles.weekRow}>My Courses</Text>
           <FlatList
             horizontal={true}
+            ListEmptyComponent={
+              <View style={styles.noDataView}>
+                <Image
+                  source={require('../../../assets/images/noData.png')}
+                  style={styles.noData}
+                />
+                <Text style={styles.noDataText}>Add course First</Text>
+              </View>
+            }
             contentContainerStyle={{
               marginHorizontal: 10,
               padding: 5,
@@ -107,6 +120,17 @@ const MyCourseScreen = ({navigation}) => {
           </View>
           <FlatList
             contentContainerStyle={{marginLeft: 7, padding: 7}}
+            ListEmptyComponent={
+              <View style={styles.noDataView}>
+                <Image
+                  source={require('../../../assets/images/noData.png')}
+                  style={styles.noData}
+                />
+                <Text style={styles.noDataText}>
+                  No Previous Data Available
+                </Text>
+              </View>
+            }
             data={PreviousCourse}
             renderItem={({item}) => {
               return (

@@ -6,7 +6,8 @@ import {
 const createStyle = theme => {
   const styles = StyleSheet.create({
     mainContainer: {
-      backgroundColor: theme.color.opacityBlue,
+      backgroundColor: theme.color.backgroundColor,
+      // backgroundColor: theme.color.opacityBlue,
       flex: 1,
     },
     topContainer: {
@@ -14,6 +15,22 @@ const createStyle = theme => {
       borderBottomStartRadius: theme.radius.radius3,
       borderBottomEndRadius: theme.radius.radius3,
       backgroundColor: theme.color.primaryColor,
+    },
+    noDataView: {
+      width: wp(90),
+      alignSelf: 'center',
+      height: hp(25),
+    },
+    noData: {
+      height: hp(20),
+      width: wp(40),
+      // tintColor: theme.color.opacityBlue,
+      // backgroundColor: theme.color.opacityBlue,
+      alignSelf: 'center',
+    },
+    noDataText: {
+      alignSelf: 'center',
+      color: theme.color.textBlack,
     },
     iconView: {
       flexDirection: 'row',

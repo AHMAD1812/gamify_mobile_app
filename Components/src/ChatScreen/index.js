@@ -21,7 +21,7 @@ const Chat = ({navigation, route}) => {
   const socket = useRef(null);
   const reducerData = useSelector(state => state.reducer.token);
   // const user = useSelector(state => state.reducer.user);
-  const SOCKET_URL = 'http://163.172.62.21:8008';
+  const SOCKET_URL = 'http://163.172.62.21:9443';
   const userData = useSelector(state => state.reducer.user);
   useEffect(() => {
     initiateChat();

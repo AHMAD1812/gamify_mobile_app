@@ -5,6 +5,7 @@ import {
   FlatList,
   TouchableOpacity,
   View,
+  Image,
 } from 'react-native';
 import Snackbar from 'react-native-snackbar';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -71,6 +72,15 @@ const VideoChat = ({navigation}) => {
       ) : (
         <FlatList
           data={message}
+          ListEmptyComponent={
+            <View style={styles.noDataView}>
+              <Image
+                source={require('../../../assets/images/noData.png')}
+                style={styles.noData}
+              />
+              <Text style={styles.noDataText}>No Chat Found</Text>
+            </View>
+          }
           renderItem={({item}) => {
             return (
               <Message

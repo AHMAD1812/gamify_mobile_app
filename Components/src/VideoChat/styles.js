@@ -23,6 +23,21 @@ const createStyle = theme => {
       color: theme.color.textWhite,
       fontSize: theme.size.large,
     },
+    noDataView: {
+      width: wp(90),
+      alignSelf: 'center',
+      height: hp(25),
+      // backgroundColor: 'red',
+    },
+    noData: {
+      height: hp(20),
+      width: wp(40),
+      alignSelf: 'center',
+    },
+    noDataText: {
+      alignSelf: 'center',
+      color: theme.color.textBlack,
+    },
     topHeading: {
       fontSize: theme.size.medium,
       color: theme.color.textWhite,

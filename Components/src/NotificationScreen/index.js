@@ -1,5 +1,12 @@
 import React, {useState} from 'react';
-import {FlatList, ScrollView, Text, TouchableOpacity, View} from 'react-native';
+import {
+  FlatList,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+  Image,
+} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
@@ -52,6 +59,15 @@ const NotificationScreen = ({navigation}) => {
       </View>
       <FlatList
         style={styles.flatList}
+        ListEmptyComponent={
+          <View style={styles.noDataView}>
+            <Image
+              source={require('../../../assets/images/noData.png')}
+              style={styles.noData}
+            />
+            <Text style={styles.noDataText}>No Notification Available </Text>
+          </View>
+        }
         data={data}
         renderItem={({item}) => {
           return (

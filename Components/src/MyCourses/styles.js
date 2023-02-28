@@ -23,6 +23,21 @@ const createStyle = theme => {
       fontSize: theme.size.small,
       fontFamily: theme.family.medium,
     },
+    noDataView: {
+      width: wp(90),
+      alignSelf: 'center',
+      height: hp(25),
+      // backgroundColor: 'red',
+    },
+    noData: {
+      height: hp(20),
+      width: wp(40),
+      alignSelf: 'center',
+    },
+    noDataText: {
+      alignSelf: 'center',
+      color: theme.color.textBlack,
+    },
     weekRow: {
       marginTop: hp(1),
       width: wp(90),
@@ -86,6 +101,7 @@ const createStyle = theme => {
       height: hp(10),
       flexDirection: 'row',
       width: wp(90),
+      paddingHorizontal: 10,
       alignItems: 'center',
       elevation: 2,
       backgroundColor: theme.color.backgroundColor,
@@ -96,7 +112,6 @@ const createStyle = theme => {
     previousImage: {
       height: hp(7),
       width: wp(15),
-      marginLeft: wp(1),
       borderRadius: theme.radius.radius1,
     },
     textView: {
