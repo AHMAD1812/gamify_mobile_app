@@ -65,6 +65,7 @@ const createStyle = theme => {
       flexDirection: 'row',
       alignItems: 'center',
       marginTop: wp(1),
+      justifyContent: 'flex-end',
     },
     clock: {
       marginRight: wp(1),

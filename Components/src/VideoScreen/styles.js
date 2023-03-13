@@ -195,6 +195,17 @@ const createStyle = theme => {
     containerCourseTimeView: {
       alignItems: 'center',
       flexDirection: 'row',
+      justifyContent: 'space-between',
+      width: wp(90),
+    },
+    timeView: {
+      alignItems: 'center',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+    },
+    leaderBoard: {
+      color: theme.color.primaryColor,
+      fontSize: theme.size.medium,
     },
     containerLFC: {
       flexDirection: 'row',

@@ -389,8 +389,20 @@ const Videoplayer = ({navigation, route}) => {
             {data?.courses?.title}
           </Text>
           <View style={styles.containerCourseTimeView}>
-            <FontAwesome5 name="clock" size={20} style={styles.courseClock} />
-            <Text style={styles.courseTime}>{data?.courses?.playing_time}</Text>
+            <View style={styles.timeView}>
+              <FontAwesome5 name="clock" size={20} style={styles.courseClock} />
+              <Text style={styles.courseTime}>
+                {data?.courses?.playing_time}
+              </Text>
+            </View>
+            <TouchableOpacity
+              onPress={() =>
+                navigation.navigate('LeaderBoard', {
+                  courseId: data?.courses?.id,
+                })
+              }>
+              <Ionicons name="md-stats-chart" style={styles.leaderBoard} />
+            </TouchableOpacity>
           </View>
 
           <View style={styles.containerLFC}>

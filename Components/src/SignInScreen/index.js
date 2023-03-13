@@ -210,7 +210,6 @@ const SignIn = ({navigation}) => {
               style={styles.forgetView}>
               <Text style={styles.forgetText}>Forget password?</Text>
             </TouchableOpacity>
-
             <Button
               textStyle={styles.btnText}
               loading={responseInfo?.isLoading}

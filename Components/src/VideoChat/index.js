@@ -18,25 +18,24 @@ import createStyle from './styles';
 const VideoChat = ({navigation}) => {
   const reducerToken = useSelector(state => state.reducer.token);
   const user = useSelector(state => state.reducer.user);
-
   const styles = useThemeAwareObject(createStyle);
   const [currentChat, chatResponse] = usePostMutation();
   const [message, setMessage] = useState();
 
   useEffect(() => {
     handleCurrentChat();
+    console.log('chat Response ', chatResponse);
   }, []);
-  console.log('User:', user);
   const handleCurrentChat = async () => {
     let url = 'get_current_chats';
     let method = 'POST';
     let data = {type: 'current'};
     let token = reducerToken;
     try {
-      let Temp = await currentChat({url, method, data, token}).unwrap();
-
-      console.log('Temp?.data?.data', Temp?.data?.data);
+      let Temp = await currentChat({url, method, body: data, token}).unwrap();
+      console.log('Temp', Temp);
       if (Temp.status == 200) {
+        console.log('Data:::', Temp?.data);
         setMessage(Temp?.data?.data);
       } else {
         Snackbar.show({

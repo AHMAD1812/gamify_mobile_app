@@ -41,10 +41,13 @@ const Chat = ({navigation, route}) => {
 
   useEffect(() => {
     socket.current?.on('message_send', msg => {
-      console.log('userId', msg?.data?.message?.user?._id, userData?.id);
-      if (msg?.data?.message?.user?._id != userData?.id) {
+      console.log('userId', msg?.data);
+      // if (msg?.data?.chat?.id == chatId) {
+      //   setMessages([msg?.data?.message, ...messages]);
+      // }
+      if (msg?.data?.message?.receiver?.id != userData?.id) {
         console.log('msgId', msg?.data?.message?.chatId, chatId);
-        if (msg?.data?.message?.chatId == chatId) {
+        if (msg?.data?.message?.chat_id == chatId) {
           setMessages([msg.data.message, ...messages]);
         }
       }
@@ -162,25 +165,25 @@ const Chat = ({navigation, route}) => {
   //      "name":"Ali"
   //   }
   const onSend = async message => {
-    if (message) {
-      socket.current.emit('message_send', {
-        message: {
-          _id: message[0]._id,
-          created_At: message[0].createdAt,
-          text: message[0].text,
-          chatId: chatId,
-          user: {
-            _id: userData?.id,
-            avatar: userData?.profile_img
-              ? baseUrl.base + userData?.profile_img
-              : 'https://ui-avatars.com/api/?background=0dbc3f&color=FFF&name=${userData?.full_name}',
-            name: userData.full_name,
-          },
-        },
-      });
-    } else {
-      console.log('Error Alert ');
-    }
+    // if (message) {
+    //   socket.current.emit('message_send', {
+    //     message: {
+    //       _id: message[0]._id,
+    //       created_At: message[0].createdAt,
+    //       text: message[0].text,
+    //       chatId: chatId,
+    //       user: {
+    //         _id: userData?.id,
+    //         avatar: userData?.profile_img
+    //           ? baseUrl.base + userData?.profile_img
+    //           : 'https://ui-avatars.com/api/?background=0dbc3f&color=FFF&name=${userData?.full_name}',
+    //         name: userData.full_name,
+    //       },
+    //     },
+    //   });
+    // } else {
+    //   console.log('Error Alert ');
+    // }
     let url = 'add_message';
     let method = 'POST';
     let token = reducerData;
@@ -188,6 +191,23 @@ const Chat = ({navigation, route}) => {
     try {
       let temp = await sendChat({url, method, body: data, token}).unwrap();
       if (temp.status == 200) {
+        console.log('Data::::', temp);
+        socket.current.emit('message_send', temp?.data);
+
+        // message: {
+        //   _id: message[0]._id,
+        //   created_At: message[0].createdAt,
+        //   text: message[0].text,
+        //   chatId: chatId,
+        //   user: {
+        //     _id: userData?.id,
+        //     avatar: userData?.profile_img
+        //       ? baseUrl.base + userData?.profile_img
+        //       : 'https://ui-avatars.com/api/?background=0dbc3f&color=FFF&name=${userData?.full_name}',
+        //     name: userData.full_name,
+        //   },
+        // },
+        // });
       } else {
         Snackbar.show({
           text: temp?.message,

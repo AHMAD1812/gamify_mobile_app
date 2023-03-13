@@ -1,3 +1,4 @@
+import moment from 'moment';
 import React from 'react';
 import {ScrollView, Text, TouchableOpacity, View} from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -22,7 +23,10 @@ const NotificationDetail = ({navigation, route}) => {
         </View>
         <View style={styles.time}>
           <Ionicons name="ios-time-outline" style={styles.clock} />
-          <Text style={styles.timeText}>{route.params.time}</Text>
+          <Text style={styles.timeText}>
+            {' '}
+            {moment(route.params?.time).startOf('hour').fromNow()}
+          </Text>
         </View>
       </View>
     </ScrollView>

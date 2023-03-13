@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   FlatList,
   ScrollView,
@@ -6,44 +6,37 @@ import {
   TouchableOpacity,
   View,
   Image,
+  ActivityIndicator,
 } from 'react-native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
+import {usePostMutation} from '../../Services';
+import {useSelector} from 'react-redux';
+import moment from 'moment/moment';
 const NotificationScreen = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
-  const notificationData = [
-    {
-      notification: 'No Comment',
-      time: '8 Nov,2021',
-    },
-    {
-      notification:
-        'Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa',
-      time: '4 jan,2023',
-    },
-    {
-      notification:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s",
-      time: '8 feb 2023',
-    },
-    {
-      notification:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s",
-      time: '10 Dec,2022',
-    },
-    {
-      notification:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s",
-      time: ' 2 March,2019',
-    },
-    {
-      notification:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s",
-      time: '15 Feb,2021',
-    },
-  ];
-  const [data, setData] = useState(notificationData);
+
+  const [getNotificationApi, responseInfo] = usePostMutation();
+  const Token = useSelector(state => state.reducer.token);
+  const [notification, setNotification] = useState([]);
+
+  useEffect(() => {
+    getNotification();
+  }, []);
+  const getNotification = async () => {
+    let url = 'get_notifications';
+    let method = 'GET';
+    let token = Token;
+    try {
+      let temp = await getNotificationApi({url, method, token}).unwrap();
+      if (temp.status == 200) {
+        setNotification(temp?.data);
+      } else {
+        console.log('Else Error ');
+      }
+    } catch (e) {}
+  };
   return (
     <ScrollView style={styles.mainContainer}>
       <View style={styles.topContainer}>
@@ -51,52 +44,62 @@ const NotificationScreen = ({navigation}) => {
           <TouchableOpacity onPress={() => navigation.pop()}>
             <Ionicons name="ios-chevron-back" style={styles.backIcon} />
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => setData('')}>
+          <TouchableOpacity>
             <Text style={styles.clearText}>Clear All</Text>
           </TouchableOpacity>
         </View>
         <Text style={styles.heading}>Notifications</Text>
       </View>
-      <FlatList
-        style={styles.flatList}
-        ListEmptyComponent={
-          <View style={styles.noDataView}>
-            <Image
-              source={require('../../../assets/images/noData.png')}
-              style={styles.noData}
-            />
-            <Text style={styles.noDataText}>No Notification Available </Text>
-          </View>
-        }
-        data={data}
-        renderItem={({item}) => {
-          return (
-            <View style={styles.notificationView}>
-              <View style={styles.textView}>
-                <TouchableOpacity
-                  onPress={() =>
-                    navigation.navigate('NotificationDetail', {
-                      notification: item.notification,
-                      time: item.time,
-                    })
-                  }
-                  style={styles.text}>
-                  <Text numberOfLines={3} style={styles.notification}>
-                    {item.notification}
-                  </Text>
-                </TouchableOpacity>
-                <TouchableOpacity>
-                  <Ionicons name="ios-close-outline" style={styles.cross} />
-                </TouchableOpacity>
-              </View>
-              <View style={styles.time}>
-                <Ionicons name="ios-time-outline" style={styles.clock} />
-                <Text style={styles.timeText}>{item.time}</Text>
-              </View>
+      {responseInfo?.isLoading ? (
+        <ActivityIndicator
+          color={styles.indicatorColor}
+          style={styles.indicatorStyle}
+          size="large"
+        />
+      ) : (
+        <FlatList
+          style={styles.flatList}
+          ListEmptyComponent={
+            <View style={styles.noDataView}>
+              <Image
+                source={require('../../../assets/images/noData.png')}
+                style={styles.noData}
+              />
+              <Text style={styles.noDataText}>No Notification Available </Text>
             </View>
-          );
-        }}
-      />
+          }
+          data={notification}
+          renderItem={({item}) => {
+            return (
+              <View style={styles.notificationView}>
+                <View style={styles.textView}>
+                  <TouchableOpacity
+                    onPress={() =>
+                      navigation.navigate('NotificationDetail', {
+                        notification: item.message,
+                        time: item.created_at,
+                      })
+                    }
+                    style={styles.text}>
+                    <Text numberOfLines={3} style={styles.notification}>
+                      {item.message}
+                    </Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity>
+                    <Ionicons name="ios-close-outline" style={styles.cross} />
+                  </TouchableOpacity>
+                </View>
+                <View style={styles.time}>
+                  <Ionicons name="ios-time-outline" style={styles.clock} />
+                  <Text style={styles.timeText}>
+                    {moment(item?.created_at).startOf('hour').fromNow()}
+                  </Text>
+                </View>
+              </View>
+            );
+          }}
+        />
+      )}
     </ScrollView>
   );
 };

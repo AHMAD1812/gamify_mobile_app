@@ -2,7 +2,8 @@ import {NavigationContainer} from '@react-navigation/native';
 import React, {useEffect} from 'react';
 import TopNavigation from './Components/Navigation/TopNavigation';
 import RNBootSplash from 'react-native-bootsplash';
-import {store} from './Components/Store/Store';
+import {PersistGate} from 'redux-persist/integration/react';
+import {Store} from './Components/Store/Store';
 import {Provider} from 'react-redux';
 import {LogBox} from 'react-native';
 const App = () => {
@@ -12,8 +13,10 @@ const App = () => {
   }, []);
   return (
     <NavigationContainer>
-      <Provider store={store}>
+      <Provider store={Store}>
+        {/* <PersistGate persistor={persistor}> */}
         <TopNavigation />
+        {/* </PersistGate> */}
       </Provider>
     </NavigationContainer>
   );

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {
   FlatList,
   Image,
@@ -11,10 +11,13 @@ import {useSelector} from 'react-redux';
 import Text from '../../Custom/CustomText';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
+import Snackbar from 'react-native-snackbar';
+import {usePostMutation} from '../../Services';
 
-const LeaderBoard = ({navigation}) => {
-  const data = useSelector(state => state.reducer.user);
+const LeaderBoard = ({navigation, route}) => {
+  const reducerData = useSelector(state => state.reducer.token);
   const styles = useThemeAwareObject(createStyle);
+  const [leaderBoard, setLeaderBoard] = usePostMutation();
 
   const pointsData = [
     {
@@ -66,7 +69,43 @@ const LeaderBoard = ({navigation}) => {
       review: '30',
     },
   ];
+  console.log('Course Id', route?.params?.courseId);
 
+  useEffect(() => {
+    getLeaderBoard();
+  }, []);
+  const getLeaderBoard = async () => {
+    let url = 'student_course_leaderboard';
+    let method = 'POST';
+    let token = reducerData;
+    let data = {course_id: route.params?.courseId};
+    try {
+      let temp = await leaderBoard({
+        url,
+        method,
+        body: data,
+        token,
+      }).unwrap();
+      if (temp.status == 200) {
+        console.log('Api hit:::', temp?.data?.leaderboard);
+      } else {
+        Snackbar.show({
+          text: temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
+      }
+    } catch (e) {
+      console.log('error', e);
+      Snackbar.show({
+        text: 'NetWork Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
+    }
+  };
   return (
     <ScrollView style={styles.mainContainer}>
       <View style={styles.headerView}>

@@ -90,6 +90,7 @@ const createStyle = theme => {
     time: {
       flexDirection: 'row',
       alignItems: 'center',
+      justifyContent: 'flex-end',
       marginTop: wp(1),
     },
     clock: {
@@ -101,6 +102,11 @@ const createStyle = theme => {
       fontSize: theme.size.xSmall,
       color: theme.color.textBlue,
     },
+    indicatorStyle: {
+      alignSelf: 'center',
+      marginTop: hp(40),
+    },
+    indicatorColor: theme.color.primaryColor,
   });
   return styles;
 };

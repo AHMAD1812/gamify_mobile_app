@@ -34,9 +34,6 @@ const Points = ({navigation}) => {
         <TouchableOpacity onPress={() => navigation.pop()}>
           <Ionicons name="md-close" style={styles.cross} />
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => navigation.navigate('LeaderBoard')}>
-          <Ionicons name="md-stats-chart" style={styles.leaderBoard} />
-        </TouchableOpacity>
       </View>
       <Image
         style={styles.userImage}
