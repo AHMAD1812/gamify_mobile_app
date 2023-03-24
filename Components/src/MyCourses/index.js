@@ -15,6 +15,7 @@ import {useThemeAwareObject} from '../../Theme';
 import {useSelector} from 'react-redux';
 import createStyle from './styles';
 import {ActivityIndicator} from 'react-native';
+import Snackbar from 'react-native-snackbar';
 import {useIsFocused} from '@react-navigation/native';
 import {useState} from 'react';
 import {baseUrl} from '../../Constants';
@@ -27,7 +28,6 @@ const MyCourseScreen = ({navigation}) => {
   const [PreviousCourse, setPreviousCourse] = useState();
   const isFocused = useIsFocused();
   const [MyCourses, MyCourseResponse] = usePostMutation();
-  console.log('DATA::::: ', data);
 
   useEffect(() => {
     isFocused && handleMyCourse();
@@ -40,14 +40,23 @@ const MyCourseScreen = ({navigation}) => {
     try {
       let Temp = await MyCourses({url, method, token}).unwrap();
       if (Temp.status == 200) {
-        console.log('TEMP ', Temp);
         setData(Temp?.data?.current_courses);
         setPreviousCourse(Temp?.data?.previous_courses);
       } else {
-        console.log('Else Error');
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
     } catch (e) {
-      console.log('Error', e);
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
 

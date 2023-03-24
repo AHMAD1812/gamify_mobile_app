@@ -1,5 +1,6 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
+  ActivityIndicator,
   FlatList,
   Image,
   ScrollView,
@@ -13,67 +14,22 @@ import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
 import Snackbar from 'react-native-snackbar';
 import {usePostMutation} from '../../Services';
-
+import {baseUrl} from '../../Constants';
+import {heightPercentageToDP} from 'react-native-responsive-screen';
 const LeaderBoard = ({navigation, route}) => {
   const reducerData = useSelector(state => state.reducer.token);
   const styles = useThemeAwareObject(createStyle);
+  const [Data, setData] = useState([]);
+  const [Top, setTop] = useState();
+  const [Second, setSecond] = useState();
+  const [Third, setThird] = useState();
+  const [Others, setOthers] = useState([]);
+
   const [leaderBoard, setLeaderBoard] = usePostMutation();
-
-  const pointsData = [
-    {
-      userImage: require('../../../assets/faces/face5.jpg'),
-      name: 'App Lab',
-      strength: '33.33',
-      review: '60',
-    },
-    {
-      userImage: require('../../../assets/faces/face7.jpg'),
-      name: 'Jannatul Rimi',
-      strength: '21.09',
-      review: '60',
-    },
-    {
-      userImage: require('../../../assets/faces/face6.jpg'),
-      name: 'Abubakar',
-      strength: '10.00',
-      review: '50',
-    },
-    {
-      userImage: require('../../../assets/faces/face8.jpg'),
-      name: 'Naeem Khan',
-      strength: '0.00',
-      review: '30',
-    },
-    {
-      userImage: require('../../../assets/faces/face5.jpg'),
-      name: 'App Lab',
-      strength: '33.33',
-      review: '60',
-    },
-    {
-      userImage: require('../../../assets/faces/face7.jpg'),
-      name: 'Jannatul Rimi',
-      strength: '21.09',
-      review: '60',
-    },
-    {
-      userImage: require('../../../assets/faces/face6.jpg'),
-      name: 'Abubakar',
-      strength: '10.00',
-      review: '50',
-    },
-    {
-      userImage: require('../../../assets/faces/face8.jpg'),
-      name: 'Naeem Khan',
-      strength: '0.00',
-      review: '30',
-    },
-  ];
-  console.log('Course Id', route?.params?.courseId);
-
   useEffect(() => {
     getLeaderBoard();
   }, []);
+
   const getLeaderBoard = async () => {
     let url = 'student_course_leaderboard';
     let method = 'POST';
@@ -87,7 +43,20 @@ const LeaderBoard = ({navigation, route}) => {
         token,
       }).unwrap();
       if (temp.status == 200) {
-        console.log('Api hit:::', temp?.data?.leaderboard);
+        setData(temp?.data?.leaderboard);
+        if (temp?.data?.leaderboard?.length >= 1) {
+          setTop(temp?.data?.leaderboard[0]);
+        }
+        if (temp?.data?.leaderboard?.length >= 2) {
+          setSecond(temp?.data?.leaderboard[1]);
+        }
+        if (temp?.data?.leaderboard?.length >= 3) {
+          setThird(temp?.data?.leaderboard[2]);
+        }
+        if (temp?.data?.leaderboard?.length > 3) {
+          let Temp = Data.splice(0, 3);
+          setOthers(Data);
+        }
       } else {
         Snackbar.show({
           text: temp?.message,
@@ -97,7 +66,6 @@ const LeaderBoard = ({navigation, route}) => {
         });
       }
     } catch (e) {
-      console.log('error', e);
       Snackbar.show({
         text: 'NetWork Error',
         textColor: styles.snackbarText,
@@ -107,89 +75,124 @@ const LeaderBoard = ({navigation, route}) => {
     }
   };
   return (
-    <ScrollView style={styles.mainContainer}>
-      <View style={styles.headerView}>
-        <TouchableOpacity onPress={() => navigation.pop()}>
-          <Ionicons name="ios-chevron-back" style={styles.cross} />
-        </TouchableOpacity>
-        <View style={styles.topLeadersView}>
-          <View style={styles.secondTopperView}>
-            <Text style={styles.rankText}>2nd</Text>
-            <Image
-              style={styles.imageView}
-              resizeMode={'contain'}
-              source={require('../../../assets/faces/face4.jpg')}
-            />
-            <View style={styles.nameView}>
-              <Text numberOfLines={1} style={styles.topperName}>
-                jon Doe
-              </Text>
-            </View>
-            <View style={styles.pointView}>
-              <Ionicons name="md-star-outline" style={styles.pointText} />
-              <Text style={styles.pointText}>2406</Text>
-            </View>
-          </View>
-          <View style={styles.secondTopperView}>
-            <Text style={styles.rankText}>1st</Text>
-            <Image
-              resizeMode={'contain'}
-              style={styles.imageViewFirst}
-              source={require('../../../assets/faces/face3.jpg')}
-            />
-            <View style={styles.nameView}>
-              <Text numberOfLines={1} style={styles.topperName}>
-                Camil Jonas
-              </Text>
-            </View>
-            <View style={styles.pointView}>
-              <Ionicons name="md-star-outline" style={styles.pointText} />
-              <Text style={styles.pointText}>2406</Text>
-            </View>
-          </View>
-          <View style={styles.secondTopperView}>
-            <Text style={styles.rankText}>3rd</Text>
-            <Image
-              style={styles.imageView}
-              resizeMode={'contain'}
-              source={require('../../../assets/faces/face1.jpg')}
-            />
-            <View style={styles.nameView}>
-              <Text numberOfLines={1} style={styles.topperName}>
-                Hamza Shah
-              </Text>
-            </View>
-            <View style={styles.pointView}>
-              <Ionicons name="md-star-outline" style={styles.pointText} />
-              <Text style={styles.pointText}>2406</Text>
-            </View>
-          </View>
-        </View>
-      </View>
-      <FlatList
-        style={styles.flatList}
-        data={pointsData}
-        renderItem={({item}) => {
-          return (
-            <View style={styles.dataView}>
-              <Image
-                source={(uri = item.userImage)}
-                style={styles.flatListImage}
-              />
-              <View style={styles.infoView}>
-                <Text style={styles.name}>{item.name}</Text>
-                <Text style={styles.strength}>
-                  Strength {'  '}
-                  {item.strength}
-                </Text>
+    <View style={styles.mainContainer}>
+      {setLeaderBoard?.isLoading ? (
+        <ActivityIndicator
+          color={styles.indicatorColor}
+          style={{
+            justifyContent: 'center',
+            alignContent: 'center',
+            marginTop: heightPercentageToDP(50),
+          }}
+          size="large"
+        />
+      ) : (
+        <>
+          <View style={styles.headerView}>
+            <TouchableOpacity onPress={() => navigation.pop()}>
+              <Ionicons name="ios-chevron-back" style={styles.cross} />
+            </TouchableOpacity>
+            <View style={styles.topLeadersView}>
+              <View style={styles.secondTopperView}>
+                <Text style={styles.rankText}>2nd</Text>
+                <Image
+                  style={styles.imageView}
+                  resizeMode={'contain'}
+                  source={
+                    Second?.student?.profile_img
+                      ? {uri: baseUrl.base + Second?.student?.profile_img}
+                      : require('../../../assets/images/user.png')
+                  }
+                />
+                <View style={styles.nameView}>
+                  <Text numberOfLines={1} style={styles.topperName}>
+                    {Second?.student?.full_name ?? 'User'}
+                  </Text>
+                </View>
+                <View style={styles.pointView}>
+                  <Ionicons name="md-star-outline" style={styles.pointText} />
+                  <Text style={styles.pointText}>{Second?.score ?? 0}</Text>
+                </View>
               </View>
-              <Ionicons name="md-star" style={styles.ratings} />
-              <Text style={styles.ratingText}> {item.review}</Text>
+              <View style={styles.secondTopperView}>
+                <Text style={styles.rankText}>1st</Text>
+                <Image
+                  resizeMode={'contain'}
+                  style={styles.imageViewFirst}
+                  source={
+                    Top?.student?.profile_img
+                      ? {uri: baseUrl.base + Top?.student?.profile_img}
+                      : require('../../../assets/images/user.png')
+                  }
+                />
+                <View style={styles.nameView}>
+                  <Text numberOfLines={1} style={styles.topperName}>
+                    {Top?.student?.full_name ?? 'User'}
+                  </Text>
+                </View>
+                <View style={styles.pointView}>
+                  <Ionicons name="md-star-outline" style={styles.pointText} />
+                  <Text style={styles.pointText}>{Top?.score ?? 0}</Text>
+                </View>
+              </View>
+              <View style={styles.secondTopperView}>
+                <Text style={styles.rankText}>3rd</Text>
+                <Image
+                  style={styles.imageView}
+                  resizeMode={'contain'}
+                  source={
+                    Third?.student?.profile_img
+                      ? {uri: baseUrl.base + Third?.student?.profile_img}
+                      : require('../../../assets/images/user.png')
+                  }
+                />
+                <View style={styles.nameView}>
+                  <Text numberOfLines={1} style={styles.topperName}>
+                    {Third?.student?.full_name ?? 'User'}
+                  </Text>
+                </View>
+                <View style={styles.pointView}>
+                  <Ionicons name="md-star-outline" style={styles.pointText} />
+                  <Text style={styles.pointText}>{Third?.score ?? 0}</Text>
+                </View>
+              </View>
             </View>
-          );
-        }}
-      />
-    </ScrollView>
+          </View>
+          <FlatList
+            style={styles.flatList}
+            ListEmptyComponent={
+              <View style={styles.noDataView}>
+                <Image
+                  source={require('../../../assets/images/noData.png')}
+                  style={styles.noData}
+                />
+                <Text style={styles.noDataText}>No Data </Text>
+              </View>
+            }
+            data={Others}
+            renderItem={({item}) => {
+              return (
+                <View style={styles.dataView}>
+                  <Image
+                    source={
+                      item?.student?.profile_img
+                        ? {uri: baseUrl.base + item?.student?.profile_img}
+                        : require('../../../assets/images/user.png')
+                    }
+                    style={styles.flatListImage}
+                  />
+                  <View style={styles.infoView}>
+                    <Text style={styles.name}>{item.student?.full_name}</Text>
+                  </View>
+                  <Ionicons name="md-star" style={styles.ratings} />
+                  <Text style={styles.ratingText}> {item?.score}</Text>
+                </View>
+              );
+            }}
+          />
+        </>
+      )}
+    </View>
   );
 };
 

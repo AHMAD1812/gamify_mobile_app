@@ -28,7 +28,6 @@ const MainScreen = ({navigation}) => {
   const handleSearch = term => {
     setSearhData(term);
   };
-  console.log('User Data', user);
   useEffect(() => {
     isFocused && getCourses();
     isFocused && getCategories();
@@ -42,9 +41,21 @@ const MainScreen = ({navigation}) => {
       let Temp = await Courses({url, method, token}).unwrap();
       if (Temp.status == 200) {
         setData(Temp.data);
+      } else {
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
     } catch (e) {
-      console.log('Error', e);
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
   const getCategories = async () => {
@@ -82,8 +93,10 @@ const MainScreen = ({navigation}) => {
         text={<Text style={styles.nameHeading}>Hi {user?.full_name}</Text>}
         subText={<Text style={styles.startText}>Lets Start Learning</Text>}
         searchBar
+        // onSearchBarPress={() => navigation.navigate('SearchFile')}
         value={searchData}
         onChangeText={handleSearch}
+        onSearch={() => navigation.navigate('SearchFile')}
         onFilterPress={() => navigation.navigate('FilterScreen')}
       />
       {responseInfo?.isLoading ? (

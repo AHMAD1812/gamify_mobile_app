@@ -36,11 +36,22 @@ const Favourite = ({navigation}) => {
     try {
       let Temp = await Courses({url, method, token}).unwrap();
       if (Temp.status == 200) {
-        console.log('Favorites', Temp);
         setData(Temp.data);
+      } else {
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
     } catch (e) {
-      console.log('Error', e);
+      Snackbar.show({
+        text: 'NetWork Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
 

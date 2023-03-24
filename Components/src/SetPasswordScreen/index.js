@@ -5,6 +5,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import * as yup from 'yup';
 import Button from '../../Custom/CustomButton';
 import Text from '../../Custom/CustomText';
+import Snackbar from 'react-native-snackbar';
 import TextInput from '../../Custom/CustomTextInput';
 import {usePostMutation} from '../../Services';
 import {useThemeAwareObject} from '../../Theme';
@@ -31,10 +32,8 @@ const SetNewPassword = ({navigation, route}) => {
   const [isPasswordSecure3, setIsPasswordSecure3] = useState(true);
   const styles = useThemeAwareObject(createStyle);
   const [confirmPassApi, responseInfo] = usePostMutation();
-  // console.log('Email::::', route.params.email);
 
   const handleData = async data => {
-    console.log('Password', data);
     let data1 = {
       email: route.params.email,
       password: data.password,

@@ -1,4 +1,5 @@
-import React from 'react';
+import React, {useEffect} from 'react';
+import {useState} from 'react';
 import {
   FlatList,
   Image,
@@ -10,22 +11,67 @@ import {DonutChart} from 'react-native-circular-chart';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useSelector} from 'react-redux';
 import {baseUrl} from '../../Constants';
+import Snackbar from 'react-native-snackbar';
 import Text from '../../Custom/CustomText';
+import {usePostMutation} from '../../Services';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
 
 const Points = ({navigation}) => {
+  const [getPoints, responseInfo] = usePostMutation();
+  const UserToken = useSelector(state => state.reducer.token);
   const data = useSelector(state => state.reducer.user);
   const styles = useThemeAwareObject(createStyle);
-  const chartData = [
-    {name: 'Correct', value: 128, color: styles.chart.backgroundColor},
-    {name: 'Total', value: 405, color: styles.mainContainer.backgroundColor},
-  ];
+  const [Answer, setAnswer] = useState('0');
+  const [TotalAnswer, setTotalAnswer] = useState('0');
+  const [TotalScore, setTotalScore] = useState();
+  useEffect(() => {
+    GetScore();
+  }, []);
+  const GetScore = async () => {
+    let url = 'user_stats';
+    let method = 'GET';
+    let token = UserToken;
+    try {
+      let Temp = await getPoints({url, method, token}).unwrap();
+      if (Temp.status == 200) {
+        setTotalScore(Temp?.data?.stats);
+        setTotalAnswer(Temp?.data?.stats?.question_answered);
+        setAnswer(Temp?.data?.stats?.correct_answered);
+      } else {
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
+      }
+    } catch (e) {
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
+    }
+  };
   const pointsData = [
-    {title: 'QUIZ COMPLETED', score: '63'},
-    {title: 'QUESTION ANSWERED', score: '405'},
-    {title: 'CORRECT ANSWER', score: '128'},
-    {title: 'INCORRECT ANSWER', score: '277'},
+    {title: 'QUIZ COMPLETED', score: TotalScore?.total_quiz},
+    {title: 'QUESTION ANSWERED', score: TotalScore?.question_answered},
+    {title: 'CORRECT ANSWER', score: TotalScore?.correct_answered},
+    {title: 'INCORRECT ANSWER', score: TotalScore?.incorrect_answered},
+  ];
+  const chartData = [
+    {
+      name: 'Correct',
+      value: Answer,
+      color: styles.chart.backgroundColor,
+    },
+    {
+      name: 'Total',
+      value: TotalAnswer,
+      color: styles.mainContainer.backgroundColor,
+    },
   ];
 
   return (
@@ -48,7 +94,7 @@ const Points = ({navigation}) => {
           <Text style={styles.pointsText}>Total Points</Text>
         </View>
         <Text numberOfLines={1} style={styles.pointsText}>
-          2014
+          {TotalScore?.points}
         </Text>
       </View>
 
@@ -72,22 +118,36 @@ const Points = ({navigation}) => {
       <View style={styles.totalView}>
         <View style={styles.strengthView}>
           <Text style={styles.strengthText}>Strength</Text>
-          <Text style={styles.strength}>{(405 / 128).toFixed(3)}</Text>
+          <Text style={styles.strength}>
+            {TotalScore?.question_answered == 0 &&
+            TotalScore?.correct_answered == 0
+              ? '0'
+              : (
+                  TotalScore?.question_answered / TotalScore?.correct_answered
+                ).toFixed(3)}
+          </Text>
         </View>
-        <DonutChart
-          data={chartData}
-          strokeWidth={10}
-          radius={50}
-          containerWidth={70 * 2}
-          labelTitleStyle={styles.chartText}
-          labelValueStyle={styles.chartText}
-          containerHeight={60 * 2}
-          containerStyle={styles.chartContainer}
-          type="round"
-          startAngle={0}
-          endAngle={360}
-          animationType="slide"
-        />
+
+        {TotalAnswer == '0' ? (
+          <View style={{justifyContent: 'center'}}>
+            <Text style={{color: 'black'}}>No Data Available</Text>
+          </View>
+        ) : (
+          <DonutChart
+            data={chartData}
+            strokeWidth={10}
+            radius={50}
+            containerWidth={70 * 2}
+            labelTitleStyle={styles.chartText}
+            labelValueStyle={styles.chartText}
+            containerHeight={60 * 2}
+            containerStyle={styles.chartContainer}
+            type="round"
+            startAngle={0}
+            endAngle={360}
+            animationType="slide"
+          />
+        )}
       </View>
     </ScrollView>
   );

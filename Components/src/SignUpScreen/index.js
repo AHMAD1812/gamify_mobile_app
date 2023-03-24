@@ -72,7 +72,6 @@ const SignUp = ({navigation}) => {
         });
       }
     } catch (e) {
-      console.log(e);
       Snackbar.show({
         text: 'Network Error',
         textColor: styles.snackbarText,
@@ -94,7 +93,6 @@ const SignUp = ({navigation}) => {
         height: 400,
         cropping: true,
       }).then(image => {
-        console.log(image);
         setImgPath(image);
         formikRef.current.setFieldValue('userImage', image.path);
       });

@@ -77,24 +77,20 @@ const SignIn = ({navigation}) => {
       const userInfo = await GoogleSignin.signIn();
       googleLogin(userInfo);
 
-      console.log('userInfo... ', userInfo.user.id);
+      // console.log('userInfo... ', userInfo.user.id);
     } catch (error) {
-      console.log('error', error);
+      // console.log('error', error);
       if (error.code === statusCodes.SIGN_IN_CANCELLED) {
-        console.log('err... ', error);
-
+        // console.log('err... ', error);
         // user cancelled the login flow
       } else if (error.code === statusCodes.IN_PROGRESS) {
-        console.log('err... ', error);
-
+        // console.log('err... ', error);
         // operation (e.g. sign in) is in progress already
       } else if (error.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-        console.log('err... ', error);
-
+        // console.log('err... ', error);
         // play services not available or outdated
       } else {
-        console.log('err... ', error);
-
+        // console.log('err... ', error);
         // some other error happened
       }
     }
@@ -111,7 +107,6 @@ const SignIn = ({navigation}) => {
         body: data,
       }).unwrap();
       if (Temp.status == 200) {
-        console.log('API Hit', Temp);
       } else {
         Snackbar.show({
           text: Temp?.message,
@@ -136,7 +131,12 @@ const SignIn = ({navigation}) => {
       await GoogleSignin.signOut();
       getUser({});
     } catch (error) {
-      console.log('ERROR', error);
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
   return (

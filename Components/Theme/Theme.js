@@ -5,10 +5,10 @@ import {DEFAULT_LIGHT_THEME, DEFAULT_LIGHT_THEME_ID} from './DefaultLight';
 const Context = React.createContext({
   theme: DEFAULT_LIGHT_THEME,
   setTheme: () => {
-    console.log('ThemeProvider is not rendered!');
+    // console.log('ThemeProvider is not rendered!');
   },
   toggleTheme: () => {
-    console.log('ThemeProvider is not rendered!');
+    // console.log('ThemeProvider is not rendered!');
   },
 });
 

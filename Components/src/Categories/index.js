@@ -18,7 +18,6 @@ const Categories = ({navigation, route}) => {
   const [getcategories, responseInfo] = usePostMutation();
   const [selectId, Idresponse] = usePostMutation();
   const [selectedCategory, setSelectedCategory] = useState([]);
-  console.log('Selected Categories', selectedCategory);
 
   const handleCategories = async () => {
     let url = 'get_categories';
@@ -67,7 +66,6 @@ const Categories = ({navigation, route}) => {
         });
       }
     } catch (e) {
-      console.log(e);
       Snackbar.show({
         text: 'Network Error',
         textColor: styles.snackbarText,

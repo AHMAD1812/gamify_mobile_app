@@ -36,14 +36,17 @@ const customHeader = props => {
       </View>
       {props?.subText}
       {props?.searchBar && (
-        <View style={styles.searchbar}>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('SearchFile')}
+          style={styles.searchbar}>
           <Ionicons
-            // onPress={() => navigation.navigate('SearchFile')}
+            onPress={() => navigation.navigate('SearchFile')}
             name="search"
             style={styles.searchIcon}
           />
 
           <TextInput
+            onPressIn={props?.onSearch}
             style={styles.searchText}
             placeholderTextColor={styles.placeholderTextColor}
             placeholder="Search"
@@ -57,7 +60,7 @@ const customHeader = props => {
           >
             <Ionicons name="ios-filter" style={styles.filterIcon} />
           </TouchableOpacity>
-        </View>
+        </TouchableOpacity>
       )}
     </View>
   );

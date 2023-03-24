@@ -64,9 +64,7 @@ const Profile = ({navigation}) => {
             source={
               data.profile_img
                 ? {uri: baseUrl.base + data.profile_img}
-                : {
-                    uri: 'https://files.softicons.com/download/application-icons/toolbar-icons-by-gentleface/png/512/user.png',
-                  }
+                : require('../../../../assets/images/user.png')
             }
             style={styles.userDp}
           />

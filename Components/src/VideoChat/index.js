@@ -24,7 +24,6 @@ const VideoChat = ({navigation}) => {
 
   useEffect(() => {
     handleCurrentChat();
-    console.log('chat Response ', chatResponse);
   }, []);
   const handleCurrentChat = async () => {
     let url = 'get_current_chats';
@@ -33,9 +32,7 @@ const VideoChat = ({navigation}) => {
     let token = reducerToken;
     try {
       let Temp = await currentChat({url, method, body: data, token}).unwrap();
-      console.log('Temp', Temp);
       if (Temp.status == 200) {
-        console.log('Data:::', Temp?.data);
         setMessage(Temp?.data?.data);
       } else {
         Snackbar.show({

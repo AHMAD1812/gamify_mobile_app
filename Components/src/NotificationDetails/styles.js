@@ -76,6 +76,10 @@ const createStyle = theme => {
       fontSize: theme.size.xSmall,
       color: theme.color.textBlue,
     },
+    noDataText: {
+      alignSelf: 'center',
+      color: theme.color.textBlack,
+    },
   });
   return styles;
 };

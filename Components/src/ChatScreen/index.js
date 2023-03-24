@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import {ActivityIndicator, Alert} from 'react-native';
+import {ActivityIndicator, Alert, Text, View} from 'react-native';
 import {Bubble, GiftedChat, Send} from 'react-native-gifted-chat';
 import {io} from 'socket.io-client';
 import Snackbar from 'react-native-snackbar';
@@ -11,9 +11,11 @@ import {usePostMutation} from '../../Services';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
 import {baseUrl} from '../../Constants';
+import {heightPercentageToDP} from 'react-native-responsive-screen';
 const Chat = ({navigation, route}) => {
   const styles = useThemeAwareObject(createStyle);
   const [messages, setMessages] = useState([]);
+  const [pending, setPending] = useState();
   const [initChat, responseInfo] = usePostMutation(); //initial chat
   const [sinChat, singleResponse] = usePostMutation(); //single chat
   const [sendChat, sendChatResponse] = usePostMutation(); //Send Chat
@@ -34,19 +36,18 @@ const Chat = ({navigation, route}) => {
       forceNew: true,
     });
     socket.current.on('connect', data => {
-      console.log('Socket Connected');
+      // console.log('Socket Connected');
     });
     return () => socket.current?.close();
   }, []);
 
   useEffect(() => {
     socket.current?.on('message_send', msg => {
-      console.log('userId', msg?.data);
       // if (msg?.data?.chat?.id == chatId) {
       //   setMessages([msg?.data?.message, ...messages]);
       // }
       if (msg?.data?.message?.receiver?.id != userData?.id) {
-        console.log('msgId', msg?.data?.message?.chatId, chatId);
+        // console.log('msgId', msg?.data?.message?.chatId, chatId);
         if (msg?.data?.message?.chat_id == chatId) {
           setMessages([msg.data.message, ...messages]);
         }
@@ -60,10 +61,10 @@ const Chat = ({navigation, route}) => {
     let token = reducerData;
     try {
       let temp = await initChat({url, method, body: data, token}).unwrap();
-      console.log('Temp::::', temp?.data?.chat?.id);
       if (temp.status == 200) {
         singleChat(temp?.data?.chat?.id);
         setChatId(temp?.data?.chat?.id);
+        setPending(temp?.data?.chat?.chat_request);
       } else {
         Snackbar.show({
           text: temp?.message,
@@ -117,7 +118,6 @@ const Chat = ({navigation, route}) => {
         });
       }
     } catch (e) {
-      console.log('error', e);
       Snackbar.show({
         text: 'NetWork Error',
         textColor: styles.snackbarText,
@@ -165,6 +165,14 @@ const Chat = ({navigation, route}) => {
   //      "name":"Ali"
   //   }
   const onSend = async message => {
+    if (pending == 'pending') {
+      Snackbar.show({
+        text: 'Your request is not accepted ',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
+    }
     // if (message) {
     //   socket.current.emit('message_send', {
     //     message: {
@@ -184,31 +192,34 @@ const Chat = ({navigation, route}) => {
     // } else {
     //   console.log('Error Alert ');
     // }
+
     let url = 'add_message';
     let method = 'POST';
     let token = reducerData;
     let data = {type: 'text', message: message[0].text, chat_id: chatId};
+
     try {
       let temp = await sendChat({url, method, body: data, token}).unwrap();
-      if (temp.status == 200) {
-        console.log('Data::::', temp);
-        socket.current.emit('message_send', temp?.data);
 
-        // message: {
-        //   _id: message[0]._id,
-        //   created_At: message[0].createdAt,
-        //   text: message[0].text,
-        //   chatId: chatId,
-        //   user: {
-        //     _id: userData?.id,
-        //     avatar: userData?.profile_img
-        //       ? baseUrl.base + userData?.profile_img
-        //       : 'https://ui-avatars.com/api/?background=0dbc3f&color=FFF&name=${userData?.full_name}',
-        //     name: userData.full_name,
-        //   },
-        // },
-        // });
-      } else {
+      if (temp.status == 200) {
+        socket.current.emit('message_send', temp?.data);
+      }
+
+      // message: {
+      //   _id: message[0]._id,
+      //   created_At: message[0].createdAt,
+      //   text: message[0].text,
+      //   chatId: chatId,
+      //   user: {
+      //     _id: userData?.id,
+      //     avatar: userData?.profile_img
+      //       ? baseUrl.base + userData?.profile_img
+      //       : 'https://ui-avatars.com/api/?background=0dbc3f&color=FFF&name=${userData?.full_name}',
+      //     name: userData.full_name,
+      //   },
+      // },
+      // });
+      else {
         Snackbar.show({
           text: temp?.message,
           textColor: styles.snackbarText,
@@ -228,26 +239,54 @@ const Chat = ({navigation, route}) => {
       });
     }
   };
-
+  function MyCustomView() {
+    return (
+      <View style={styles.req}>
+        {pending == 'pending' ? (
+          <Text style={styles.reqText}>Your request is Pending!</Text>
+        ) : pending == 'rejected' ? (
+          <Text style={{alignSelf: 'center', marginTop: 10, color: 'red'}}>
+            Your request is rejected!
+          </Text>
+        ) : (
+          <Text style={{alignSelf: 'center', marginTop: 10, color: 'red'}}>
+            Your request is Approved!
+          </Text>
+        )}
+      </View>
+    );
+  }
   return responseInfo.isLoading ? (
-    <ActivityIndicator />
-  ) : (
-    <GiftedChat
-      messages={messages}
-      onSend={messages => onSend(messages)}
-      user={{
-        _id: userData?.id,
-        avatar: userData?.profile_img
-          ? baseUrl.base + userData?.profile_img
-          : 'https://ui-avatars.com/api/?background=0dbc3f&color=FFF&name=${userData?.full_name}',
-        name: userData.full_name,
-      }}
-      // renderBubble={renderBubble}
-      alwaysShowSend={true}
-      renderSend={renderSend}
-      scrollToBottom
-      scrollToBottomComponent={scrollToBottomComponent}
+    <ActivityIndicator
+      size={'large'}
+      color={styles.indicatorColor}
+      style={{marginTop: heightPercentageToDP(45)}}
     />
+  ) : (
+    ((
+      <View>
+        <Text style={{color: 'red'}}>{pending}</Text>
+      </View>
+    ),
+    (
+      <GiftedChat
+        messages={messages}
+        onSend={messages => onSend(messages)}
+        user={{
+          _id: userData?.id,
+          avatar: userData?.profile_img
+            ? baseUrl.base + userData?.profile_img
+            : 'https://ui-avatars.com/api/?background=0dbc3f&color=FFF&name=${userData?.full_name}',
+          name: userData.full_name,
+        }}
+        // renderBubble={renderBubble}
+        alwaysShowSend={true}
+        renderFooter={() => <MyCustomView />}
+        renderSend={renderSend}
+        scrollToBottom
+        scrollToBottomComponent={scrollToBottomComponent}
+      />
+    ))
   );
 };
 export default Chat;

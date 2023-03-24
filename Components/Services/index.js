@@ -1,6 +1,6 @@
 import {createApi, fetchBaseQuery} from '@reduxjs/toolkit/query/react';
 import {baseUrl} from '../Constants';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
 export const postApi = createApi({
   reducerPath: 'postApi',
   baseQuery: fetchBaseQuery({
@@ -37,4 +37,5 @@ export const postApi = createApi({
     }),
   }),
 });
+
 export const {usePostMutation, useGetMutation} = postApi;

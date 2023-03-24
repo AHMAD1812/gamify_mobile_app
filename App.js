@@ -6,6 +6,8 @@ import {PersistGate} from 'redux-persist/integration/react';
 import {Store} from './Components/Store/Store';
 import {Provider} from 'react-redux';
 import {LogBox} from 'react-native';
+import persistStore from 'redux-persist/es/persistStore';
+let persistor = persistStore(Store);
 const App = () => {
   useEffect(() => {
     LogBox.ignoreAllLogs();
@@ -14,9 +16,9 @@ const App = () => {
   return (
     <NavigationContainer>
       <Provider store={Store}>
-        {/* <PersistGate persistor={persistor}> */}
-        <TopNavigation />
-        {/* </PersistGate> */}
+        <PersistGate persistor={persistor}>
+          <TopNavigation />
+        </PersistGate>
       </Provider>
     </NavigationContainer>
   );

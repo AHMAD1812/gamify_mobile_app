@@ -12,6 +12,7 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
 import {usePostMutation} from '../../Services';
+import Snackbar from 'react-native-snackbar';
 import {useSelector} from 'react-redux';
 import moment from 'moment/moment';
 const NotificationScreen = ({navigation}) => {
@@ -33,9 +34,21 @@ const NotificationScreen = ({navigation}) => {
       if (temp.status == 200) {
         setNotification(temp?.data);
       } else {
-        console.log('Else Error ');
+        Snackbar.show({
+          text: temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
-    } catch (e) {}
+    } catch (e) {
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
+    }
   };
   return (
     <ScrollView style={styles.mainContainer}>

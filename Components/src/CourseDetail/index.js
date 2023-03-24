@@ -34,7 +34,6 @@ const CourseDetail = ({navigation, route}) => {
     setconfirmationModal(!confirmationModal);
 
   const styles = useThemeAwareObject(createStyle);
-  console.log('addedCourseFlag:::', addedCourseFlag);
   useEffect(() => {
     handleData();
   }, [favouriteFlag]);
@@ -46,7 +45,6 @@ const CourseDetail = ({navigation, route}) => {
     try {
       let Temp = await courses({url, method, body: data, token}).unwrap();
       if (Temp.status == 200) {
-        console.log('Course Details:::', Temp);
         setAdded(Temp?.data?.added);
         setData(Temp?.data);
         setFavouriteFlag(Temp?.data?.favuorite);
@@ -71,22 +69,28 @@ const CourseDetail = ({navigation, route}) => {
     let url = 'add_favourite_course';
     let method = 'POST';
     let token = reducerData;
-    console.log('TOken', reducerData);
-    console.log('COurse Id', data?.courses?.id);
     let Data = {course_id: data?.courses?.id};
     try {
       let Temp = await favourites({url, method, body: Data, token}).unwrap();
-      console.log('Outside Temp  ', Temp);
 
       if (Temp.status == 200) {
-        console.log('Api Hit  ', Temp);
         handleFavouriteModal();
         setFavouriteFlag(true);
       } else {
-        console.log('ELSE ERROR');
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
     } catch (e) {
-      console.log(e);
+      Snackbar.show({
+        text: 'NetWork Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
   const RemoveFavourite = async () => {
@@ -102,14 +106,23 @@ const CourseDetail = ({navigation, route}) => {
         token,
       }).unwrap();
       if (Temp.status == 200) {
-        console.log('API HIT', Temp);
         handleFavouriteModal();
         setFavouriteFlag(false);
       } else {
-        console.log('Else Error');
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
     } catch (e) {
-      console.log(e);
+      Snackbar.show({
+        text: 'NetWork Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
   const addCourse = async () => {
@@ -121,16 +134,24 @@ const CourseDetail = ({navigation, route}) => {
 
     try {
       let Temp = await courseAdd({url, method, body: data, token}).unwrap();
-      console.log('Before Api HIt', Temp);
       if (Temp.status == 200) {
-        console.log('Course Add', Temp);
         handleData();
         handleConfirmationModal();
       } else {
-        console.log('Else', Temp?.message);
+        Snackbar.show({
+          text: Temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
       }
     } catch (e) {
-      console.log(e);
+      Snackbar.show({
+        text: 'NetWork Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
     }
   };
   return (

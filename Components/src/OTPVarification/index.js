@@ -128,7 +128,6 @@ const Varification = ({navigation, route}) => {
     // data.otp = data.code;
     try {
       let Temp = await SVerify({url, method, body: data1}).unwrap();
-      console.log('Temp:', Temp);
       if (Temp.status == 200) {
         navigation.navigate('Categories', {
           token: Temp?.data?.access_token,

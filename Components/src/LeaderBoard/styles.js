@@ -6,7 +6,7 @@ import {
 const createStyle = theme => {
   const styles = StyleSheet.create({
     mainContainer: {
-      backgroundColor: theme.color.opacityBlue,
+      backgroundColor: theme.color.backgroundColor,
       flex: 1,
     },
     headerView: {
@@ -23,7 +23,6 @@ const createStyle = theme => {
       marginTop: wp(5),
     },
     topLeadersView: {
-      //   backgroundColor: 'red',
       flexDirection: 'row',
       width: wp(90),
       height: hp(25),
@@ -41,13 +40,13 @@ const createStyle = theme => {
       alignItems: 'center',
     },
     imageView: {
-      height: hp(10),
-      width: hp(10),
+      height: hp(9),
+      width: hp(9),
       borderRadius: theme.radius.radius5,
     },
     imageViewFirst: {
-      height: hp(15),
-      width: hp(15),
+      height: hp(13),
+      width: hp(13),
       borderRadius: theme.radius.radius5,
     },
     nameView: {
@@ -118,6 +117,23 @@ const createStyle = theme => {
       color: theme.color.textBlack,
       fontSize: theme.size.small,
     },
+    noDataView: {
+      width: wp(90),
+      alignSelf: 'center',
+      height: hp(25),
+    },
+    noDataText: {
+      alignSelf: 'center',
+      color: theme.color.textBlack,
+    },
+    noData: {
+      height: hp(20),
+      width: wp(40),
+      // tintColor: theme.color.opacityBlue,
+      // backgroundColor: theme.color.opacityBlue,
+      alignSelf: 'center',
+    },
+    indicatorColor: theme.color.primaryColor,
   });
 
   return styles;
