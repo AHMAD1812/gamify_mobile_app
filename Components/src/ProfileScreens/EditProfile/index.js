@@ -1,6 +1,6 @@
 import {Formik} from 'formik';
 import React, {useRef, useState} from 'react';
-import {Alert, ScrollView, TouchableOpacity, View} from 'react-native';
+import {Alert, ScrollView, TouchableOpacity, View, Image} from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
 import {Avatar} from 'react-native-elements';
 import ImagePicker from 'react-native-image-crop-picker';
@@ -9,6 +9,7 @@ import Snackbar from 'react-native-snackbar';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import {useDispatch, useSelector} from 'react-redux';
 import * as yup from 'yup';
+import Modal from 'react-native-modal';
 import {baseUrl} from '../../../Constants';
 import Button from '../../../Custom/CustomButton';
 import Text from '../../../Custom/CustomText';
@@ -20,7 +21,7 @@ import createStyle from './styles';
 
 const editProfileSchema = yup.object().shape({
   full_name: yup.string().required('Name is required'),
-  profile_image: yup.mixed().required('Image Required'),
+  // profile_image: yup.mixed().required('Image Required'),
   gender: yup.string().required('Phone Number required'),
 });
 
@@ -33,6 +34,8 @@ const EditProfile = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
   const [image, setImgPath] = useState();
   const [open, setOpen] = useState(false);
+  const [EndModal, setEndModal] = useState(false);
+  const handleEndModal = () => setEndModal(!EndModal);
   const [avatarIcon, setIcon] = useState();
   const [update, responseInfo] = usePostMutation();
   const [value, setValue] = useState(Data.gender);
@@ -91,7 +94,8 @@ const EditProfile = ({navigation}) => {
       let Temp = await update({url, method, body: formData, token}).unwrap();
       if (Temp.status == 200) {
         dispatch(setUser(Temp.data));
-        navigation.pop();
+        setEndModal(true);
+        // navigation.pop();
       } else {
         Snackbar.show({
           text: Temp?.message,
@@ -343,6 +347,29 @@ const EditProfile = ({navigation}) => {
             textStyle={styles.btnText}
             text={'Confirm'}
           />
+          <Modal onBackButtonPress={handleEndModal} isVisible={EndModal}>
+            <View style={styles.modal}>
+              <View style={styles.insideModalView}>
+                <Image
+                  style={styles.modalImage}
+                  source={require('../../../../assets/images/Success.png')}
+                />
+                <Text style={[styles.modalTextheading, {color: 'green'}]}>
+                  Success!
+                </Text>
+                <Text style={styles.modalText}>
+                  Profile Updated Successfully
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles.modalButton}
+                onPress={() => {
+                  navigation.navigate('Profile'), setEndModal(false);
+                }}>
+                <Text style={styles.buttonTxt}>Ok</Text>
+              </TouchableOpacity>
+            </View>
+          </Modal>
         </ScrollView>
       )}
     </Formik>

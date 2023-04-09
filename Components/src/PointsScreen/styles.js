@@ -138,6 +138,14 @@ const createStyle = theme => {
     chartText: {
       fontSize: theme.size.small,
     },
+    indicator: {
+      color: theme.color.primaryColor,
+      alignSelf: 'center',
+      justifyContent: 'center',
+      flex: 1,
+      alignItems: 'center',
+    },
+    indicatorColor: theme.color.primaryColor,
   });
 
   return styles;

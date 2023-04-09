@@ -49,9 +49,11 @@ const Videoplayer = ({navigation, route}) => {
   const [isModal, setisModal] = useState(false);
   const [score, setScore] = useState(0);
   const [quizModal, setQuizModal] = useState(false);
+  const [EndModal, setEndModal] = useState(false);
   const [reviewModal, setReviewModal] = useState(false);
   const [description, setDescription] = useState('');
   const handleModal = () => setisModal(!isModal);
+  const handleEndModal = () => setEndModal(!EndModal);
   const handleReviewModal = () => setReviewModal(!reviewModal);
   const [rating, setRating] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -71,8 +73,8 @@ const Videoplayer = ({navigation, route}) => {
   const onSeeking = currentVideoTime => setCurrentTime(currentVideoTime);
   const videoPlayer = useRef(null);
   const onReplay = () => {
-    videoPlayer?.current.seek(0);
-    setCurrentTime(0);
+    // videoPlayer?.current.seek(0);
+    // setCurrentTime(0);
     if (Platform.OS === 'android') {
       setPlayerState(PLAYER_STATES.PAUSED);
     } else {
@@ -98,6 +100,7 @@ const Videoplayer = ({navigation, route}) => {
     setPlayerState(newState);
   };
   const onEnd = () => {
+    setEndModal(true);
     setPlayerState(PLAYER_STATES.ENDED);
     setCurrentTime(duration);
   };
@@ -341,7 +344,9 @@ const Videoplayer = ({navigation, route}) => {
           )}
           <View style={styles.pointsView}>
             <Ionicons name="ios-podium-sharp" style={styles.pointsIcon} />
-            <Text>{score}</Text>
+            <Text style={{alignSelf: 'center', marginLeft: 5, color: 'red'}}>
+              {score}
+            </Text>
           </View>
           {fullScreen && (
             <Modal style={styles.quizModal} isVisible={quizModal}>
@@ -643,6 +648,27 @@ const Videoplayer = ({navigation, route}) => {
                 style={styles.modalButton}
                 onPress={() => handleReview()}>
                 <Text style={styles.buttonTxt}>Submit</Text>
+              </TouchableOpacity>
+            </View>
+          </Modal>
+          <Modal onBackButtonPress={handleEndModal} isVisible={EndModal}>
+            <View style={styles.modal}>
+              <View style={styles.insideModalView}>
+                <Image
+                  style={styles.modalImage}
+                  source={require('../../../assets/images/Success.png')}
+                />
+                <Text style={[styles.modalTextheading, {color: 'green'}]}>
+                  Success!
+                </Text>
+                <Text style={styles.modalText}>
+                  You completed this video Please Enroll others!
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles.modalButton}
+                onPress={() => navigation.navigate('LeaderBoard')}>
+                <Text style={styles.buttonTxt}>Ok</Text>
               </TouchableOpacity>
             </View>
           </Modal>

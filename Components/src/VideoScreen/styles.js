@@ -82,7 +82,6 @@ const createStyle = theme => {
       alignSelf: 'flex-end',
       flexDirection: 'row',
       minWidth: wp(15),
-      justifyContent: 'space-between',
       alignItems: 'center',
       padding: 3,
       marginTop: hp(2),

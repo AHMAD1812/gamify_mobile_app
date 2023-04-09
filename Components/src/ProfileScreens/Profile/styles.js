@@ -234,6 +234,13 @@ const createStyle = theme => {
     snackbarColor: theme.color.textRed,
     snackbarText: theme.color.textWhite,
     indicatorColor: theme.color.primaryColor,
+    indicator: {
+      color: theme.color.primaryColor,
+      alignSelf: 'center',
+      justifyContent: 'center',
+      flex: 1,
+      alignItems: 'center',
+    },
   });
   return styles;
 };

@@ -14,6 +14,7 @@ import Message from '../../Custom/CustomMessage';
 import Text from '../../Custom/CustomText';
 import {usePostMutation} from '../../Services';
 import {useThemeAwareObject} from '../../Theme';
+import {useIsFocused} from '@react-navigation/native';
 import createStyle from './styles';
 const VideoChat = ({navigation}) => {
   const reducerToken = useSelector(state => state.reducer.token);
@@ -22,9 +23,12 @@ const VideoChat = ({navigation}) => {
   const [currentChat, chatResponse] = usePostMutation();
   const [message, setMessage] = useState();
 
+  const isFocused = useIsFocused();
+
   useEffect(() => {
-    handleCurrentChat();
-  }, []);
+    isFocused && handleCurrentChat();
+  }, [isFocused]);
+
   const handleCurrentChat = async () => {
     let url = 'get_current_chats';
     let method = 'POST';

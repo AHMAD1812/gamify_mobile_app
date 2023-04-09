@@ -12,6 +12,8 @@ import {useThemeAwareObject} from '../../Theme';
 import createStyle from './styles';
 import {baseUrl} from '../../Constants';
 import {heightPercentageToDP} from 'react-native-responsive-screen';
+import {useIsFocused} from '@react-navigation/native';
+
 const Chat = ({navigation, route}) => {
   const styles = useThemeAwareObject(createStyle);
   const [messages, setMessages] = useState([]);
@@ -20,6 +22,8 @@ const Chat = ({navigation, route}) => {
   const [sinChat, singleResponse] = usePostMutation(); //single chat
   const [sendChat, sendChatResponse] = usePostMutation(); //Send Chat
   const [chatId, setChatId] = useState();
+  const isFocused = useIsFocused();
+
   const socket = useRef(null);
   const reducerData = useSelector(state => state.reducer.token);
   // const user = useSelector(state => state.reducer.user);
@@ -42,18 +46,42 @@ const Chat = ({navigation, route}) => {
   }, []);
 
   useEffect(() => {
-    socket.current?.on('message_send', msg => {
-      // if (msg?.data?.chat?.id == chatId) {
-      //   setMessages([msg?.data?.message, ...messages]);
-      // }
-      if (msg?.data?.message?.receiver?.id != userData?.id) {
-        // console.log('msgId', msg?.data?.message?.chatId, chatId);
-        if (msg?.data?.message?.chat_id == chatId) {
-          setMessages([msg.data.message, ...messages]);
+    isFocused &&
+      socket.current?.on('message_receive', msg => {
+        // if (msg?.data?.chat?.id == chatId) {
+        //   setMessages([msg?.data?.message, ...messages]);
+        // }
+        console.log('Hello', msg);
+        console.log('chatId', chatId);
+
+        if (msg?.data?.message?.sender?.id != userData?.id) {
+          // console.log('msgId', msg?.data?.message?.chatId, chatId);
+          if (msg?.data?.message?.chat_id == chatId) {
+            //  console.log("msg.data.message",msg.data.message)
+            let data = {};
+            data['_id'] = msg?.data?.message?.id;
+            data['text'] = msg?.data?.message?.message;
+            data['createdAt'] = msg?.data?.message?.created_at;
+            data['user'] = {
+              _id: msg?.data?.message?.sender?.id,
+              name: msg?.data?.message?.sender?.full_name,
+              avatar: `https://ui-avatars.com/api/?background=${
+                msg?.data?.message?.sender?.id == userData?.id
+                  ? 'black'
+                  : 'white'
+              }&color=FFF&name=${msg?.data?.message?.sender?.full_name}`,
+            };
+            setMessages(previousMessages =>
+              GiftedChat.append(previousMessages, data),
+            );
+          }
         }
-      }
-    });
-  }, [chatId, messages]);
+      });
+    return () => {
+      socket.current.off('message_receive');
+    };
+  }, [chatId, isFocused, messages, userData]);
+
   const initiateChat = async () => {
     let url = 'initiate_chat';
     let method = 'POST';
@@ -202,7 +230,7 @@ const Chat = ({navigation, route}) => {
       let temp = await sendChat({url, method, body: data, token}).unwrap();
 
       if (temp.status == 200) {
-        socket.current.emit('message_send', temp?.data);
+        socket.current.emit('message_receive', temp?.data);
       }
 
       // message: {
@@ -283,7 +311,7 @@ const Chat = ({navigation, route}) => {
         alwaysShowSend={true}
         renderFooter={() => <MyCustomView />}
         renderSend={renderSend}
-        scrollToBottom
+        // scrollToBottom
         scrollToBottomComponent={scrollToBottomComponent}
       />
     ))

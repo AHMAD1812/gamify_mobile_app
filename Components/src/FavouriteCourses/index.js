@@ -21,9 +21,9 @@ import {useIsFocused} from '@react-navigation/native';
 const Favourite = ({navigation}) => {
   const reducerData = useSelector(state => state.reducer.token);
   const [Courses, responseInfo] = usePostMutation();
-  const isFocused = useIsFocused();
   const [data, setData] = useState();
   const styles = useThemeAwareObject(createStyle);
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     isFocused && getCourses();
