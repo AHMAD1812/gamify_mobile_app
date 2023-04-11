@@ -1,4 +1,3 @@
-import React from 'react';
 export const COLORS = {
   graycolor: '#85929e',
   whitecolor: '#f1f1f1',
@@ -16,4 +15,5 @@ export const COLORS = {
   shadow_Blue: '#f7fbfd',
   Dark_Off_White: '#E2E2E2',
   Red: '#ff0000',
+  white: '#F5F5F5',
 };

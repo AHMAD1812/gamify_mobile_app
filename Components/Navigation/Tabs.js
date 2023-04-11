@@ -1,17 +1,17 @@
-import Icon from 'react-native-vector-icons/Ionicons';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import Main_Screen from '../src/Main/Main_Screen';
-import MyCourse_Screen from '../src/MyCourses/MyCourse_Screen';
-import SearchFile from '../src/Top_Search/Search_File';
-import Profile from '../src/Profile_Screens/My_Profile_Screen/Profile';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import MainScreen from '../src/MainScreen';
+import VideoChat from '../src/VideoChat/index';
+import MyCourseScreen from '../src/MyCourses';
+import Profile from '../src/ProfileScreens/Profile/index';
 const Tab = createBottomTabNavigator();
 const Tabs = () => {
   return (
     <Tab.Navigator
       initialRouteName="MainScreen"
       screenOptions={{
+        tabBarHideOnKeyboard: true,
         tabBarAllowFontScaling: false,
-        tabBarStyle: {position: 'relative'},
       }}>
       <Tab.Screen
         options={{
@@ -19,11 +19,11 @@ const Tabs = () => {
           tabBarLabel: 'Home',
           headerShown: false,
           tabBarIcon: ({color, size}) => (
-            <Icon name="home-outline" color={color} size={size} />
+            <Ionicons name="home-outline" color={color} size={size} />
           ),
         }}
         name="MainScreen"
-        component={Main_Screen}
+        component={MainScreen}
       />
       <Tab.Screen
         options={{
@@ -31,11 +31,23 @@ const Tabs = () => {
           tabBarLabel: 'MyCourses',
           headerShown: false,
           tabBarIcon: ({color, size}) => (
-            <Icon name="analytics-outline" color={color} size={size} />
+            <Ionicons name="analytics-outline" color={color} size={size} />
           ),
         }}
         name="MyCourses"
-        component={MyCourse_Screen}
+        component={MyCourseScreen}
+      />
+      <Tab.Screen
+        options={{
+          tabBarAllowFontScaling: false,
+          title: 'Chat',
+          headerShown: false,
+          tabBarIcon: ({color, size}) => (
+            <Ionicons name="chatbox-outline" color={color} size={size} />
+          ),
+        }}
+        name="VideoChat"
+        component={VideoChat}
       />
       <Tab.Screen
         options={{
@@ -43,7 +55,7 @@ const Tabs = () => {
           tabBarLabel: 'profile',
           headerShown: false,
           tabBarIcon: ({color, size}) => (
-            <Icon name="person-outline" color={color} size={size} />
+            <Ionicons name="person-outline" color={color} size={size} />
           ),
         }}
         name="Profile"

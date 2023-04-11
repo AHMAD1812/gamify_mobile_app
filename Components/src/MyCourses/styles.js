@@ -1,191 +1,148 @@
-import {StyleSheet, View} from 'react-native';
-import {COLORS} from '../../Constants/Colors';
+import {StyleSheet} from 'react-native';
 import {
-  widthPercentageToDP as wp,
   heightPercentageToDP as hp,
+  widthPercentageToDP as wp,
 } from 'react-native-responsive-screen';
-const styles = StyleSheet.create({
-  screenContainer: {
-    backgroundColor: COLORS.Dark_White,
-    height: hp('100%'),
-    width: wp('100%'),
-    flex: 1,
-  },
-  bottomContainer: {
-    backgroundColor: COLORS.Dark_Blue,
-    borderBottomEndRadius: 40,
-    borderBottomStartRadius: 40,
-    borderWidth: 2,
-    borderColor: COLORS.Dark_Blue,
-    height: hp(20),
-  },
-  top_Icons: {
-    flexDirection: 'row',
-    marginTop: hp(2),
-    marginLeft: wp(3),
-    width: wp('92%'),
-    height: hp(5),
-    justifyContent: 'space-between',
-  },
-  setWidth: {
-    flexDirection: 'row',
-  },
-  icon_card: {
-    backgroundColor: COLORS.Navy_Blue,
-    height: hp(5),
-    width: wp(10),
-    marginLeft: wp(2),
-    borderRadius: 10,
-  },
-  icon: {
-    fontSize: hp(4),
-    color: COLORS.Dark_White,
-    alignSelf: 'center',
-    alignContent: 'center',
-    marginTop: 10,
-  },
-  text: {
-    color: COLORS.Dark_White,
-    fontSize: hp(2.5),
-    fontFamily: 'Poppins-Bold',
-  },
-  text2: {
-    color: COLORS.Dark_White,
-    fontSize: hp(2.5),
-    marginLeft: wp(3),
-    fontFamily: 'Poppins-Medium',
-  },
-  bottomContainer2: {
-    backgroundColor: COLORS.Dark_White,
-  },
-  week_Row: {
-    flexDirection: 'row',
-    marginLeft: wp(3),
-    marginTop: hp(1),
-    width: wp('92%'),
-    justifyContent: 'space-between',
-  },
-  week_Row_txt1: {
-    fontFamily: 'Poppins-Bold',
-    color: COLORS.black,
-    fontSize: hp(2.5),
-  },
-  week_Row_txt2: {
-    fontFamily: 'Poppins-Regular',
-    color: COLORS.Orangecolor,
-    fontSize: hp(2.5),
-  },
+const createStyle = theme => {
+  const styles = StyleSheet.create({
+    screenContainer: {
+      backgroundColor: theme.color.backgroundColor,
+      flex: 1,
+    },
 
-  container1: {
-    backgroundColor: COLORS.Dark_Blue,
-    width: wp(60),
-    height: hp(25),
-    shadowColor: COLORS.black,
-    elevation: 3,
-    shadowOpacity: 5,
-    shadowRadius: 20,
-    flexDirection: 'column',
-    borderRadius: 20,
-    marginRight: wp(4),
-    marginBottom: hp(1),
-  },
+    nameText: {
+      color: theme.color.textWhite,
+      fontSize: theme.size.medium,
+      fontFamily: theme.family.bold,
+      width: wp(65),
+    },
+    startText: {
+      width: wp(90),
+      alignSelf: 'center',
+      color: theme.color.textWhite,
+      fontSize: theme.size.small,
+      fontFamily: theme.family.medium,
+    },
+    noDataView: {
+      width: wp(90),
+      alignSelf: 'center',
+      height: hp(25),
+      // backgroundColor: 'red',
+    },
+    noData: {
+      height: hp(20),
+      width: wp(40),
+      alignSelf: 'center',
+    },
+    noDataText: {
+      alignSelf: 'center',
+      color: theme.color.textBlack,
+    },
+    weekRow: {
+      marginTop: hp(1),
+      width: wp(90),
+      alignSelf: 'center',
+      fontFamily: theme.family.bold,
+      color: theme.color.textBlack,
+      fontSize: theme.size.medium,
+    },
+    myCourseContainer: {
+      width: wp(60),
+      height: hp(25),
+      borderRadius: theme.radius.radius2,
+      marginBottom: hp(2),
+      marginRight: wp(3),
+      alignItems: 'center',
+      justifyContent: 'flex-end',
+    },
+    courseImage: {
+      width: wp(60),
+      height: hp(25),
+      borderRadius: theme.radius.radius2,
+    },
+    courseIntro: {
+      borderRadius: theme.radius.radius2,
+      width: wp(40),
+      padding: 5,
+      backgroundColor: theme.color.backgroundColor,
+      position: 'absolute',
+      bottom: wp(5),
+      zIndex: 1,
+    },
+    courseTitle: {
+      color: theme.color.textBlue,
+      fontSize: theme.size.small,
+      textAlign: 'center',
+      fontFamily: theme.family.semiBold,
+    },
+    courseTime: {
+      color: theme.color.textOrange,
+      fontSize: theme.size.small,
+      textAlign: 'center',
+      fontFamily: theme.family.regular,
+    },
+    weekView: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      width: wp(90),
+      alignSelf: 'center',
+    },
+    previousText: {
+      fontFamily: theme.family.bold,
+      color: theme.color.textBlack,
+      fontSize: theme.size.medium,
+    },
+    seeAllText: {
+      color: theme.color.textOrange,
+      fontSize: theme.size.medium,
+    },
+    previousItemView: {
+      alignSelf: 'center',
+      height: hp(10),
+      flexDirection: 'row',
+      width: wp(90),
+      paddingHorizontal: 10,
+      alignItems: 'center',
+      elevation: 2,
+      backgroundColor: theme.color.backgroundColor,
+      borderRadius: theme.radius.radius2,
+      marginBottom: hp(1),
+    },
 
-  nested_Card: {
-    borderRadius: 20,
-    width: wp('40%'),
-    height: hp(8),
-    backgroundColor: COLORS.shadow_Blue,
-    alignSelf: 'center',
-    marginTop: hp(-10),
-  },
-  nested_Card_Text1: {
-    color: COLORS.Dark_Blue,
-    fontSize: hp(2.2),
-    textAlign: 'center',
-    fontFamily: 'Poppins-Bold',
-  },
-  nested_Card_Text2: {
-    color: COLORS.Orangecolor,
-    fontSize: hp(2.2),
-    textAlign: 'center',
-    fontFamily: 'Poppins-Regular',
-  },
-  container1Image: {
-    width: wp(60),
-    height: hp(25),
-    borderRadius: 20,
-    zIndex: -10,
-    marginBottom: hp(2),
-  },
-  container1_Image: {
-    width: wp(60),
-    height: hp(25),
-    borderRadius: 20,
-  },
+    previousImage: {
+      height: hp(7),
+      width: wp(15),
+      borderRadius: theme.radius.radius1,
+    },
+    textView: {
+      width: wp(60),
+      alignItems: 'center',
+    },
+    textHeading: {
+      fontFamily: theme.family.semiBold,
+      fontSize: theme.size.small,
+      color: theme.color.textBlack,
+    },
+    textDescription: {
+      fontFamily: theme.family.regular,
+      fontSize: theme.size.small,
+      color: theme.color.textBlue,
+    },
+    arrowIcon: {
+      fontSize: theme.size.large,
+      color: theme.color.textBlue,
+    },
+    indicatorColor: theme.color.primaryColor,
+    indicator: {
+      color: theme.color.primaryColor,
+      alignSelf: 'center',
+      justifyContent: 'center',
+      flex: 1,
+      alignItems: 'center',
+    },
+  });
 
-  categories_Row: {
-    flexDirection: 'row',
-    marginLeft: wp(3),
-    width: wp('92%'),
-    justifyContent: 'space-between',
-  },
-  cardView: {
-    width: wp('80%'),
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  bottom_Card: {
-    height: hp(15),
-    width: wp('92%'),
-    shadowColor: COLORS.black,
-    justifyContent: 'space-between',
-    elevation: 3,
-    shadowOpacity: 5,
-    shadowRadius: 20,
-    backgroundColor: COLORS.Dark_Blue,
-    borderRadius: 20,
-    marginBottom: 20,
-  },
-  bottom_Card_Container: {
-    height: hp(10),
-    flexDirection: 'row',
-    width: wp('92%'),
-    shadowColor: COLORS.black,
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    elevation: 3,
-    shadowOpacity: 5,
-    shadowRadius: 20,
-    backgroundColor: COLORS.Dark_White,
-    borderRadius: 20,
-    marginBottom: hp(1),
-  },
-  bottom_Card_Image: {
-    height: hp(7),
-    width: wp(15),
-    marginLeft: wp(1),
-    borderRadius: 10,
-    alignSelf: 'center',
-  },
-  bottom_Card_Text: {
-    width: wp(60),
-  },
-  bottom_Card_Text1: {
-    fontFamily: 'Poppins-Bold',
-    fontSize: hp(2.2),
-    alignSelf: 'center',
-    color: COLORS.black,
-  },
-  bottom_Card_Text2: {
-    fontFamily: 'Poppins-Regular',
-    fontSize: hp(2.2),
-    color: COLORS.Dark_Blue,
-    alignSelf: 'center',
-  },
-  bottom_Card_Icon: {
-    fontSize: hp(4),
-    color: COLORS.Dark_Blue,
-    marginRight: wp(2),
-  },
-});
-export {styles};
+  return styles;
+};
+
+export default createStyle;
