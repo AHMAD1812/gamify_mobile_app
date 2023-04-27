@@ -61,7 +61,7 @@ const createStyle = theme => {
       marginTop: wp(5),
     },
     inputsContainer: {
-      color: theme.size.small,
+      color: theme.color.textBlack,
       fontSize: theme.size.small,
     },
     placeholderTextColor: theme.color.textBlack,
