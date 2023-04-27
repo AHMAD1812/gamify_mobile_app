@@ -72,6 +72,7 @@ const SignUp = ({navigation}) => {
         });
       }
     } catch (e) {
+      console.log('error', e);
       Snackbar.show({
         text: 'Network Error',
         textColor: styles.snackbarText,

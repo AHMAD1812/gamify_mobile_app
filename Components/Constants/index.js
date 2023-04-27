@@ -51,6 +51,6 @@ export const fontFamily = {
 };
 
 export const baseUrl = {
-  base: 'https://gamify.stackup.solutions/',
-  api: 'https://gamify.stackup.solutions/api/',
+  base: 'http://163.172.62.21/',
+  api: 'http://163.172.62.21/api/',
 };
