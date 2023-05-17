@@ -20,9 +20,23 @@ const createStyle = theme => {
       backgroundColor: theme.color.primaryColor,
       position: 'absolute',
       zIndex: 1,
+      top: 20,
       justifyContent: 'center',
-      marginLeft: wp(5),
-      marginTop: hp(2),
+      left: 20,
+      // marginLeft: wp(5),
+      // marginTop: hp(2),
+    },
+    landScapeIndicator: {
+      position: 'absolute',
+      zIndex: 1,
+      alignSelf: 'center',
+      top: hp(20),
+    },
+    potraitIndicator: {
+      position: 'absolute',
+      zIndex: 1,
+      alignSelf: 'center',
+      top: hp(15),
     },
     backicon: {
       alignSelf: 'center',
@@ -93,8 +107,7 @@ const createStyle = theme => {
     pointsIcon: {
       fontSize: theme.size.small,
       color: theme.color.textBlue,
-      marginRight: wp(2),
-      marginLeft: wp(2),
+      padding: wp(1),
     },
     options: {
       backgroundColor: theme.color.backgroundColor,
@@ -289,7 +302,7 @@ const createStyle = theme => {
       flexDirection: 'row',
       justifyContent: 'space-between',
       height: hp(7),
-      marginBottom: wp(1),
+      marginBottom: wp(3),
     },
     favoriteButton: {
       width: wp(40),

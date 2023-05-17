@@ -306,7 +306,7 @@ const CourseDetail = ({navigation, route}) => {
           <TouchableOpacity
             style={styles.block}
             onPress={() => handleFavouriteModal()}>
-            <Text style={styles.buttonTxt}>Ok</Text>
+            <Text style={[styles.buttonTxt, {color: 'black'}]}>Ok</Text>
           </TouchableOpacity>
         </View>
       </Modal>
@@ -330,7 +330,7 @@ const CourseDetail = ({navigation, route}) => {
             onPress={() => {
               navigation.navigate('MyCourses');
             }}>
-            <Text style={styles.buttonTxt}>OK</Text>
+            <Text style={[styles.buttonTxt,{color:"black"}]}>OK</Text>
           </TouchableOpacity>
         </View>
       </Modal>

@@ -137,8 +137,8 @@ const createStyle = theme => {
     block: {
       height: hp(7),
       width: wp(40),
-      backgroundColor: theme.color.primaryColor,
       borderRadius: theme.radius.radius2,
+      backgroundColor: theme.color.backgroundColor,
       justifyContent: 'center',
       elevation: 3,
       alignSelf: 'center',

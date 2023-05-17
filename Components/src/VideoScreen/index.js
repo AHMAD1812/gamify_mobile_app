@@ -1,4 +1,5 @@
-import React, {useState, useRef, useEffect} from 'react';
+// New one
+import React, {useState, useRef, useEffect, memo, useMemo} from 'react';
 import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
 import TextInput from '../../Custom/CustomTextInput';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -9,7 +10,8 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Snackbar from 'react-native-snackbar';
 import StarRating from 'react-native-star-rating-widget';
 import Video from 'react-native-video';
-import MediaControls, {PLAYER_STATES} from 'react-native-media-controls';
+// import { MediaControls} from 'react-native-media-controls';
+import MediaControls from 'react-native-media-controls';
 import {FlatList} from 'react-native-gesture-handler';
 import {useThemeAwareObject} from '../../Theme';
 import Orientation from 'react-native-orientation-locker';
@@ -36,50 +38,47 @@ const Videoplayer = ({navigation, route}) => {
     handleCourse();
     return () => Orientation.lockToPortrait();
   }, []);
+  //Apis
   const [favourites, favouriteResponse] = usePostMutation();
   const [removefavourites, remFavouriteResponse] = usePostMutation();
   const [Course, CourseResponse] = usePostMutation();
   const [CourseQuiz, CourseQuizResponse] = usePostMutation();
   const [CourseReview, CourseReviewResponse] = usePostMutation();
-  const [addedCourseFlag, setAdded] = useState();
-  const [mcqIndex, setMcqIndex] = useState(0);
-  const [landScape, setLandScape] = useState(false);
-  const [answer, setAnswer] = useState(false);
-  const [LFC, setLFC] = useState(false);
-  const [isModal, setisModal] = useState(false);
-  const [score, setScore] = useState(0);
-  const [quizModal, setQuizModal] = useState(false);
-  const [EndModal, setEndModal] = useState(false);
-  const [reviewModal, setReviewModal] = useState(false);
-  const [description, setDescription] = useState('');
+  //modals
   const handleModal = () => setisModal(!isModal);
   const handleEndModal = () => setEndModal(!EndModal);
   const handleReviewModal = () => setReviewModal(!reviewModal);
+
+  const [addedCourseFlag, setAdded] = useState();
+  const [mcqIndex, setMcqIndex] = useState(0);
+  const [LFC, setLFC] = useState(false);
+  //modals
+  const [isModal, setisModal] = useState(false);
+  const [quizModal, setQuizModal] = useState(false);
+  const [EndModal, setEndModal] = useState(false);
+  const [showModal, setShowModal] = useState(true);
+  //
+  const [score, setScore] = useState(0);
+  const [reviewModal, setReviewModal] = useState(false);
+  const [description, setDescription] = useState('');
   const [rating, setRating] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
-  const [duration, setDuration] = useState(0);
   const [bgcolor, setbgcolor] = useState(false);
-  const [isFullScreen, setIsFullScreen] = useState(true);
   const [isLoading, setIsLoading] = useState(true);
   const [fullScreen, setFullScreen] = useState(false);
-  const [playerState, setPlayerState] = useState(PLAYER_STATES.PAUSED);
-  const [showModal, setShowModal] = useState(true);
+  const [playerState, setPlayerState] = useState(true);
   const [nextIcon, setNextIcon] = useState(false);
   const [data, setData] = useState();
   const [quiztime, setQuizTime] = useState([]);
   const [option, setOption] = useState([]);
   const [Lecture, setLecture] = useState('');
+  const [buffer, setBuffer] = useState(false);
+  const videoRef = useRef(null);
 
-  const onSeeking = currentVideoTime => setCurrentTime(currentVideoTime);
-  const videoPlayer = useRef(null);
-  const onReplay = () => {
-    // videoPlayer?.current.seek(0);
-    // setCurrentTime(0);
-    if (Platform.OS === 'android') {
-      setPlayerState(PLAYER_STATES.PAUSED);
-    } else {
-      setPlayerState(PLAYER_STATES.PLAYING);
-    }
+  //Video Player Functions
+
+  const onSeeking = currentVideoTime => {
+    setCurrentTime(currentVideoTime);
   };
   const onProgress = datas => {
     let time = moment.utc(currentTime * 1000).format('HH:mm:ss');
@@ -87,48 +86,35 @@ const Videoplayer = ({navigation, route}) => {
       setOption(data?.questions[mcqIndex]?.options);
       setQuizModal(true);
       setShowModal(false);
-      setPlayerState(PLAYER_STATES.PAUSED);
+      setPlayerState(true);
     }
-
-    if (!isLoading) {
-      setCurrentTime(datas.currentTime);
+    if (!buffer) {
+      setCurrentTime(datas?.currentTime);
     }
-  };
-  const onPaused = newState => {
-    Orientation.lockToLandscape();
-    setLandScape(true);
-    setPlayerState(newState);
-  };
-  const onEnd = () => {
-    setEndModal(true);
-    setPlayerState(PLAYER_STATES.ENDED);
-    setCurrentTime(duration);
-  };
-  const onSeek = seek => {
-    videoPlayer?.current.seek(seek);
-  };
-  const onLoad = data => {
-    setDuration(Math.round(data.duration));
-    setIsLoading(false);
   };
   const handleOrientation = orientation => {
     orientation === 'LANDSCAPE-LEFT' || orientation === 'LANDSCAPE-RIGHT'
       ? setFullScreen(true)
       : //  StatusBar.setHidden(true)
         setFullScreen(false);
+
+    // setLandScape(!landScape);
   };
-  const handleFullscreen = () => {
-    setLandScape(!landScape);
-    if (fullScreen) {
-      setPlayerState(PLAYER_STATES.PAUSED);
-      Orientation.lockToPortrait();
-    } else {
-      setPlayerState(PLAYER_STATES.PLAYING);
-      Orientation.lockToLandscapeLeft();
+  const onPlaybackStateChanged = e => {
+    if (e.isPlaying == true) {
+      Orientation.lockToLandscape();
+      setPlayerState(false);
     }
   };
-  const onLoadStart = () => setIsLoading(true);
-  //Api Hitting
+  const End = () => {
+    Orientation.lockToPortrait();
+    handleEndModal();
+  };
+  const onBuffering = e => {
+    e?.isBuffering == true ? setBuffer(true) : setBuffer(false);
+  };
+
+  // //Api Hitting
   const handleCourse = async () => {
     let url = 'get_student_course_detail';
     let method = 'POST';
@@ -172,7 +158,6 @@ const Videoplayer = ({navigation, route}) => {
     try {
       let Temp = await CourseQuiz({url, method, body: Data, token}).unwrap();
       if (Temp.status == 200) {
-        // console.log('QuizModal:::', Temp);
       } else {
         Snackbar.show({
           text: Temp?.message,
@@ -279,15 +264,15 @@ const Videoplayer = ({navigation, route}) => {
       });
     }
   };
-  //All Use-Effects
 
+  //All Use-Effects
   useEffect(() => {
     Orientation.addOrientationListener(handleOrientation);
     return () => {
       Orientation.removeOrientationListener(handleOrientation);
     };
   }, []);
-  useEffect(() => {}, [Orientation]);
+
   return (
     <>
       {favouriteResponse?.isLoading ||
@@ -304,44 +289,50 @@ const Videoplayer = ({navigation, route}) => {
           <View>
             <Video
               source={{
-                uri: baseUrl.base + data?.courses?.video,
+                uri: baseUrl?.base + data?.courses?.video,
               }}
-              style={landScape ? styles.landScape : styles.videoPlayer}
+              style={fullScreen ? styles.landScape : styles.videoPlayer}
+              onBuffer={e => {
+                onBuffering(e);
+              }} // Callback when remote video is buffering
               resizeMode="stretch"
-              repeat={true}
-              ref={ref => (videoPlayer.current = ref)}
-              paused={Boolean(playerState)}
-              onLoad={onLoad}
-              onEnd={onEnd}
-              onLoadStart={onLoadStart}
+              controls={true}
+              minLoadRetryCount={3}
+              ref={ref => (videoRef.current = ref)}
+              paused={playerState}
+              playInBackground={false}
+              fullscreen={true}
               onProgress={onProgress}
-            />
-
-            <MediaControls
-              isFullScreen={isFullScreen}
-              duration={duration}
-              isLoading={isLoading}
-              mainColor={styles.playBtnColor}
-              onFullScreen={handleFullscreen}
-              onPaused={onPaused}
-              onReplay={onReplay}
-              onSeek={onSeek}
-              onSeeking={onSeeking}
-              playerState={playerState}
-              progress={currentTime}
+              onEnd={End}
+              hideShutterView={true}
+              onSeek={onSeeking}
+              onPlaybackStateChanged={e => {
+                onPlaybackStateChanged(e);
+              }}
+              // onPlaybackResume={onPlaybackResume}
             />
           </View>
           {fullScreen && (
             <TouchableOpacity
               onPress={() => {
                 Orientation.lockToPortrait();
-                setLandScape(false);
-                setPlayerState(PLAYER_STATES.PAUSED);
+                setFullScreen(false);
+                setPlayerState(true);
               }}
               style={styles.backIconView}>
               <Ionicons name="ios-chevron-back" style={styles.backicon} />
             </TouchableOpacity>
           )}
+
+          {buffer == true ? (
+            <View
+              style={
+                fullScreen ? styles.landScapeIndicator : styles.potraitIndicator
+              }>
+              <ActivityIndicator size={'large'} color={styles.indicatorColor} />
+            </View>
+          ) : null}
+
           <View style={styles.pointsView}>
             <Ionicons name="ios-podium-sharp" style={styles.pointsIcon} />
             <Text style={{alignSelf: 'center', marginLeft: 5, color: 'red'}}>
@@ -364,7 +355,7 @@ const Videoplayer = ({navigation, route}) => {
                         setbgcolor(false);
                         setMcqIndex(mcqIndex + 1);
                         setQuizModal(false);
-                        setPlayerState(PLAYER_STATES.PLAYING);
+                        setPlayerState(false);
                         setShowModal(true);
                       }}
                       style={styles.nextView}>
@@ -667,7 +658,11 @@ const Videoplayer = ({navigation, route}) => {
               </View>
               <TouchableOpacity
                 style={styles.modalButton}
-                onPress={() => navigation.navigate('LeaderBoard')}>
+                onPress={() =>
+                  navigation.navigate('LeaderBoard', {
+                    courseId: data?.courses?.id,
+                  })
+                }>
                 <Text style={styles.buttonTxt}>Ok</Text>
               </TouchableOpacity>
             </View>
