@@ -14,6 +14,7 @@ const DEFAULT_LIGHT_COLOR_THEME = {
   opacityBlue: colors.opacityBlue,
   darkGreen: colors.darkGreen,
   mcqGreen: colors.lightGreen,
+  lightRed: colors.lightRed,
   ChatReq: colors.graycolor,
 };
 const FONT_FAMILY = {

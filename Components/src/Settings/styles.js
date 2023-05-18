@@ -44,12 +44,12 @@ const createStyle = theme => {
     },
     textView: {
       width: wp(55),
-      backgroundColor: 'red',
+      backgroundColor: '#D21312',
       height: hp(10),
     },
     rightIcon: {
       // marginRight: wp(),
-      // backgroundColor: 'red',
+      // backgroundColor: "#D21312",
     },
     bottomCardperson: {
       height: hp(6),

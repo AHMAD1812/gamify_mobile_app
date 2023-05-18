@@ -23,8 +23,6 @@ const createStyle = theme => {
       top: 20,
       justifyContent: 'center',
       left: 20,
-      // marginLeft: wp(5),
-      // marginTop: hp(2),
     },
     landScapeIndicator: {
       position: 'absolute',

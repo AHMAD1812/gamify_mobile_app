@@ -1,5 +1,4 @@
-// New one
-import React, {useState, useRef, useEffect, memo, useMemo} from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
 import TextInput from '../../Custom/CustomTextInput';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -10,8 +9,6 @@ import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
 import Snackbar from 'react-native-snackbar';
 import StarRating from 'react-native-star-rating-widget';
 import Video from 'react-native-video';
-// import { MediaControls} from 'react-native-media-controls';
-import MediaControls from 'react-native-media-controls';
 import {FlatList} from 'react-native-gesture-handler';
 import {useThemeAwareObject} from '../../Theme';
 import Orientation from 'react-native-orientation-locker';
@@ -38,33 +35,42 @@ const Videoplayer = ({navigation, route}) => {
     handleCourse();
     return () => Orientation.lockToPortrait();
   }, []);
+
   //Apis
+
   const [favourites, favouriteResponse] = usePostMutation();
   const [removefavourites, remFavouriteResponse] = usePostMutation();
   const [Course, CourseResponse] = usePostMutation();
   const [CourseQuiz, CourseQuizResponse] = usePostMutation();
   const [CourseReview, CourseReviewResponse] = usePostMutation();
-  //modals
-  const handleModal = () => setisModal(!isModal);
-  const handleEndModal = () => setEndModal(!EndModal);
-  const handleReviewModal = () => setReviewModal(!reviewModal);
 
-  const [addedCourseFlag, setAdded] = useState();
-  const [mcqIndex, setMcqIndex] = useState(0);
-  const [LFC, setLFC] = useState(false);
-  //modals
+  //modals State
+
   const [isModal, setisModal] = useState(false);
   const [quizModal, setQuizModal] = useState(false);
   const [EndModal, setEndModal] = useState(false);
   const [showModal, setShowModal] = useState(true);
-  //
+  const [courseCompleteModal, setcourseCompleteModal] = useState(false);
+
+  //modals
+
+  const handleModal = () => setisModal(!isModal);
+  const handleEndModal = () => setEndModal(!EndModal);
+  const handleReviewModal = () => setReviewModal(!reviewModal);
+  const handlecourseCompleteModal = () =>
+    setcourseCompleteModal(!courseCompleteModal);
+
+  // Others State
+
   const [score, setScore] = useState(0);
+  const [addedCourseFlag, setAdded] = useState();
+  const [mcqIndex, setMcqIndex] = useState(0);
+  const [LFC, setLFC] = useState(false);
   const [reviewModal, setReviewModal] = useState(false);
   const [description, setDescription] = useState('');
   const [rating, setRating] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [bgcolor, setbgcolor] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
   const [fullScreen, setFullScreen] = useState(false);
   const [playerState, setPlayerState] = useState(true);
   const [nextIcon, setNextIcon] = useState(false);
@@ -73,6 +79,7 @@ const Videoplayer = ({navigation, route}) => {
   const [option, setOption] = useState([]);
   const [Lecture, setLecture] = useState('');
   const [buffer, setBuffer] = useState(false);
+  const [iscompleted, setCompleted] = useState(false);
   const videoRef = useRef(null);
 
   //Video Player Functions
@@ -246,7 +253,9 @@ const Videoplayer = ({navigation, route}) => {
     try {
       let Temp = await CourseReview({url, method, body: datas, token}).unwrap();
       if (Temp.status == 200) {
-        handleReviewModal();
+        handleReviewModal(false);
+        setCompleted(true);
+        handlecourseCompleteModal();
       } else {
         Snackbar.show({
           text: Temp?.message,
@@ -272,7 +281,6 @@ const Videoplayer = ({navigation, route}) => {
       Orientation.removeOrientationListener(handleOrientation);
     };
   }, []);
-
   return (
     <>
       {favouriteResponse?.isLoading ||
@@ -286,32 +294,30 @@ const Videoplayer = ({navigation, route}) => {
         />
       ) : (
         <View style={styles.mainContainer}>
-          <View>
-            <Video
-              source={{
-                uri: baseUrl?.base + data?.courses?.video,
-              }}
-              style={fullScreen ? styles.landScape : styles.videoPlayer}
-              onBuffer={e => {
-                onBuffering(e);
-              }} // Callback when remote video is buffering
-              resizeMode="stretch"
-              controls={true}
-              minLoadRetryCount={3}
-              ref={ref => (videoRef.current = ref)}
-              paused={playerState}
-              playInBackground={false}
-              fullscreen={true}
-              onProgress={onProgress}
-              onEnd={End}
-              hideShutterView={true}
-              onSeek={onSeeking}
-              onPlaybackStateChanged={e => {
-                onPlaybackStateChanged(e);
-              }}
-              // onPlaybackResume={onPlaybackResume}
-            />
-          </View>
+          {/* videoComponent */}
+          <Video
+            source={{
+              uri: baseUrl?.base + data?.courses?.video,
+            }}
+            style={fullScreen ? styles.landScape : styles.videoPlayer}
+            onBuffer={e => {
+              onBuffering(e);
+            }} // Callback when remote video is buffering
+            resizeMode="cover"
+            controls={true}
+            minLoadRetryCount={3}
+            ref={ref => (videoRef.current = ref)}
+            paused={playerState}
+            playInBackground={false}
+            fullscreen={true}
+            onProgress={onProgress}
+            onEnd={End}
+            hideShutterView={true}
+            onSeek={onSeeking}
+            onPlaybackStateChanged={e => {
+              onPlaybackStateChanged(e);
+            }}
+          />
           {fullScreen && (
             <TouchableOpacity
               onPress={() => {
@@ -323,7 +329,6 @@ const Videoplayer = ({navigation, route}) => {
               <Ionicons name="ios-chevron-back" style={styles.backicon} />
             </TouchableOpacity>
           )}
-
           {buffer == true ? (
             <View
               style={
@@ -332,10 +337,10 @@ const Videoplayer = ({navigation, route}) => {
               <ActivityIndicator size={'large'} color={styles.indicatorColor} />
             </View>
           ) : null}
-
           <View style={styles.pointsView}>
             <Ionicons name="ios-podium-sharp" style={styles.pointsIcon} />
-            <Text style={{alignSelf: 'center', marginLeft: 5, color: 'red'}}>
+            <Text
+              style={{alignSelf: 'center', marginLeft: 5, color: '#D21312'}}>
               {score}
             </Text>
           </View>
@@ -547,7 +552,7 @@ const Videoplayer = ({navigation, route}) => {
                 <TouchableOpacity
                   style={[
                     styles.favoriteButton,
-                    {backgroundColor: 'red', borderColor: 'red'},
+                    {backgroundColor: '#D21312', borderColor: '#D21312'},
                   ]}
                   onPress={() => {
                     RemoveFavourite();
@@ -565,13 +570,14 @@ const Videoplayer = ({navigation, route}) => {
                   <Text style={styles.favoriteText}>Add to Favourite</Text>
                 </TouchableOpacity>
               )}
-              {data?.student_courses?.status == 'completed' ? (
+              {data?.student_courses?.status == 'completed' ||
+              iscompleted == true ? (
                 <TouchableOpacity
                   disabled
                   onPress={() => handleReviewModal()}
                   style={[
                     styles.watchNowButton,
-                    {backgroundColor: 'green', borderColor: 'green'},
+                    {backgroundColor: '#03C988', borderColor: '#03C988'},
                   ]}>
                   <Text style={styles.watchNowText}>Completed</Text>
                 </TouchableOpacity>
@@ -585,6 +591,8 @@ const Videoplayer = ({navigation, route}) => {
             </View>
           )}
 
+          {/* Add & Remove Favourite Modal */}
+
           <Modal onBackButtonPress={handleModal} isVisible={isModal}>
             <View style={styles.modal}>
               <View style={styles.insideModalView}>
@@ -592,7 +600,7 @@ const Videoplayer = ({navigation, route}) => {
                   style={styles.modalImage}
                   source={require('../../../assets/images/Success.png')}
                 />
-                <Text style={[styles.modalTextheading, {color: 'green'}]}>
+                <Text style={[styles.modalTextheading, {color: '#03C988'}]}>
                   Success!
                 </Text>
                 {!addedCourseFlag ? (
@@ -613,6 +621,9 @@ const Videoplayer = ({navigation, route}) => {
               </TouchableOpacity>
             </View>
           </Modal>
+
+          {/* FeedbackModal */}
+
           <Modal onBackButtonPress={handleReviewModal} isVisible={reviewModal}>
             <View style={styles.reviewmodal}>
               <View style={styles.insideModalView}>
@@ -642,6 +653,9 @@ const Videoplayer = ({navigation, route}) => {
               </TouchableOpacity>
             </View>
           </Modal>
+
+          {/* VideoComplete & courseComplete Modal  */}
+
           <Modal onBackButtonPress={handleEndModal} isVisible={EndModal}>
             <View style={styles.modal}>
               <View style={styles.insideModalView}>
@@ -649,7 +663,7 @@ const Videoplayer = ({navigation, route}) => {
                   style={styles.modalImage}
                   source={require('../../../assets/images/Success.png')}
                 />
-                <Text style={[styles.modalTextheading, {color: 'green'}]}>
+                <Text style={[styles.modalTextheading, {color: '#03C988'}]}>
                   Success!
                 </Text>
                 <Text style={styles.modalText}>
@@ -663,6 +677,31 @@ const Videoplayer = ({navigation, route}) => {
                     courseId: data?.courses?.id,
                   })
                 }>
+                <Text style={styles.buttonTxt}>Ok</Text>
+              </TouchableOpacity>
+            </View>
+          </Modal>
+
+          {/* courseComplete Modal  */}
+          <Modal
+            onBackButtonPress={handlecourseCompleteModal}
+            isVisible={courseCompleteModal}>
+            <View style={styles.modal}>
+              <View style={styles.insideModalView}>
+                <Image
+                  style={styles.modalImage}
+                  source={require('../../../assets/images/Success.png')}
+                />
+                <Text style={[styles.modalTextheading, {color: '#03C988'}]}>
+                  Success!
+                </Text>
+                <Text style={styles.modalText}>
+                  You completed this Course Please Enroll others!
+                </Text>
+              </View>
+              <TouchableOpacity
+                style={styles.modalButton}
+                onPress={() => handlecourseCompleteModal()}>
                 <Text style={styles.buttonTxt}>Ok</Text>
               </TouchableOpacity>
             </View>
