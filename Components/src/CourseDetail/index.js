@@ -199,7 +199,7 @@ const CourseDetail = ({navigation, route}) => {
               }}
               style={[
                 styles.addCartBtn,
-                {backgroundColor: 'red', borderColor: 'red'},
+                {backgroundColor: '#D21312', borderColor: '#D21312'},
               ]}>
               {remFavouriteResponse?.isLoading ? (
                 <ActivityIndicator color={'white'} size="small" />
@@ -227,7 +227,7 @@ const CourseDetail = ({navigation, route}) => {
               disabled
               style={[
                 styles.buyNowBtn,
-                {backgroundColor: 'green', borderColor: 'green'},
+                {backgroundColor: '#03C988', borderColor: '#03C988'},
               ]}>
               <Text style={styles.buyNowText}>Already Added</Text>
             </TouchableOpacity>
@@ -250,7 +250,7 @@ const CourseDetail = ({navigation, route}) => {
               style={styles.modalImage}
               source={require('../../../assets/images/Pendingsuccessred.png')}
             />
-            <Text style={[styles.modalTextheading, {color: 'red'}]}>
+            <Text style={[styles.modalTextheading, {color: '#D21312'}]}>
               Confirmation!
             </Text>
             <Text style={styles.modalText}>
@@ -261,7 +261,7 @@ const CourseDetail = ({navigation, route}) => {
             <TouchableOpacity
               style={[
                 styles.block,
-                {backgroundColor: 'red', borderColor: 'red'},
+                {backgroundColor: '#D21312', borderColor: '#D21312'},
               ]}
               onPress={() => {
                 handleModal();
@@ -271,7 +271,7 @@ const CourseDetail = ({navigation, route}) => {
             <TouchableOpacity
               style={[
                 styles.block,
-                {backgroundColor: 'green', borderColor: 'green'},
+                {backgroundColor: '#03C988', borderColor: '#03C988'},
               ]}
               onPress={() => {
                 addCourse();
@@ -306,7 +306,7 @@ const CourseDetail = ({navigation, route}) => {
           <TouchableOpacity
             style={styles.block}
             onPress={() => handleFavouriteModal()}>
-            <Text style={styles.buttonTxt}>Ok</Text>
+            <Text style={[styles.buttonTxt, {color: 'black'}]}>Ok</Text>
           </TouchableOpacity>
         </View>
       </Modal>
@@ -320,7 +320,7 @@ const CourseDetail = ({navigation, route}) => {
               style={styles.modalImage}
               source={require('../../../assets/images/Success.png')}
             />
-            <Text style={[styles.modalTextheading, {color: 'green'}]}>
+            <Text style={[styles.modalTextheading, {color: '#03C988'}]}>
               Added
             </Text>
             <Text style={styles.modalText}>Course Added Successfully</Text>
@@ -330,7 +330,7 @@ const CourseDetail = ({navigation, route}) => {
             onPress={() => {
               navigation.navigate('MyCourses');
             }}>
-            <Text style={styles.buttonTxt}>OK</Text>
+            <Text style={[styles.buttonTxt, {color: 'black'}]}>OK</Text>
           </TouchableOpacity>
         </View>
       </Modal>

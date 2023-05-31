@@ -354,7 +354,7 @@ const EditProfile = ({navigation}) => {
                   style={styles.modalImage}
                   source={require('../../../../assets/images/Success.png')}
                 />
-                <Text style={[styles.modalTextheading, {color: 'green'}]}>
+                <Text style={[styles.modalTextheading, {color: '#03C988'}]}>
                   Success!
                 </Text>
                 <Text style={styles.modalText}>

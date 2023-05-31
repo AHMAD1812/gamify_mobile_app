@@ -186,7 +186,7 @@ const Varification = ({navigation, route}) => {
               source={require('../../../assets/images/verification.png')}
             />
             <View>
-              <Text style={styles.heading}>Varification</Text>
+              <Text style={styles.heading}>Verification</Text>
               <Text style={styles.para}>You will get OTP via Email</Text>
             </View>
             <CodeField

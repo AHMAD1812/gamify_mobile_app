@@ -20,6 +20,7 @@ export const colors = {
   shadow_Blue: '#f7fbfd',
   Dark_Off_White: '#E2E2E2',
   Red: '#ff0000',
+  lightRed: '#D21312',
   // white: '#F5F5F5',
   darkGreen: '#00cc00',
   lightGreen: '#76c893',

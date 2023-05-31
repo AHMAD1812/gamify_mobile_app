@@ -273,11 +273,11 @@ const Chat = ({navigation, route}) => {
         {pending == 'pending' ? (
           <Text style={styles.reqText}>Your request is Pending!</Text>
         ) : pending == 'rejected' ? (
-          <Text style={{alignSelf: 'center', marginTop: 10, color: 'red'}}>
+          <Text style={{alignSelf: 'center', marginTop: 10, color: '#D21312'}}>
             Your request is rejected!
           </Text>
         ) : (
-          <Text style={{alignSelf: 'center', marginTop: 10, color: 'red'}}>
+          <Text style={{alignSelf: 'center', marginTop: 10, color: '#D21312'}}>
             Your request is Approved!
           </Text>
         )}
@@ -293,7 +293,7 @@ const Chat = ({navigation, route}) => {
   ) : (
     ((
       <View>
-        <Text style={{color: 'red'}}>{pending}</Text>
+        <Text style={{color: '#D21312'}}>{pending}</Text>
       </View>
     ),
     (
