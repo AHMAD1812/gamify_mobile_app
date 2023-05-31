@@ -104,8 +104,6 @@ const Videoplayer = ({navigation, route}) => {
       ? setFullScreen(true)
       : //  StatusBar.setHidden(true)
         setFullScreen(false);
-
-    // setLandScape(!landScape);
   };
   const onPlaybackStateChanged = e => {
     if (e.isPlaying == true) {
