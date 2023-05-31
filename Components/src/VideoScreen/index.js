@@ -172,7 +172,6 @@ const Videoplayer = ({navigation, route}) => {
     try {
       let Temp = await CourseQuiz({url, method, body: Data, token}).unwrap();
       if (Temp.status == 200) {
-        // console.log('QuizModal:::', Temp);
       } else {
         Snackbar.show({
           text: Temp?.message,
