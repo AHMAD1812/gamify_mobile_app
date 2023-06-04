@@ -101,17 +101,17 @@ const createStyle = theme => {
       marginTop: wp(5),
     },
     totalView: {
+      
       alignSelf: 'center',
       height: hp(17),
       width: wp(90),
+      paddingHorizontal:wp(10),
       backgroundColor: theme.color.backgroundColor,
       borderRadius: theme.radius.radius1,
       elevation: 3,
-      marginBottom: wp(2),
-      marginTop: wp(2),
-      // flexDirection: 'row',
+      flexDirection: 'row',
       alignItems: 'center',
-      justifyContent: 'center',
+      justifyContent: "space-between",
     },
     strengthView: {
       height: hp(10),
@@ -121,7 +121,7 @@ const createStyle = theme => {
     },
     strengthText: {
       alignSelf: 'center',
-      color: theme.color.textBlack,
+      color: theme.color.primaryColor,
       fontFamily: theme.family.medium,
       fontSize: theme.size.large,
     },

@@ -92,6 +92,8 @@ const Support = ({navigation}) => {
               <>
                 <Text style={styles.txt}>Ttile</Text>
                 <TextInput
+                textContainer={styles.textContainer}
+                  style={styles.input}
                   onChangeText={handleChange('title')}
                   onBlur={handleBlur('title')}
                   value={values.title}
@@ -104,6 +106,8 @@ const Support = ({navigation}) => {
                 <TextInput
                   style={styles.input}
                   multiline={true}
+                textContainer={styles.textContainer}
+
                   onChangeText={handleChange('description')}
                   onBlur={handleBlur('description')}
                   value={values.description}

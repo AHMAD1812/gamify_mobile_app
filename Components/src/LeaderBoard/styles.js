@@ -79,7 +79,7 @@ const createStyle = theme => {
       width: wp(90),
       height: hp(10),
       backgroundColor: theme.color.backgroundColor,
-      elevation: 3,
+      elevation: 5,
       borderRadius: theme.radius.radius1,
       marginBottom: wp(3),
       alignSelf: 'center',

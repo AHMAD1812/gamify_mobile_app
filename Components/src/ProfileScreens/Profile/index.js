@@ -24,6 +24,8 @@ const Profile = ({navigation}) => {
   const token = useSelector(state => state.reducer.token);
   const dispatch = useDispatch();
   const [isModal, setisModal] = useState(false);
+  const [isdelete, setisdelete] = useState(false);
+
   const handleModal = () => setisModal(!isModal);
   const [logout, responseInfo] = usePostMutation();
   const [GetUser, UserResponseInfo] = usePostMutation();
@@ -82,8 +84,30 @@ const Profile = ({navigation}) => {
       });
     }
   };
-  console.log('Data', score);
-
+const deleteProfile=async()=>{
+  let url = 'delete_account';
+  let method = 'GET';
+  try {
+    let Temp = await GetUser({url, method, token}).unwrap();
+    if (Temp.status == 200) {
+      dispatch(emptyToken(null));
+    } else {
+      Snackbar.show({
+        text: Temp?.message,
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
+    }
+  } catch (e) {
+    Snackbar.show({
+      text: 'Network Error',
+      textColor: styles.snackbarText,
+      backgroundColor: styles.snackbarColor,
+      duration: Snackbar.LENGTH_SHORT,
+    });
+  }
+}
   useEffect(() => {
     handleUser();
   }, []);
@@ -185,8 +209,9 @@ const Profile = ({navigation}) => {
             <ProfilCard
               mainContainer={styles.mainView}
               iconView={styles.iconView}
+              onPress={()=>navigation.navigate("Support")}
               icon={<Ionicons name="help" style={styles.infoIcons} />}
-              name={'Help'}
+              name={'Support'}
               rightIcon={
                 <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
               }
@@ -195,6 +220,10 @@ const Profile = ({navigation}) => {
               mainContainer={styles.mainView}
               viewName={styles.infoDeleteText}
               iconView={styles.iconDeleteView}
+              onPress={()=>{
+                setisdelete(true),
+                setisModal(true)
+              }}
               icon={<Ionicons name="trash-outline" style={styles.deleteIcon} />}
               name={'Delete Profile'}
               rightIcon={
@@ -226,13 +255,17 @@ const Profile = ({navigation}) => {
                 />
                 <Text style={styles.modalTextheading}>Warning !</Text>
                 <Text style={styles.modalText}>
-                  Are you sure you want to logout
+                  {isdelete?"Are you sure you want to Delete Account":"Are you sure you want to logout"}
                 </Text>
               </View>
               <View style={styles.modalFooter}>
                 <TouchableOpacity
                   style={styles.yesButton}
-                  onPress={() => handleData()}>
+                  onPress={() =>{ 
+                    isdelete?
+                    deleteProfile():
+                    handleData()
+                  }}>
                   {responseInfo?.isLoading ? (
                     <ActivityIndicator
                       color={styles.indicatorColor}

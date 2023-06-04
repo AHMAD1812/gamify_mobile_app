@@ -474,13 +474,13 @@ const Videoplayer = ({navigation, route}) => {
                     <Text style={styles.iconText}>Intro</Text>
                   </TouchableOpacity>
                 </View>
-                <TouchableOpacity
+                {/* <TouchableOpacity
                   disabled={LFC}
                   onPress={() => setLFC(!LFC)}
                   style={styles.iconView}>
                   <Ionicons name="file-tray" style={styles.icons} />
                   <Text style={styles.iconText}>Lectures</Text>
-                </TouchableOpacity>
+                </TouchableOpacity> */}
                 <TouchableOpacity
                   onPress={() =>
                     navigation.navigate('Chat', {

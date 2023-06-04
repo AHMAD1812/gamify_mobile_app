@@ -93,7 +93,12 @@ const EditProfile = ({navigation}) => {
     try {
       let Temp = await update({url, method, body: formData, token}).unwrap();
       if (Temp.status == 200) {
-        dispatch(setUser(Temp.data));
+        console.log("Temp.data::::::::",Temp?.data)
+        let res=Temp.data;
+        if(res?.biography){
+          res.biography=res?.biography?res?.biography:"";
+        }
+        dispatch(setUser(res));
         setEndModal(true);
         // navigation.pop();
       } else {

@@ -277,7 +277,7 @@ const Chat = ({navigation, route}) => {
             Your request is rejected!
           </Text>
         ) : (
-          <Text style={{alignSelf: 'center', marginTop: 10, color: '#D21312'}}>
+          <Text style={{alignSelf: 'center', marginTop: 10, color: '#03C988'}}>
             Your request is Approved!
           </Text>
         )}

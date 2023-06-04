@@ -43,6 +43,7 @@ const LeaderBoard = ({navigation, route}) => {
         token,
       }).unwrap();
       if (temp.status == 200) {
+        console.log(temp?.data?.leaderboard?.length);
         setData(temp?.data?.leaderboard);
         if (temp?.data?.leaderboard?.length >= 1) {
           setTop(temp?.data?.leaderboard[0]);
@@ -54,8 +55,8 @@ const LeaderBoard = ({navigation, route}) => {
           setThird(temp?.data?.leaderboard[2]);
         }
         if (temp?.data?.leaderboard?.length > 3) {
-          let Temp = Data.splice(0, 3);
-          setOthers(Data);
+          var temp_others = temp?.data?.leaderboard.slice(3);
+          setOthers(temp_others);
         }
       } else {
         Snackbar.show({
@@ -66,8 +67,9 @@ const LeaderBoard = ({navigation, route}) => {
         });
       }
     } catch (e) {
+      console.log(e);
       Snackbar.show({
-        text: 'NetWork Error',
+        text: 'Network Error',
         textColor: styles.snackbarText,
         backgroundColor: styles.snackbarColor,
         duration: Snackbar.LENGTH_SHORT,
@@ -106,7 +108,7 @@ const LeaderBoard = ({navigation, route}) => {
                 />
                 <View style={styles.nameView}>
                   <Text numberOfLines={1} style={styles.topperName}>
-                    {Second?.student?.full_name ?? 'User'}
+                    {Second?.student?.full_name ?? 'no-User'}
                   </Text>
                 </View>
                 <View style={styles.pointView}>
@@ -127,7 +129,7 @@ const LeaderBoard = ({navigation, route}) => {
                 />
                 <View style={styles.nameView}>
                   <Text numberOfLines={1} style={styles.topperName}>
-                    {Top?.student?.full_name ?? 'User'}
+                    {Top?.student?.full_name ?? 'no-User'}
                   </Text>
                 </View>
                 <View style={styles.pointView}>
@@ -148,7 +150,7 @@ const LeaderBoard = ({navigation, route}) => {
                 />
                 <View style={styles.nameView}>
                   <Text numberOfLines={1} style={styles.topperName}>
-                    {Third?.student?.full_name ?? 'User'}
+                    {Third?.student?.full_name ?? 'no-User'}
                   </Text>
                 </View>
                 <View style={styles.pointView}>

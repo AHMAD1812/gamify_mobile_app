@@ -35,9 +35,12 @@ const createStyle = theme => {
       alignContent: 'center',
       alignSelf: 'center',
     },
+    textContainer:
+    {
+alignSelf:'center'
+    },
     input: {
-      // alignSelf:'center',
-      // height:hp(15)
+      alignSelf:'center',
     },
     txt: {
       color: theme.color.textBlack,

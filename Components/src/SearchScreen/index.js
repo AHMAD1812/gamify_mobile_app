@@ -18,30 +18,50 @@ import {useSelector} from 'react-redux';
 import {baseUrl} from '../../Constants';
 import {useIsFocused} from '@react-navigation/native';
 
-const Search = ({navigation}) => {
+const Search = ({navigation,route}) => {
   const reducerData = useSelector(state => state.reducer.token);
   const [Courses, responseInfo] = usePostMutation();
   const [SearchCourse, Searchresponse] = usePostMutation();
-  const [searchShow, setSearchShow] = useState(false);
-  const [Search, setSearch] = useState(false);
+  const [Search, setSearch] = useState();
   const isFocused = useIsFocused();
   const [data, setData] = useState();
   const styles = useThemeAwareObject(createStyle);
+  const [loading,setLoading] = useState(true);
+  // useEffect(() => {
+  //   isFocused && getCourses();
+  // }, [isFocused]);
+
+
   useEffect(() => {
-    isFocused && getCourses();
-  }, [isFocused]);
-  useEffect(() => {
-    if (!Search) {
+    route?.params?.category && setSearch(route?.params?.category)
+    console.log(route?.params?.category);
+    if(route?.params?.category)
+    {
+      console.log("Insside If  ")
+      SearchCourses(route?.params?.category);
+    }
+    else {
       getCourses();
     }
-  }, [Search]);
-  const SearchCourses = async () => {
+  }, []);
+
+  const changeSearchText = (value) => {
+    if(value == ''){
+      getCourses();
+    }
+    setSearch(value);
+  }
+
+  const SearchCourses = async (search) => {
+    console.log("Search::",search)
+    setLoading(true);
     let url = 'search_courses';
     let method = 'POST';
     let token = reducerData;
-    let body = {search: Search};
+    let body = {search: search};
     try {
       let Temp = await SearchCourse({url, method, body, token}).unwrap();
+      setLoading(false);
       if (Temp.status == 200) {
         setData(Temp.data);
       } else {
@@ -62,11 +82,13 @@ const Search = ({navigation}) => {
     }
   };
   const getCourses = async () => {
+    setLoading(true);
     let url = 'get_courses';
     let method = 'GET';
     let token = reducerData;
     try {
       let Temp = await Courses({url, method, token}).unwrap();
+      setLoading(false);
       if (Temp?.status == 200) {
         setData(Temp?.data);
       } else {
@@ -107,16 +129,16 @@ const Search = ({navigation}) => {
             placeholderTextColor={styles.placeholderTextColor}
             placeholder="Search Course Name"
             value={Search}
-            onChangeText={value => setSearch(value)}
+            onChangeText={value => changeSearchText(value)}
           />
         </View>
         <TouchableOpacity
-          onPress={() => SearchCourses()}
+          onPress={() => SearchCourses(Search)}
           style={styles.searchBtn}>
           <Text style={{color: 'white'}}>Search</Text>
         </TouchableOpacity>
       </View>
-      {!responseInfo?.isLoading ? (
+      {!loading ? (
         <FlatList
           data={data}
           ListEmptyComponent={() => (
@@ -144,7 +166,7 @@ const Search = ({navigation}) => {
                     }}
                     style={styles.starImage}
                   />
-                  <Text style={styles.ratings}>4.9</Text>
+                  <Text style={styles.ratings}>{item?.course_rating_avg_rating.toFixed(1)}</Text>
                 </View>
                 <Image
                   source={{uri: baseUrl.base + item.poster}}
