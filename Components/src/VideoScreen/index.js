@@ -89,7 +89,7 @@ const Videoplayer = ({navigation, route}) => {
   };
   const onProgress = datas => {
     let time = moment.utc(currentTime * 1000).format('HH:mm:ss');
-    if (quiztime[mcqIndex] == time && showModal) {
+    if (time >= quiztime[mcqIndex] && showModal) {
       setOption(data?.questions[mcqIndex]?.options);
       setQuizModal(true);
       setShowModal(false);
@@ -104,6 +104,8 @@ const Videoplayer = ({navigation, route}) => {
       ? setFullScreen(true)
       : //  StatusBar.setHidden(true)
         setFullScreen(false);
+
+    // setLandScape(!landScape);
   };
   const onPlaybackStateChanged = e => {
     if (e.isPlaying == true) {
@@ -173,7 +175,7 @@ const Videoplayer = ({navigation, route}) => {
       }
     } catch (e) {
       Snackbar.show({
-        text: 'Network Erro',
+        text: 'Network Error',
         textColor: styles.snackbarText,
         backgroundColor: styles.snackbarColor,
         duration: Snackbar.LENGTH_SHORT,

@@ -86,6 +86,7 @@ const createStyle = theme => {
     cross: {
       fontSize: theme.size.large,
       marginLeft: wp(2),
+      color:theme.color.textBlack
     },
     time: {
       flexDirection: 'row',

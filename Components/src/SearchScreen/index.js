@@ -105,7 +105,7 @@ const Search = ({navigation}) => {
           <TextInput
             textContainer={styles.searchText}
             placeholderTextColor={styles.placeholderTextColor}
-            placeholder="Search Anything"
+            placeholder="Search Course Name"
             value={Search}
             onChangeText={value => setSearch(value)}
           />

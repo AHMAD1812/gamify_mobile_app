@@ -23,6 +23,7 @@ import Settings from '../src/Settings';
 import SignIn from '../src/SignInScreen/index';
 import SignUp from '../src/SignUpScreen/index';
 import VideoScreen from '../src/VideoScreen/index';
+import Support from '../src/Support';
 import Tabs from './Tabs';
 const TopNavigation = () => {
   const data = useSelector(state => state.reducer);
@@ -261,6 +262,16 @@ const HomeStack = () => {
       <Stack.Screen
         name="Notification"
         component={NotificationScreen}
+        options={{
+          headerShadowVisible: false,
+          headerTintColor: COLORS.Dark_White,
+          headerShown: false,
+          unmountonBlur: true,
+        }}
+      />
+      <Stack.Screen
+        name="Support"
+        component={Support}
         options={{
           headerShadowVisible: false,
           headerTintColor: COLORS.Dark_White,

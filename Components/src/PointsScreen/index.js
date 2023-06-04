@@ -63,6 +63,10 @@ const Points = ({navigation}) => {
       });
     }
   };
+  const percentages = (
+    (TotalScore?.correct_answered / TotalScore?.question_answered) *
+    100
+  ).toFixed(2);
   const pointsData = [
     {title: 'Total QUIZ ', score: TotalScore?.total_quiz},
     {title: 'QUESTION ANSWERED', score: TotalScore?.question_answered},
@@ -71,14 +75,14 @@ const Points = ({navigation}) => {
   ];
   const chartData = [
     {
-      name: 'Correct',
-      value: Answer,
-      color: styles.chart.backgroundColor,
-    },
-    {
       name: 'Total',
       value: TotalAnswer,
       color: styles.mainContainer.backgroundColor,
+    },
+    {
+      name: 'Correct',
+      value: Answer,
+      color: styles.chart.backgroundColor,
     },
   ];
   return (
@@ -140,23 +144,21 @@ const Points = ({navigation}) => {
             />
           </View>
           <View style={styles.totalView}>
-            <View style={styles.strengthView}>
-              <Text style={styles.strengthText}>Strength</Text>
-              <Text style={styles.strength}>
-                {TotalScore?.question_answered == 0 ||
-                TotalScore?.question_answered == null ||
-                TotalScore?.correct_answered == 0 ||
-                TotalScore?.correct_answered == null ||
-                TotalScore?.incorrect_answered == null
-                  ? '0'
-                  : (
-                      TotalScore?.question_answered /
-                      TotalScore?.correct_answered
-                    ).toFixed(3)}
-              </Text>
-            </View>
+            {/* <View style={styles.strengthView}> */}
+            <Text style={styles.strengthText}>IQ</Text>
+            <Text style={styles.strength}>
+              {TotalScore?.question_answered == 0 ||
+              TotalScore?.question_answered == null ||
+              TotalScore?.correct_answered == 0 ||
+              TotalScore?.correct_answered == null ||
+              TotalScore?.incorrect_answered == null
+                ? '0'
+                : percentages}
+              %
+            </Text>
+            {/* </View> */}
 
-            {TotalAnswer == '0' || TotalAnswer == null || Answer == null ? (
+            {/* {TotalAnswer == '0' || TotalAnswer == null || Answer == null ? (
               <View style={{justifyContent: 'center'}}>
                 <Text style={{color: 'black'}}>No Data Available</Text>
               </View>
@@ -173,9 +175,9 @@ const Points = ({navigation}) => {
                 type="round"
                 startAngle={0}
                 endAngle={360}
-                animationType="slide"
+                animationType="fade"
               />
-            )}
+            )} */}
           </View>
         </ScrollView>
       )}

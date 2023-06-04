@@ -19,6 +19,7 @@ const NotificationScreen = ({navigation}) => {
   const styles = useThemeAwareObject(createStyle);
 
   const [getNotificationApi, responseInfo] = usePostMutation();
+  const [deleteNotification, response] = usePostMutation();
   const Token = useSelector(state => state.reducer.token);
   const [notification, setNotification] = useState([]);
 
@@ -50,20 +51,49 @@ const NotificationScreen = ({navigation}) => {
       });
     }
   };
+  const DeleteNotification = async id => {
+    let url = 'delete_notification';
+    let method = 'POST';
+    let token = Token;
+    let body = {id: id};
+
+    try {
+      let temp = await deleteNotification({url, method, token, body}).unwrap();
+      if (temp.status == 200) {
+        setNotification(temp?.data);
+        Snackbar.show({
+          text: 'deleted',
+          textColor: styles.snackbarText,
+          duration: Snackbar.LENGTH_SHORT,
+        });
+      } else {
+        Snackbar.show({
+          text: temp?.message,
+          textColor: styles.snackbarText,
+          backgroundColor: styles.snackbarColor,
+          duration: Snackbar.LENGTH_SHORT,
+        });
+      }
+    } catch (e) {
+      Snackbar.show({
+        text: 'Network Error',
+        textColor: styles.snackbarText,
+        backgroundColor: styles.snackbarColor,
+        duration: Snackbar.LENGTH_SHORT,
+      });
+    }
+  };
   return (
-    <ScrollView style={styles.mainContainer}>
+    <View style={styles.mainContainer}>
       <View style={styles.topContainer}>
-        <View style={styles.iconView}>
+        <View style={styles.headingView}>
           <TouchableOpacity onPress={() => navigation.pop()}>
             <Ionicons name="ios-chevron-back" style={styles.backIcon} />
           </TouchableOpacity>
-          <TouchableOpacity>
-            <Text style={styles.clearText}>Clear All</Text>
-          </TouchableOpacity>
+          <Text style={styles.heading}>Notifications</Text>
         </View>
-        <Text style={styles.heading}>Notifications</Text>
       </View>
-      {responseInfo?.isLoading ? (
+      {responseInfo?.isLoading || response?.isLoading ? (
         <ActivityIndicator
           color={styles.indicatorColor}
           style={styles.indicatorStyle}
@@ -98,7 +128,8 @@ const NotificationScreen = ({navigation}) => {
                       {item.message}
                     </Text>
                   </TouchableOpacity>
-                  <TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => DeleteNotification(item?.id)}>
                     <Ionicons name="ios-close-outline" style={styles.cross} />
                   </TouchableOpacity>
                 </View>
@@ -113,7 +144,7 @@ const NotificationScreen = ({navigation}) => {
           }}
         />
       )}
-    </ScrollView>
+    </View>
   );
 };
 export default NotificationScreen;

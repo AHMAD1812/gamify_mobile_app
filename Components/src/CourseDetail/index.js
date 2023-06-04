@@ -130,7 +130,6 @@ const CourseDetail = ({navigation, route}) => {
     let method = 'POST';
     let data = {course_id: route.params.data};
     let token = reducerData;
-    handleConfirmationModal();
 
     try {
       let Temp = await courseAdd({url, method, body: data, token}).unwrap();
@@ -274,6 +273,7 @@ const CourseDetail = ({navigation, route}) => {
                 {backgroundColor: '#03C988', borderColor: '#03C988'},
               ]}
               onPress={() => {
+                handleModal();
                 addCourse();
               }}>
               <Text style={styles.buttonTxt}>Yes</Text>
@@ -314,7 +314,7 @@ const CourseDetail = ({navigation, route}) => {
       <Modal
         onBackButtonPress={handleConfirmationModal}
         isVisible={confirmationModal}>
-        <View style={styles.modal}>
+        <View style={styles.successfulmodal}>
           <View style={styles.text}>
             <Image
               style={styles.modalImage}

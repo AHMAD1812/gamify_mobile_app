@@ -128,6 +128,14 @@ const createStyle = theme => {
       padding: 10,
       alignSelf: 'center',
     },
+    successfulmodal: {
+      backgroundColor: theme.color.backgroundColor,
+      height: hp(30),
+      borderRadius: theme.radius.radius3,
+      width: wp(90),
+      padding: 10,
+      alignSelf: 'center',
+    },
     modalButtonView: {
       flexDirection: 'row',
       justifyContent: 'space-between',
