@@ -63,6 +63,7 @@ const createStyle = theme => {
     ratings: {
       color: theme.color.textBlack,
       fontSize: theme.size.small,
+      marginLeft: wp(1),
     },
     courseImage: {
       width: wp(90),

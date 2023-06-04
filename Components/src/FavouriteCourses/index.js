@@ -93,7 +93,11 @@ const Favourite = ({navigation}) => {
                     }}
                     style={styles.starImage}
                   />
-                  <Text style={styles.ratings}>{item?.course_rating_avg_rating?.toFixed(1)}</Text>
+                  <Text style={styles.ratings}>
+                    {item?.course_rating_avg_rating
+                      ? item?.course_rating_avg_rating?.toFixed(1)
+                      : '0'}
+                  </Text>
                 </View>
                 <Image
                   source={{uri: baseUrl.base + item.poster}}

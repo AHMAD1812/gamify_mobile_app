@@ -40,7 +40,7 @@ const MainScreen = ({navigation}) => {
     try {
       let Temp = await Courses({url, method, token}).unwrap();
       if (Temp.status == 200) {
-        console.log("Temp:::::::",Temp?.data)
+        console.log('Temp:::::::', Temp?.data);
         setData(Temp.data);
       } else {
         Snackbar.show({
@@ -145,7 +145,11 @@ const MainScreen = ({navigation}) => {
                       }}
                       style={styles.starImage}
                     />
-                    <Text style={styles.ratings}>{item?.course_rating_avg_rating.toFixed(1)}</Text>
+                    <Text style={styles.ratings}>
+                      {item?.course_rating_avg_rating
+                        ? item?.course_rating_avg_rating?.toFixed(1)
+                        : '0'}
+                    </Text>
                   </View>
                   <Image
                     source={{uri: baseUrl.base + item.poster}}
@@ -173,10 +177,11 @@ const MainScreen = ({navigation}) => {
             horizontal={true}
             renderItem={({item}) => {
               return (
-                <TouchableOpacity 
-                
-                onPress={()=>navigation.navigate("SearchFile",{category:item?.name})}
-                style={styles.categoriesView}>
+                <TouchableOpacity
+                  onPress={() =>
+                    navigation.navigate('SearchFile', {category: item?.name})
+                  }
+                  style={styles.categoriesView}>
                   <Image
                     source={{uri: baseUrl.base + item.image}}
                     style={styles.categoriesImage}

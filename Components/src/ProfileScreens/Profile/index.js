@@ -189,6 +189,7 @@ const deleteProfile=async()=>{
               icon={
                 <Ionicons name="stats-chart-outline" style={styles.infoIcons} />
               }
+              onPress={()=>navigation.navigate("Points")}
               name={'Statistics'}
               rightIcon={
                 <Ionicons name="arrow-forward" style={styles.infoIconArrow} />
